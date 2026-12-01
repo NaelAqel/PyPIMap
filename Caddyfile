@@ -17,6 +17,14 @@ pypimap.com {
         reverse_proxy backend:8000
     }
 
+    handle /guide.md {
+        reverse_proxy backend:8000
+    }
+
+    handle /index.md {
+        reverse_proxy backend:8000
+    }
+
     handle /mcp {
         reverse_proxy backend:8000
     }

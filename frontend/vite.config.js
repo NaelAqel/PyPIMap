@@ -122,6 +122,7 @@ export default defineConfig({
       "/package": { target: API_TARGET, changeOrigin: true },
       "/graph": { target: API_TARGET, changeOrigin: true },
       "/last_update": { target: API_TARGET, changeOrigin: true },
+      "/stats": { target: API_TARGET, changeOrigin: true },
     },
   },
 });

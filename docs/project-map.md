@@ -90,8 +90,8 @@ Compose services: `postgres_db`, `db_seeder`, `backend`, `frontend`, `mcp`, `cad
 
 Caddy routing:
 
-- These paths go to FastAPI: `/` (home only), `/package/*`, `/explore*`, `/guide`, `/mcp`, `/galaxy/*`, sitemap, crawler files
-- Other `pypimap.com` paths go to the frontend
+- These paths go to FastAPI: `/` (home only), `/package/*`, `/explore*`, `/guide`, `/guide.md`, `/index.md`, `/mcp`, `/galaxy/*`, sitemap, crawler files
+- Other `pypimap.com` paths go to the frontend (`serve` without SPA fallback, so unknown paths 404)
 - `api.pypimap.com` → FastAPI
 - `mcp.pypimap.com` → MCP service
 
@@ -135,9 +135,10 @@ The spelling `indecies` is old and kept on purpose. Rename only with a careful m
 
 Main file: `backend/main.py`.
 
-- SEO HTML pages: `/`, `/guide`, `/mcp`
-- App links (not for Google index): `/explore`, `/explore/{name}`, `/package/{name}`
-- API: `/search`, `/package/api/{name}`, `/graph/.../depends-on`, `/graph/.../used-by`, `/last_update`
+- SEO HTML pages: `/`, `/guide`, `/mcp` (noscript on `/` and `/guide` includes live UTC ecosystem stats)
+- Markdown mirrors: `/guide.md`, `/index.md` (`text/markdown; charset=utf-8`)
+- App links (not for Google index): `/explore`, `/explore/{name}` (`noindex`); legacy `/package/{name}` **301** → `/explore/{name}`
+- API: `/search`, `/package/api/{name}`, `/graph/.../depends-on`, `/graph/.../used-by`, `/last_update`, `/stats`
 - Small sitemap (home, Guide, MCP) plus `robots.txt`, `ai.txt`, `llms.txt`
 - `/galaxy/*` serves tile files from `GALAXY_ARTIFACT_ROOT`
 
@@ -149,7 +150,7 @@ Main file: `backend/main.py`.
   - Far zoom uses LOD (fewer ambient dots); closer zoom shows more detail
   - First visit: short spotlight tour (`GalaxyTour.jsx`, localStorage dismiss)
   - Mobile: package panel is a bottom sheet; landscape uses a slim side column
-- Guide (`/guide`) is the crawlable how-to page; the tour is SPA-only and not part of SEO HTML shells
+- Guide (`/guide`, also `/guide.md`) is the crawlable how-to page; the tour is SPA-only and not part of SEO HTML shells
 - Explorer: force graph for Depends on / Used by
 - App shell and state: `App.jsx`, `AppShell.jsx`, `appStore.js`
 - Explorer data: `useGraphData.js` → API → `GraphCanvas.jsx`
@@ -228,6 +229,7 @@ $$
 | Galaxy UI | Galaxy files under `frontend/src/` |
 | Explorer graph | `useGraphData.js`, `GraphCanvas.jsx` |
 | MCP tools / connect docs | `mcp/`, `/mcp` page, `backend/seo/llms.txt` |
+| SEO copy / markdown mirrors | `backend/seo/`, `/guide.md`, `/index.md` |
 | Deploy | `docker-compose.yml`, `Caddyfile`, `CONTRIBUTING.md` |
 
 ## Ripwire

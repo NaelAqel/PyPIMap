@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useAppStore } from "../../store/appStore";
 
-const DOI_URL = "https://doi.org/10.34740/kaggle/ds/10945692";
+const DOI_URL = "https://doi.org/10.34740/kaggle/dsv/23192616";
 const KAGGLE_URL =
   "https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data";
 const HOSTED_MCP = "https://mcp.pypimap.com/mcp";
@@ -31,7 +31,7 @@ function GuidePage({ embedded = false }) {
     if (canonical) canonical.setAttribute("href", "https://pypimap.com/guide");
     return () => {
       document.title =
-        "PyPIMap | Interactive map of the Python package ecosystem";
+        "PyPIMap | PyPI dependency graph - Depends on & Used by";
       if (metaDesc && originalDesc)
         metaDesc.setAttribute("content", originalDesc);
       if (canonical && originalCanonical)
@@ -225,7 +225,7 @@ function GuidePage({ embedded = false }) {
               rel="noopener noreferrer"
               className="text-sky-400 underline"
             >
-              DOI 10.34740/kaggle/ds/10945692
+              DOI 10.34740/kaggle/dsv/23192616
             </a>
             .
           </p>

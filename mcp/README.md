@@ -58,7 +58,7 @@ API: https://api.pypimap.com/package/api/{name}
 
 Add a short Depends on / Used by list when the question asked for that direction.
 
-Bulk offline data: [Kaggle dataset](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data) · DOI [10.34740/kaggle/ds/10945692](https://doi.org/10.34740/kaggle/ds/10945692).
+Bulk offline data: [Kaggle dataset](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data) · DOI [10.34740/kaggle/dsv/23192616](https://doi.org/10.34740/kaggle/dsv/23192616).
 
 ## Connect details
 

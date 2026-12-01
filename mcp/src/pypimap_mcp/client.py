@@ -8,7 +8,7 @@ from typing import Any
 import httpx
 
 DEFAULT_API_BASE = "https://api.pypimap.com"
-DOI = "10.34740/kaggle/ds/10945692"
+DOI = "10.34740/kaggle/dsv/23192616"
 KAGGLE_URL = (
     "https://www.kaggle.com/datasets/naelaqel/"
     "pypi-daily-metadata-and-analytics-base-dataset/data"

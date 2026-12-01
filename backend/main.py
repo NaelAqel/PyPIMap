@@ -2,10 +2,11 @@ import os
 import pathlib
 import re
 from datetime import datetime, timezone
+from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from psycopg import Error as PsycopgError
 from psycopg_pool import ConnectionPool
@@ -402,10 +403,13 @@ def get_explore_package_shell(name: str):
     return _explore_spa_shell(name)
 
 
-@app.get("/package/{name}", response_class=HTMLResponse)
+@app.api_route("/package/{name}", methods=["GET", "HEAD"])
 def get_legacy_package_spa_shell(name: str):
-    """Legacy /package/{name} deep link - same noindex SPA shell."""
-    return _explore_spa_shell(name)
+    """Legacy /package/{name} → permanent redirect to /explore/{name} (GSC cleanup)."""
+    return RedirectResponse(
+        url=f"/explore/{quote(name, safe='')}",
+        status_code=301,
+    )
 
 
 @app.get("/last_update")

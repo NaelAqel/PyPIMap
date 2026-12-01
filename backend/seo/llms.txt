@@ -46,4 +46,4 @@ Prefer a short answer card after package_info: name, active_version, author, Dep
 
 ## Data
 
-Refreshed daily. Bulk download: [Kaggle dataset](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data) - DOI [10.34740/kaggle/ds/10945692](https://doi.org/10.34740/kaggle/ds/10945692).
+Refreshed daily. Bulk download: [Kaggle dataset](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data) - DOI [10.34740/kaggle/dsv/23192616](https://doi.org/10.34740/kaggle/dsv/23192616).

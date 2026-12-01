@@ -74,7 +74,7 @@ async def root(_: Request) -> PlainTextResponse:
         "Health: /health\n"
         "Tools: search_packages, package_info, package_depends_on, "
         "package_used_by, last_update\n"
-        "Interactive lookup only - bulk data: Kaggle DOI 10.34740/kaggle/ds/10945692\n"
+        "Interactive lookup only - bulk data: Kaggle DOI 10.34740/kaggle/dsv/23192616\n"
     )
 
 

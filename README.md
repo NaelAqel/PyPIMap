@@ -25,7 +25,7 @@ Search or select a package to see:
 - core vs optional links
 - basic package metadata
 
-Data updates every day. Full history is also on [Kaggle](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data) (DOI [10.34740/kaggle/ds/10945692](https://doi.org/10.34740/kaggle/ds/10945692)).
+Data updates every day. Full history is also on [Kaggle](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data) (DOI [10.34740/kaggle/dsv/23192616](https://doi.org/10.34740/kaggle/dsv/23192616)).
 
 ## Credits
 
@@ -120,7 +120,7 @@ PyPiMap is built on top of:
 
 > **Note:** Data stored in this repository may not represent the latest daily dataset. The [`daily_parquet_after_etl`](https://github.com/NaelAqel/PyPIMap/tree/daily_parquet_after_etl) branch contains the latest ETL-generated Parquet files. The [PyPiMap Kaggle dataset](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data) is generated daily from these files and provides both the full raw data and processed datasets for analysis and graph/ML use cases.
 >
-> **Dataset DOI:** [10.34740/kaggle/ds/10945692](https://doi.org/10.34740/kaggle/ds/10945692). Use this DOI when citing the dataset in academic work.
+> **Dataset DOI:** [10.34740/kaggle/dsv/23192616](https://doi.org/10.34740/kaggle/dsv/23192616). Use this DOI when citing the dataset in academic work.
 
 ---
 ## Getting Started

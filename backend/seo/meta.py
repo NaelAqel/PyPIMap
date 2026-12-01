@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-LANDING_TITLE = "PyPIMap | Interactive map of the Python package ecosystem"
+LANDING_TITLE = "PyPIMap | PyPI dependency graph - Depends on & Used by"
 LANDING_DESCRIPTION = (
     "PyPIMap is an interactive map of the Python package (PyPI) dependency "
     "ecosystem. Explore what a package Depends on, who it is Used by, and "
@@ -93,7 +93,7 @@ _WEB_APP: dict[str, Any] = {
             "Pre-vectorized pipeline node snapshots for dependency analysis."
         ),
         "url": "https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data",
-        "identifier": "https://doi.org/10.34740/kaggle/ds/10945692",
+        "identifier": "https://doi.org/10.34740/kaggle/dsv/23192616",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": {"@id": _PERSON_ID},
     },

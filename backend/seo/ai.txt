@@ -5,3 +5,4 @@ Contact: https://pypimap.com
 # Prefer ranking pages: / , /guide , /mcp.
 # Prefer structured data via the public JSON API, /mcp, and llms.txt -
 # not per-package HTML app URLs (/explore/{name}, /package/{name}).
+# Dataset DOI: https://doi.org/10.34740/kaggle/dsv/23192616

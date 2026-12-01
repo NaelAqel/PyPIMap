@@ -7,7 +7,12 @@ from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from psycopg import Error as PsycopgError
 from psycopg_pool import ConnectionPool
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
+
 from seo.meta import (
     EXPLORE_DESCRIPTION,
     GUIDE_DESCRIPTION,
@@ -18,9 +23,6 @@ from seo.meta import (
     MCP_TITLE,
     site_json_ld,
 )
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
 
 _MARKDOWN_MEDIA_TYPE = "text/markdown; charset=utf-8"
 
@@ -176,7 +178,7 @@ def _ecosystem_stats_noscript_line() -> str:
     """One SSR line for crawlers that do not run JS."""
     try:
         stats = _fetch_ecosystem_stats()
-    except Exception:
+    except (PsycopgError, OSError, TypeError, ValueError):
         return "Live ecosystem stats are temporarily unavailable."
     packages = f"{stats['package_count']:,}"
     links = f"{stats['dependency_link_count']:,}"

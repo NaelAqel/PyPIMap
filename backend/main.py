@@ -10,10 +10,6 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from psycopg import Error as PsycopgError
 from psycopg_pool import ConnectionPool
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
-
 from seo.meta import (
     EXPLORE_DESCRIPTION,
     GUIDE_DESCRIPTION,
@@ -24,6 +20,9 @@ from seo.meta import (
     MCP_TITLE,
     site_json_ld,
 )
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
 
 _MARKDOWN_MEDIA_TYPE = "text/markdown; charset=utf-8"
 

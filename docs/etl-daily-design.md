@@ -24,7 +24,7 @@ DuckDB runs with `memory_limit = '1GB'`, `threads = 1`, spill dir `pipeline/stag
 Scanning `raw_data/**/*.parquet` for every changed package OOMs on CX23. The daily load therefore **never** re-reads full parquet history. Each day updates Postgres from:
 
 1. What Postgres already believes (after previous successful days)
-2. That day’s parquet file only
+2. That day's parquet file only
 
 Temps are built and dropped in stages so peak RAM stays low.
 
@@ -72,7 +72,7 @@ Watermark: `pipeline/staging/pg_applied_dates.txt` on **prod only** (gitignored)
 
 | Rule | Why |
 |---|---|
-| Mark only after that day’s PG commit succeeds | Crash mid-day can retry without lying that PG has the day |
+| Mark only after that day's PG commit succeeds | Crash mid-day can retry without lying that PG has the day |
 | Pending = existing parquet days not in the set | Catch up after a skipped or failed PG load without inventing missing files |
 | Process pending in date order | Inductive load assumes earlier days are already in Postgres |
 
@@ -123,9 +123,9 @@ Then `pg_direct.sql` refreshes `importance_score` and runs `ANALYZE`. Then commi
 
 ### `daily_raw`
 
-**Purpose:** One calendar day’s rows, already cleaned in extract.
+**Purpose:** One calendar day's rows, already cleaned in extract.
 
-**Proposal:** Read only `year={y}/month={m}/{d}.parquet`. Distinct on the extract schema. This is the only parquet touch for the daily path.
+**How:** Read only `year={y}/month={m}/{d}.parquet`. Distinct on the extract schema. This is the only parquet touch for the daily path.
 
 **Drop:** After `metadata_cdc` insert (CDC and induction temps that need today are done).
 
@@ -133,7 +133,7 @@ Then `pg_direct.sql` refreshes `importance_score` and runs `ANALYZE`. Then commi
 
 **Purpose:** Scope every later join to packages that appear today.
 
-**Proposal:** `daily_raw` ⨝ `indecies`. New names get IDs inserted into `indecies` first (ordered by first upload in the day).
+**How:** `daily_raw` ⨝ `indecies`. New names get IDs inserted into `indecies` first (ordered by first upload in the day).
 
 **Drop:** End of the DuckDB script.
 
@@ -141,7 +141,7 @@ Then `pg_direct.sql` refreshes `importance_score` and runs `ANALYZE`. Then commi
 
 **Purpose:** Versions Postgres already knows, so `releases_count` only increments for truly new version strings today.
 
-**Proposal:** Distinct `(normalized_name, version)` from `metadata_cdc` for changed names, union `metadata.active_version` (covers edge cases where active is set but CDC history is thin).
+**How:** Distinct `(normalized_name, version)` from `metadata_cdc` for changed names, union `metadata.active_version` (covers edge cases where active is set but CDC history is thin).
 
 **Drop:** Right after `last_records` exists.
 
@@ -149,20 +149,20 @@ Then `pg_direct.sql` refreshes `importance_score` and runs `ANALYZE`. Then commi
 
 **Purpose:** Cheap aggregates without a full history window.
 
-| Field | Proposal |
+| Field | How |
 |---|---|
 | `releases_count` | New package: distinct versions in `daily_raw`. Else: `metadata.releases_count` + distinct today versions not in `known_versions` |
 | `first_upload_date` | `least(metadata.first, min(today))` (or today-only if new) |
 | `last_upload_date` | `greatest(metadata.last, max(today))` (or today-only if new) |
-| `daily_is_active` | Any today’s `is_active_package` for that name (from extract, which used the server’s PyPI active list) |
+| `daily_is_active` | Any today's `is_active_package` for that name (from extract, which used the server's PyPI active list) |
 
 **Drop:** Right after `last_records` exists.
 
 ### `version_candidates`
 
-**Purpose:** Tiny set for PEP 440: previous active row plus today’s rows.
+**Purpose:** Tiny set for PEP 440: previous active row plus today's rows.
 
-| Branch | Proposal |
+| Branch | How |
 |---|---|
 | From metadata | `active_version`, no `requires_dist`, `from_metadata = true` |
 | From today | Full daily row including `requires_dist`, `from_metadata = false` |
@@ -175,13 +175,13 @@ Casts: `null::varchar[]` for requires_dist on the metadata branch; align `last_u
 
 **Purpose:** One winner row per changed package for metadata upsert and dependency work.
 
-**Proposal:**
+**How:**
 
 | Field | Rule |
 |---|---|
 | `version` / active | Same PEP 440 order as before, but only over `version_candidates` (column `v`), then `upload_date`, `inserted_at` |
 | Counts / first / last | From `package_stats` |
-| `is_active_package` | Prefer today’s active flag when present (`coalesce(daily_is_active, winner)`), so the catalog tracks the current PyPI active set even if the winning version row is still the old metadata row |
+| `is_active_package` | Prefer today's active flag when present (`coalesce(daily_is_active, winner)`), so the catalog tracks the current PyPI active set even if the winning version row is still the old metadata row |
 | `from_metadata` | Whether the PEP 440 winner was the metadata branch (drives deps) |
 | `requires_dist` | Present only when a today row wins; null when metadata still wins |
 
@@ -191,30 +191,30 @@ Compared to the old full-history scan: version, release counts, and upload bound
 
 ### `metadata_cdc`
 
-**Purpose:** Append-only history of meaningful state changes (unchanged idea).
+**Purpose:** Append-only history of meaningful state changes.
 
-**Proposal:** Still incremental: today’s ordered rows vs last CDC state for that name. Does **not** need a full parquet rewrite.
+**How:** Incremental: today's ordered rows vs last CDC state for that name. Does **not** need a full parquet rewrite.
 
 ### `metadata` upsert
 
 **Purpose:** Current package profile for the API and Galaxy.
 
-**Proposal:** Upsert from `last_records`; skip write when the row is unchanged (`IS DISTINCT FROM` on the tracked columns).
+**How:** Upsert from `last_records`; skip write when the row is unchanged (`IS DISTINCT FROM` on the tracked columns).
 
 ### `dependencies`
 
 **Purpose:** Depends-on edges for packages whose active row we can describe.
 
-| Case | Proposal |
+| Case | How |
 |---|---|
 | Today wins (`requires_dist` present) | Parse `requires_dist`, resolve parent names, keep only active parents |
-| Metadata still wins (`from_metadata`) | Reuse existing `package_connections` depends_on ID arrays (no `requires_dist` on hand), then **drop parents that are inactive** using the same rule as parse: `coalesce(today’s last_records.is_active, metadata.is_active, false)` |)
+| Metadata still wins (`from_metadata`) | Reuse existing `package_connections` depends_on ID arrays (no `requires_dist` on hand), then **drop parents that are inactive** using the same rule as parse: `coalesce(today's last_records.is_active, metadata.is_active, false)` |
 
 ### `old_dependencies` + `package_connections`
 
 **Purpose:** Update depends_on for changed packages and used_by for packages they used to / now depend on.
 
-**Proposal:** Same differential rebuild as before: compare old edges vs new `dependencies`, re-aggregate arrays and counts for the affected ID set only.
+**How:** Differential rebuild: compare old edges vs new `dependencies`, re-aggregate arrays and counts for the affected ID set only.
 
 ---
 
@@ -229,15 +229,3 @@ Compared to the old full-history scan: version, release counts, and upload bound
 ## Full recreate (not the daily path)
 
 `--recreate-tables` still uses the migration SQL that can read full history. That path is for schema changes / rebuilds on a machine that can afford it. Daily cron stays inductive.
-
----
-
-## Design checklist
-
-- [x] Daily path does not read `**/*.parquet`
-- [x] One day → one DuckDB session → commit → watermark
-- [x] Induction: Postgres + today only
-- [x] Staged temp create/drop for 1 GB DuckDB
-- [x] CDC stays incremental
-- [x] Deps keep old edges when old active still wins
-- [x] Active flag can refresh from today’s extract

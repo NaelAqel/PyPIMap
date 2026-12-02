@@ -5,6 +5,7 @@ from pathlib import Path
 
 from pipeline.scripts.etl_to_raw_data import main as etl_to_raw
 from pipeline.scripts.fill_pg import main as fill_pg
+from pipeline.scripts.fill_pg import pending_pg_dates
 
 # start the logger
 logger = logging.getLogger(__name__)
@@ -33,7 +34,9 @@ def main(cwd, DB_URL, seed_only=False, recreate_tables=False):
             processed_dates = etl_to_raw(cwd)
 
         logger.info("Filling Postgres Tables")
-        fill_pg(cwd, DB_URL, recreate_tables, processed_dates)
+        # fill all dates that were processed or are pending
+        dates = sorted(set(processed_dates or []) | set(pending_pg_dates(cwd)))
+        fill_pg(cwd, DB_URL, recreate_tables, dates or None)
         logger.info("ETL Finished")
     except Exception as e:
         print(f"ERROR Happened: {e}")

@@ -1,10 +1,44 @@
 import argparse
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import duckdb
 import psycopg
+
+
+def mark_pg_applied(cwd, day):
+    path = Path(f"{cwd}/pipeline/staging/pg_applied_dates.txt")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    done = set(path.read_text().split()) if path.exists() else set()
+    done.add(day.isoformat())
+    path.write_text("\n".join(sorted(done)) + "\n")
+
+
+def rewrite_applied_from_disk(cwd):
+    """After --recreate-tables commit: one write = all parquet days on disk."""
+    path = Path(f"{cwd}/pipeline/staging/pg_applied_dates.txt")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    days = []
+    for p in Path(cwd).glob("pipeline/staging/raw_data/year=*/month=*/*.parquet"):
+        days.append(
+            date(int(p.parts[-3][5:]), int(p.parts[-2][6:]), int(p.stem)).isoformat()
+        )
+    path.write_text("\n".join(sorted(days)) + ("\n" if days else ""))
+
+
+def pending_pg_dates(cwd):
+    path = Path(f"{cwd}/pipeline/staging/pg_applied_dates.txt")
+    if not path.exists():
+        return []
+    done = set(path.read_text().split())
+    yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
+    out = []
+    for p in Path(cwd).glob("pipeline/staging/raw_data/year=*/month=*/*.parquet"):
+        d = date(int(p.parts[-3][5:]), int(p.parts[-2][6:]), int(p.stem))
+        if d <= yesterday and d.isoformat() not in done:
+            out.append(d)
+    return sorted(out)
 
 
 def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
@@ -43,6 +77,8 @@ def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
                     query = query.replace("{cwd}", cwd).replace("{DB_URL}", DB_URL)
                     cursor.execute(query)
                 print("Done")
+            pg_conn.commit()
+            rewrite_applied_from_disk(cwd)
         else:
             for processing_date in sorted(processing_dates):
                 with duckdb.connect() as duck_conn:
@@ -72,8 +108,8 @@ def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
                         cursor.execute(query)
 
                     print("Done.")
-
-        pg_conn.commit()
+                pg_conn.commit()
+                mark_pg_applied(cwd, processing_date)
 
     print("Done.")
     print("####################################################################")

@@ -105,7 +105,7 @@ Daily load is inductive (Postgres + one day’s parquet) so DuckDB fits in 1 GB 
 |---|---|
 | `pypi.indecies` | Numeric IDs for package names |
 | `pypi.metadata_cdc` | History of metadata |
-| `pypi.metadata` | Current metadata and scores |
+| `pypi.metadata` | Current metadata and scores (`author`, `source_url`, …) |
 | `pypi.package_connections` | Depends on / Used by IDs and counts |
 
 The spelling `indecies` is old and kept on purpose. Rename only with a careful migration.

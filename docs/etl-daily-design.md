@@ -126,11 +126,12 @@ Then `pg_direct.sql` refreshes `importance_score` and runs `ANALYZE`. Then commi
 Order inside `etl_to_raw_data.py`:
 
 1. BigQuery via `bigquery.sql` → `pipeline/staging/tmp.parquet`  
-   Display `author` = Credits rule (`author`, else name before `<` in `author_email`).
+   - Display `author` = Credits rule (`author`, else name before `<` in `author_email`).  
+   - `source_url` = forge-aware Source from `project_urls` / forge legacy `home_page` (not a generic homepage).
 2. Owner fallback for rows still missing `author`: distinct `normalized_name` → PyPI JSON `ownership.roles` (Owner only) → `pipeline/staging/owner_authors.parquet`. Fail-open; cache across days in the same run.
 3. `merged_to_raw_data.sql` writes the day file: left-join Owners on the tmp branch (`coalesce(author, owner_author)`), set `is_active_package` from `active_packages.parquet`, append deactivation rows from existing history when needed.
 
-Historical parquet rewrite / silent PG author backfill is out of the daily path (see `docs/plan-author-backfill.md`).
+Historical parquet rewrite / PG column rename `home_page` → `source_url` / silent backfill is out of the daily path (see `docs/plan-author-backfill.md`).
 
 ---
 

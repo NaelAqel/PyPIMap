@@ -19,7 +19,7 @@ function GuidePage({ embedded = false }) {
     if (embedded) return undefined;
     const guideTitle = "Guide | PyPIMap - Depends on, Used by, and API";
     const guideDesc =
-      "Learn how to use PyPIMap: Galaxy overview, pin panel Depends on / Used by, glossary (core vs optional, active_version), dataset DOI, and MCP/API pointers.";
+      "Learn how to use PyPIMap: Galaxy overview, pin panel Depends on / Used by, glossary (Author, Source, core vs optional, active_version), dataset DOI, and MCP/API pointers.";
     document.title = guideTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -114,6 +114,17 @@ function GuidePage({ embedded = false }) {
               <strong className="text-white">Used by</strong> - packages that
               need the pinned package (also: dependents, reverse deps, who
               uses).
+            </li>
+            <li>
+              <strong className="text-white">Author</strong> - display name for
+              the package (Credits Author, with Owner fallback when Credits are
+              empty). API field:{" "}
+              <code className="text-slate-300 text-xs">author</code>.
+            </li>
+            <li>
+              <strong className="text-white">Source</strong> - forge / repository
+              URL when known (not a generic homepage). API field:{" "}
+              <code className="text-slate-300 text-xs">source_url</code>.
             </li>
             <li>
               <strong className="text-white">optional</strong> - extras / non-

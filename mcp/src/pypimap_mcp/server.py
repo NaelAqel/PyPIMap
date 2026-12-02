@@ -26,14 +26,16 @@ INSTRUCTIONS = (
     "Read-only PyPIMap tools for the Python package dependency ecosystem. "
     "Glossary: Depends on = packages this one needs (also: dependencies, "
     "requires, needs, imports). Used by = packages that need this one "
-    "(also: dependents, reverse deps, who uses). Core/optional = required vs "
+    "(also: dependents, reverse deps, who uses). Author = display name "
+    "(field author). Source = forge/repository URL when known (field "
+    "source_url), not a generic homepage. Core/optional = required vs "
     "extras. active_version = PEP 440 active release (prefer final). "
     "importance_score = used_by_core_counts + 0.3 * used_by_optional_counts. "
     "parent/child is ambiguous - prefer Depends on / Used by. "
     "After package_info, answer in a short card: name, active_version, author, "
     "Depends on counts, Used by counts, importance_score with meaning "
     "(used_by_core + 0.3 * used_by_optional; higher = more packages depend "
-    "on this one), home_page, PyPIMap pin link (https://pypimap.com/), API "
+    "on this one), Source (source_url), PyPIMap pin link (https://pypimap.com/), API "
     "https://api.pypimap.com/package/api/{name}. "
     "If they asked needs/dependencies, add a short Depends on list from "
     "package_depends_on. If who uses/reverse deps, add Used by from "
@@ -91,7 +93,7 @@ def package_info(name: str) -> str:
     """Package metadata and metrics (GET /package/api/{name}).
 
     Fields include active_version, depends_on_* / used_by_* counts (core and optional),
-    author, home_page, release and upload dates, and importance_score.
+    author, source_url, release and upload dates, and importance_score.
 
     importance_score = used_by_core_counts + 0.3 * used_by_optional_counts
     (higher means more packages depend on this one, with optional Used by

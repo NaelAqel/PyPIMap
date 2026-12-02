@@ -26,7 +26,7 @@ Examples (UI labels change; not guarantees):
 | Tool | API | Notes |
 | --- | --- | --- |
 | `search_packages` | `GET /search` | Package name or author substring |
-| `package_info` | `GET /package/api/{name}` | Metadata + counts + `importance_score` |
+| `package_info` | `GET /package/api/{name}` | Metadata (`author`, `source_url`) + counts + `importance_score` |
 | `package_depends_on` | `GET /graph/{name}/depends-on` | What the package needs (dependencies, requires, imports) |
 | `package_used_by` | `GET /graph/{name}/used-by` | Who needs it (dependents, reverse deps, who uses) |
 | `last_update` | `GET /last_update` | Pipeline freshness |
@@ -35,6 +35,8 @@ Examples (UI labels change; not guarantees):
 
 - **Depends on** - packages this one needs (also: dependencies, requires, needs, imports)
 - **Used by** - packages that need this one (also: dependents, reverse deps, who uses)
+- **Author** - display name (API: `author`)
+- **Source** - forge / repository URL when known (API: `source_url`), not a generic homepage
 - **Core / optional** - required vs extras edges
 - **active_version** - PEP 440 active release (prefer final), not last upload time
 - **importance_score** = `used_by_core_counts + 0.3 * used_by_optional_counts`
@@ -50,7 +52,7 @@ Author: {author}.
 Depends on: {depends_on_core_counts} core / {depends_on_optional_counts} optional.
 Used by: {used_by_core_counts} core / {used_by_optional_counts} optional.
 Importance: {importance_score} (used_by_core + 0.3 x used_by_optional; higher = more packages depend on this one).
-Home: {home_page}
+Source: {source_url}
 PyPIMap: https://pypimap.com/ (pin "{package_name}")
 API: https://api.pypimap.com/package/api/{name}
 ```

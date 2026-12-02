@@ -3,6 +3,6 @@ export function authorOrFallback(value) {
   return value && !placeholders.includes(value) ? value : "Not Available";
 }
 
-export function homepageOrFallback(value) {
-  return value ? value : "Home page not available";
+export function sourceUrlOrFallback(value) {
+  return value ? value : "Source not available";
 }

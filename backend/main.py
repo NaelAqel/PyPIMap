@@ -457,7 +457,7 @@ def get_package_api(request: Request, name: str):
                 m.normalized_name
                 ,m.package_name
                 ,coalesce(m.author, 'Not Available')         author
-                ,coalesce(m.home_page, 'Not Available')      home_page
+                ,coalesce(m.source_url, 'Not Available')      source_url
                 ,m.first_upload_date
                 ,m.last_upload_date
                 ,m.active_version
@@ -482,7 +482,7 @@ def get_package_api(request: Request, name: str):
         "name": row[0],
         "package_name": row[1],
         "author": row[2],
-        "home_page": row[3],
+        "source_url": row[3],
         "first_upload_date": row[4],
         "last_upload_date": row[5],
         "active_version": row[6],

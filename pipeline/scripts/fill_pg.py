@@ -42,15 +42,14 @@ def pending_pg_dates(cwd):
 
 
 def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
-    print("################# Starting Filling Postgres Tables #################")
-    print("Connecting to Postgres ... ", end="")
-
     if processing_dates is None:
         processing_dates = [datetime.now(timezone.utc).date() - timedelta(days=1)]
 
+    print("  Connecting to Postgres ... ", end="", flush=True)
     with psycopg.connect(DB_URL) as pg_conn, pg_conn.cursor() as cursor:
+        print("Done.")
         if recreate_tables:
-            print("\n  Recreate production tables due to schema changes.")
+            print("  Recreate production tables ... ", end="", flush=True)
 
             with open(f"{cwd}/pipeline/sql/pg_create_tables.sql", "r") as f:
                 queries = f.read().split(";")
@@ -61,7 +60,7 @@ def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
             print("Done.")
 
             with duckdb.connect() as duck_conn:
-                print("Fill production tables ... ", end="")
+                print("  Fill production tables (migration) ... ", end="", flush=True)
 
                 with open(f"{cwd}/pipeline/sql/duckdb_to_pg_migration.sql", "r") as f:
                     queries = f.read().split(";")
@@ -76,13 +75,13 @@ def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
                 for query in queries[:-1]:
                     query = query.replace("{cwd}", cwd).replace("{DB_URL}", DB_URL)
                     cursor.execute(query)
-                print("Done")
+                print("Done.")
             pg_conn.commit()
             rewrite_applied_from_disk(cwd)
         else:
             for processing_date in sorted(processing_dates):
                 with duckdb.connect() as duck_conn:
-                    print(f"Fill production tables for {processing_date}... ", end="")
+                    print(f"  Fill {processing_date} ... ", end="", flush=True)
 
                     with open(f"{cwd}/pipeline/sql/duckdb_to_pg.sql", "r") as f:
                         queries = f.read().split(";")
@@ -110,9 +109,6 @@ def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
                     print("Done.")
                 pg_conn.commit()
                 mark_pg_applied(cwd, processing_date)
-
-    print("Done.")
-    print("####################################################################")
 
 
 if __name__ == "__main__":

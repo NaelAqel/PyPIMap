@@ -22,24 +22,18 @@ def main(cwd, DB_URL, seed_only=False, recreate_tables=False):
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
     try:
-        # run the etl pipeline
-        logger.info("\n")
-        logger.info("=" * 40)
-        logger.info("NEW ETL RUN STARTED.")
-
         processed_dates = None
 
         if not seed_only:
-            logger.info("Extracting from Sources to `pipeline/staging/raw_data/`")
+            logger.info("-------- EXTRACT --------")
             processed_dates = etl_to_raw(cwd)
 
-        logger.info("Filling Postgres Tables")
+        logger.info("-------- FILL POSTGRES --------")
         # fill all dates that were processed or are pending
         dates = sorted(set(processed_dates or []) | set(pending_pg_dates(cwd)))
         fill_pg(cwd, DB_URL, recreate_tables, dates or None)
-        logger.info("ETL Finished")
-    except Exception as e:
-        print(f"ERROR Happened: {e}")
+        logger.info("-------- PACKAGE ETL OK --------")
+    except Exception:
         logger.exception("Error happened")
         raise
 
@@ -48,7 +42,7 @@ def main(cwd, DB_URL, seed_only=False, recreate_tables=False):
     try:
         from pipeline.scripts.run_galaxy_post_etl import main as galaxy_post
 
-        logger.info("Galaxy post-ETL (fail-open)...")
+        logger.info("-------- GALAXY (fail-open) --------")
         galaxy_post(fail_open=True, db_url=DB_URL)
     except Exception as ge:  # noqa: BLE001 - fail-open must not block package ETL
         logger.warning("Galaxy post-ETL failed (fail-open; ETL still OK): %s", ge)

@@ -18,7 +18,7 @@ select
     ,package_name
     ,normalized_name
     ,author
-    ,home_page
+    ,source_url
     ,requires_dist
     ,version                                                        active_version
     ,count(distinct version) over(partition by normalized_name)     releases_count
@@ -99,7 +99,7 @@ where parent_last_records.is_active_package;
 
 
 insert into pypi.metadata_cdc_stage (
-    id, package_name, normalized_name, author, home_page, 
+    id, package_name, normalized_name, author, source_url, 
     version, upload_date, is_active_package, inserted_at
 )
 with raw_with_id as (
@@ -108,7 +108,7 @@ with raw_with_id as (
         ,package_name            
         ,normalized_name       
         ,author                  
-        ,home_page               
+        ,source_url               
         ,version                  
         ,upload_date         
         ,is_active_package
@@ -118,9 +118,9 @@ with raw_with_id as (
 ), 
 track_changes as (
     select *
-        ,lag((package_name, author, home_page, version, is_active_package))
+        ,lag((package_name, author, source_url, version, is_active_package))
             over(partition by normalized_name order by upload_date, inserted_at)    prev_state
-        ,(package_name, author, home_page, version, is_active_package)              current_state
+        ,(package_name, author, source_url, version, is_active_package)              current_state
     from raw_with_id
 )
 select 
@@ -128,7 +128,7 @@ select
     ,package_name
     ,normalized_name
     ,author
-    ,home_page
+    ,source_url
     ,version
     ,upload_date
     ,is_active_package
@@ -140,7 +140,7 @@ order by upload_date, inserted_at;
 
 
 insert into pypi.metadata_stage (
-    id, package_name, normalized_name, author, home_page, active_version, 
+    id, package_name, normalized_name, author, source_url, active_version, 
     releases_count, first_upload_date, last_upload_date, is_active_package, 
     importance_score
 )
@@ -157,7 +157,7 @@ select
     ,package_name
     ,normalized_name
     ,author
-    ,home_page
+    ,source_url
     ,active_version
     ,releases_count
     ,first_upload_date

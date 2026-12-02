@@ -16,7 +16,7 @@ create table if not exists pypi.metadata_cdc_stage (
     ,package_name            text not null
     ,normalized_name         text not null
     ,author                  text
-    ,home_page               text
+    ,source_url               text
     ,version                 text not null
     ,upload_date             timestamptz not null
     ,is_active_package       bool not null
@@ -31,7 +31,7 @@ create table if not exists pypi.metadata_stage (
     ,package_name            text not null
     ,normalized_name         text not null
     ,author                  text
-    ,home_page               text
+    ,source_url               text
     ,active_version            text not null
     ,releases_count          int not null default 0
     ,first_upload_date       timestamp not null

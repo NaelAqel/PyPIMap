@@ -33,7 +33,7 @@ copy (
         pr.package_name
         ,pr.normalized_name
         ,coalesce(nullif(trim(pr.author), ''), oa.owner_author) author
-        ,pr.home_page
+        ,pr.source_url
         ,pr.requires_dist
         ,pr.version
         ,pr.upload_date

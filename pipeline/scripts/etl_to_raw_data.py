@@ -180,7 +180,7 @@ def elt_bigquery_to_raw_data(cwd, missing_dates=None):
             ("package_name", pa.string()),
             ("normalized_name", pa.string()),
             ("author", pa.string()),
-            ("home_page", pa.string()),
+            ("source_url", pa.string()),
             ("requires_dist", pa.list_(pa.string())),
             ("version", pa.string()),
             ("upload_date", pa.timestamp("us", tz="UTC")),

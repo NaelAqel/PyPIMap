@@ -15,7 +15,7 @@ select distinct
     package_name,
     normalized_name,
     author,
-    home_page,
+    source_url,
     requires_dist,
     version,
     upload_date,
@@ -112,7 +112,7 @@ select
     ,m.package_name
     ,m.normalized_name
     ,m.author
-    ,m.home_page
+    ,m.source_url
     ,cast(null as varchar[])                                                requires_dist
     ,m.active_version                                                       version
     ,cast(m.last_upload_date as timestamptz)                                upload_date
@@ -128,7 +128,7 @@ select
     ,d.package_name
     ,d.normalized_name
     ,d.author
-    ,d.home_page
+    ,d.source_url
     ,d.requires_dist
     ,d.version
     ,d.upload_date
@@ -199,7 +199,7 @@ select
     ,w.package_name
     ,w.normalized_name
     ,w.author
-    ,w.home_page
+    ,w.source_url
     ,w.requires_dist
     ,w.version
     ,s.releases_count
@@ -217,7 +217,7 @@ drop table if exists known_versions;
 
 
 insert into pypi.metadata_cdc (
-    id, package_name, normalized_name, author, home_page, 
+    id, package_name, normalized_name, author, source_url, 
     version, upload_date, is_active_package, inserted_at
 )
 with ordered_daily as (
@@ -226,11 +226,11 @@ with ordered_daily as (
         ,d.* exclude (requires_dist)
         ,row_number() over (partition by d.normalized_name 
             order by d.upload_date, d.inserted_at)                  daily_sequence
-        ,lag((d.package_name, d.author, d.home_page, 
+        ,lag((d.package_name, d.author, d.source_url, 
                 d.version, d.is_active_package)) 
             over (partition by d.normalized_name
                 order by d.upload_date, d.inserted_at)              prev_daily_state
-        ,(d.package_name, d.author, d.home_page, d.version, 
+        ,(d.package_name, d.author, d.source_url, d.version, 
             d.is_active_package)                                    current_state
     from daily_raw d
     join pypi.indecies i 
@@ -239,7 +239,7 @@ with ordered_daily as (
 last_cdc as (
     select distinct on (normalized_name)
         normalized_name
-        ,(package_name, author, home_page, version, is_active_package)  prev_state
+        ,(package_name, author, source_url, version, is_active_package)  prev_state
     from pypi.metadata_cdc
     where normalized_name in (select normalized_name from changed_packages)
 ),
@@ -256,7 +256,7 @@ select
     ,ch.package_name
     ,ch.normalized_name
     ,ch.author
-    ,ch.home_page
+    ,ch.source_url
     ,ch.version
     ,ch.upload_date
     ,ch.is_active_package
@@ -271,7 +271,7 @@ drop table if exists daily_raw;
 
 
 insert into pypi.metadata (
-    id, package_name, normalized_name, author, home_page, active_version, 
+    id, package_name, normalized_name, author, source_url, active_version, 
     releases_count, first_upload_date, last_upload_date, is_active_package, 
     importance_score, inserted_at, updated_at
 )   
@@ -280,7 +280,7 @@ select
     ,package_name
     ,normalized_name
     ,author
-    ,home_page
+    ,source_url
     ,version                active_version
     ,releases_count
     ,first_upload_date
@@ -293,7 +293,7 @@ from last_records lr
 on conflict (id) do update set
     package_name        = excluded.package_name
     ,author             = excluded.author
-    ,home_page          = excluded.home_page
+    ,source_url          = excluded.source_url
     ,active_version       = excluded.active_version
     ,releases_count     = excluded.releases_count
     ,first_upload_date  = excluded.first_upload_date
@@ -301,11 +301,11 @@ on conflict (id) do update set
     ,is_active_package  = excluded.is_active_package
     ,updated_at         = now()
 where row(
-    package_name, author, home_page,
+    package_name, author, source_url,
     active_version, releases_count, first_upload_date,
     last_upload_date, is_active_package
 ) is distinct from row(
-    excluded.package_name, excluded.author, excluded.home_page,
+    excluded.package_name, excluded.author, excluded.source_url,
     excluded.active_version, excluded.releases_count, excluded.first_upload_date,
     excluded.last_upload_date, excluded.is_active_package
 );

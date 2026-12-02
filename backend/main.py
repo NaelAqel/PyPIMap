@@ -1,11 +1,14 @@
 import os
 import pathlib
 import re
+from datetime import datetime, timezone
+from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from psycopg import Error as PsycopgError
 from psycopg_pool import ConnectionPool
 from seo.meta import (
     EXPLORE_DESCRIPTION,
@@ -20,6 +23,8 @@ from seo.meta import (
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
+
+_MARKDOWN_MEDIA_TYPE = "text/markdown; charset=utf-8"
 
 app = FastAPI()
 
@@ -120,6 +125,7 @@ CACHEABLE_PATH_PREFIXES = (
     "/ai.txt",
     "/llms.txt",
     "/last_update",
+    "/stats",
     "/galaxy/",
 )
 
@@ -127,6 +133,66 @@ CACHEABLE_PATH_PREFIXES = (
 def _read_seo(name: str) -> str:
     """Load ranking/AEO copy from backend/seo/."""
     return (_SEO_DIR / name).read_text(encoding="utf-8").strip() + "\n"
+
+
+def _format_utc_date(raw_value) -> str:
+    """Format a DB timestamp as YYYY-MM-DD in UTC."""
+    if raw_value is None:
+        return "unknown"
+    if isinstance(raw_value, str):
+        try:
+            raw_value = datetime.fromisoformat(raw_value.replace("Z", "+00:00"))
+        except ValueError:
+            return "unknown"
+    if not isinstance(raw_value, datetime):
+        return "unknown"
+    if raw_value.tzinfo is None:
+        raw_value = raw_value.replace(tzinfo=timezone.utc)
+    return raw_value.astimezone(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _fetch_ecosystem_stats() -> dict:
+    """Read-only package / core-edge totals and freshness from Postgres."""
+    with pool.connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            select
+                (select count(*) from pypi.metadata where is_active_package)
+                    as package_count,
+                (select coalesce(sum(depends_on_core_counts), 0)
+                   from pypi.package_connections where is_active_package)
+                    as dependency_link_count,
+                (select max(last_upload_date) from pypi.metadata)
+                    as last_updated_date
+            """
+        )
+        package_count, dependency_link_count, last_updated_date = cur.fetchone()
+    return {
+        "package_count": int(package_count or 0),
+        "dependency_link_count": int(dependency_link_count or 0),
+        "last_updated_date": last_updated_date,
+    }
+
+
+def _ecosystem_stats_noscript_line() -> str:
+    """One SSR line for crawlers that do not run JS."""
+    try:
+        stats = _fetch_ecosystem_stats()
+    except (PsycopgError, OSError, TypeError, ValueError):
+        return "Live ecosystem stats are temporarily unavailable."
+    packages = f"{stats['package_count']:,}"
+    links = f"{stats['dependency_link_count']:,}"
+    updated = _format_utc_date(stats["last_updated_date"])
+    return (
+        f"Live ecosystem: {packages} packages, {links} dependency links; "
+        f"last update {updated} UTC."
+    )
+
+
+def _noscript_with_stats(seo_name: str) -> str:
+    return _read_seo(seo_name).replace(
+        "{{ECOSYSTEM_STATS}}", _ecosystem_stats_noscript_line()
+    )
 
 
 @app.middleware("http")
@@ -266,7 +332,7 @@ def get_landing_page():
         title=LANDING_TITLE,
         description=LANDING_DESCRIPTION,
         canonical="https://pypimap.com/",
-        noscript_html=_read_seo("landing.noscript.html"),
+        noscript_html=_noscript_with_stats("landing.noscript.html"),
         with_json_ld=True,
     )
 
@@ -278,9 +344,21 @@ def get_guide_page():
         title=GUIDE_TITLE,
         description=GUIDE_DESCRIPTION,
         canonical="https://pypimap.com/guide",
-        noscript_html=_read_seo("guide.noscript.html"),
+        noscript_html=_noscript_with_stats("guide.noscript.html"),
         with_json_ld=True,
     )
+
+
+@app.get("/guide.md", response_class=Response)
+def get_guide_markdown():
+    """Guide content as Markdown for agents and non-JS clients."""
+    return Response(content=_read_seo("guide.md"), media_type=_MARKDOWN_MEDIA_TYPE)
+
+
+@app.get("/index.md", response_class=Response)
+def get_index_markdown():
+    """Short homepage summary as Markdown."""
+    return Response(content=_read_seo("index.md"), media_type=_MARKDOWN_MEDIA_TYPE)
 
 
 @app.get("/mcp", response_class=HTMLResponse)
@@ -324,10 +402,13 @@ def get_explore_package_shell(name: str):
     return _explore_spa_shell(name)
 
 
-@app.get("/package/{name}", response_class=HTMLResponse)
+@app.api_route("/package/{name}", methods=["GET", "HEAD"])
 def get_legacy_package_spa_shell(name: str):
-    """Legacy /package/{name} deep link - same noindex SPA shell."""
-    return _explore_spa_shell(name)
+    """Legacy /package/{name} → permanent redirect to /explore/{name} (GSC cleanup)."""
+    return RedirectResponse(
+        url=f"/explore/{quote(name, safe='')}",
+        status_code=301,
+    )
 
 
 @app.get("/last_update")
@@ -336,6 +417,12 @@ def get_meta():
         cur.execute("select max(last_upload_date) from pypi.metadata;")
         result = cur.fetchone()
     return {"last_updated_date": result[0]}
+
+
+@app.get("/stats")
+def get_ecosystem_stats():
+    """Read-only ecosystem totals for SSR fallback copy and clients."""
+    return _fetch_ecosystem_stats()
 
 
 @app.get("/search")
@@ -791,7 +878,7 @@ def get_ai_txt():
 
 @app.get("/llms.txt", response_class=Response)
 def get_llms_txt():
-    return Response(content=_read_seo("llms.txt"), media_type="text/markdown")
+    return Response(content=_read_seo("llms.txt"), media_type=_MARKDOWN_MEDIA_TYPE)
 
 
 @app.get("/sitemap.xml", response_class=Response)

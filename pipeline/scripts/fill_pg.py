@@ -1,22 +1,57 @@
 import argparse
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import duckdb
 import psycopg
 
 
-def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
-    print("################# Starting Filling Postgres Tables #################")
-    print("Connecting to Postgres ... ", end="")
+def mark_pg_applied(cwd, day):
+    path = Path(f"{cwd}/pipeline/staging/pg_applied_dates.txt")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    done = set(path.read_text().split()) if path.exists() else set()
+    done.add(day.isoformat())
+    path.write_text("\n".join(sorted(done)) + "\n")
 
+
+def rewrite_applied_from_disk(cwd):
+    """After --recreate-tables commit: one write = all parquet days on disk."""
+    path = Path(f"{cwd}/pipeline/staging/pg_applied_dates.txt")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    days = []
+    for p in Path(cwd).glob("pipeline/staging/raw_data/year=*/month=*/*.parquet"):
+        days.append(
+            date(int(p.parts[-3][5:]), int(p.parts[-2][6:]), int(p.stem)).isoformat()
+        )
+    path.write_text("\n".join(sorted(days)) + ("\n" if days else ""))
+
+
+def pending_pg_dates(cwd):
+    path = Path(f"{cwd}/pipeline/staging/pg_applied_dates.txt")
+    if not path.exists():
+        return []
+    done = set(path.read_text().split())
+    yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
+    out = []
+    for p in Path(cwd).glob("pipeline/staging/raw_data/year=*/month=*/*.parquet"):
+        d = date(int(p.parts[-3][5:]), int(p.parts[-2][6:]), int(p.stem))
+        if d <= yesterday and d.isoformat() not in done:
+            out.append(d)
+    return sorted(out)
+
+
+def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
     if processing_dates is None:
         processing_dates = [datetime.now(timezone.utc).date() - timedelta(days=1)]
 
+    Path(f"{cwd}/pipeline/staging/duckdb_tmp").mkdir(parents=True, exist_ok=True)
+
+    print("  Connecting to Postgres ... ", end="", flush=True)
     with psycopg.connect(DB_URL) as pg_conn, pg_conn.cursor() as cursor:
+        print("Done.")
         if recreate_tables:
-            print("\n  Recreate production tables due to schema changes.")
+            print("  Recreate production tables ... ", end="", flush=True)
 
             with open(f"{cwd}/pipeline/sql/pg_create_tables.sql", "r") as f:
                 queries = f.read().split(";")
@@ -27,7 +62,7 @@ def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
             print("Done.")
 
             with duckdb.connect() as duck_conn:
-                print("Fill production tables ... ", end="")
+                print("  Fill production tables (migration) ... ", end="", flush=True)
 
                 with open(f"{cwd}/pipeline/sql/duckdb_to_pg_migration.sql", "r") as f:
                     queries = f.read().split(";")
@@ -42,11 +77,13 @@ def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
                 for query in queries[:-1]:
                     query = query.replace("{cwd}", cwd).replace("{DB_URL}", DB_URL)
                     cursor.execute(query)
-                print("Done")
+                print("Done.")
+            pg_conn.commit()
+            rewrite_applied_from_disk(cwd)
         else:
             for processing_date in sorted(processing_dates):
                 with duckdb.connect() as duck_conn:
-                    print(f"Fill production tables for {processing_date}... ", end="")
+                    print(f"  Fill {processing_date} ... ", end="", flush=True)
 
                     with open(f"{cwd}/pipeline/sql/duckdb_to_pg.sql", "r") as f:
                         queries = f.read().split(";")
@@ -72,11 +109,8 @@ def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
                         cursor.execute(query)
 
                     print("Done.")
-
-        pg_conn.commit()
-
-    print("Done.")
-    print("####################################################################")
+                pg_conn.commit()
+                mark_pg_applied(cwd, processing_date)
 
 
 if __name__ == "__main__":

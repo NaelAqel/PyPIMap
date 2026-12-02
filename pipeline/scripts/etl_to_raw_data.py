@@ -11,16 +11,16 @@ from google.cloud import bigquery
 
 def get_last_packages(cwd):
     with httpx.Client(follow_redirects=True, timeout=None) as client:
-        print("Fetching package list from PyPI ... ", end="")
+        print("  Fetching package list from PyPI ... ", end="", flush=True)
         response = client.get(
             "https://pypi.org/simple/",
             headers={"Accept": "application/vnd.pypi.simple.v1+json"},
         )
         response.raise_for_status()
         data = response.json()
-        print("Successfully retrieved.")
+        print("Done.")
 
-    print("Writing data to `active_packages.parquet` ... ", end="")
+    print("  Writing `active_packages.parquet` ... ", end="", flush=True)
     pq.write_table(
         pa.table(
             {
@@ -34,7 +34,7 @@ def get_last_packages(cwd):
         f"{cwd}/pipeline/staging/active_packages.parquet",
         compression="ZSTD",
     )
-    print("Done.\n")
+    print("Done.")
 
 
 def get_missed_raw_dates(cwd):
@@ -57,14 +57,10 @@ def elt_bigquery_to_raw_data(cwd, missing_dates=None):
     missing_dates = missing_dates or []
 
     if not missing_dates:
-        print(
-            "All raw data were filled. No need to extract data from BigQuery.\n",
-            "If you want to reload a specific date(s), delete that date from ",
-            "`/pipeline/staging/raw_data/year={year}/month={month}/{day}.parquet`",
-        )
+        print("  All raw data present - skip BigQuery extract.")
         return []
 
-    print("Connecting to BigQuery ... ", end="")
+    print("  Connecting to BigQuery ... ", end="", flush=True)
     client = bigquery.Client(project="syncfolderstogdrive")
     print("Done.")
 
@@ -92,7 +88,7 @@ def elt_bigquery_to_raw_data(cwd, missing_dates=None):
                 day.strftime("%Y-%m-%d"),
                 (day + timedelta(days=1)).strftime("%Y-%m-%d"),
             )
-            print(f"  Executing query ... for {start_date} ", end="")
+            print(f"  BigQuery {start_date} ... ", end="", flush=True)
             data = client.query(
                 bigquery_query.format(start_date=start_date, end_date=end_date)
             )
@@ -104,8 +100,9 @@ def elt_bigquery_to_raw_data(cwd, missing_dates=None):
             output_dir.mkdir(parents=True, exist_ok=True)
 
             print(
-                f"  Writing data to `year={day.year}/month={day.month:02d}/{day.day:02d}.parquet` ... ",
+                f"  Writing year={day.year}/month={day.month:02d}/{day.day:02d}.parquet ... ",
                 end="",
+                flush=True,
             )
             with pq.ParquetWriter(
                 f"{cwd}/pipeline/staging/tmp.parquet", raw_schema, compression="ZSTD"
@@ -125,20 +122,12 @@ def elt_bigquery_to_raw_data(cwd, missing_dates=None):
             )
             print("Done.")
 
-    print("Done.\n")
-
     return missing_dates
 
 
 def main(cwd):
-    print("#################### Starting the ELT Execution ####################")
     get_last_packages(cwd)
-    processed_dates = elt_bigquery_to_raw_data(
-        cwd=cwd, missing_dates=get_missed_raw_dates(cwd)
-    )
-    print("####################################################################")
-
-    return processed_dates
+    return elt_bigquery_to_raw_data(cwd=cwd, missing_dates=get_missed_raw_dates(cwd))
 
 
 if __name__ == "__main__":

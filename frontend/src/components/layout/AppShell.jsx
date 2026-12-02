@@ -8,7 +8,7 @@ import GuidePage from "../guide/GuidePage";
 import McpPage from "../mcp/McpPage";
 import GalaxyView from "../views/GalaxyView";
 
-const DOI_URL = "https://doi.org/10.34740/kaggle/ds/10945692";
+const DOI_URL = "https://doi.org/10.34740/kaggle/dsv/23192616";
 const GITHUB_URL = "https://github.com/naelaqel/PyPIMap";
 
 function NavLink({ view, label, activeView, onNavigate }) {
@@ -53,7 +53,7 @@ function AppShell() {
       document.title = `${pin} · Galaxy | PyPIMap`;
     } else {
       document.title =
-        "PyPIMap | Interactive map of the Python package ecosystem";
+        "PyPIMap | PyPI dependency graph - Depends on & Used by";
     }
   }, [activeView, galaxyPinId, focusedPackageId]);
 
@@ -157,15 +157,14 @@ function AppShell() {
       </main>
 
       <footer className="shell-footer">
-        © 2026{" "}
         <a
           href="https://naelaqel.com?utm_source=pypimap&utm_medium=footer"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Nael Aqel
+          Built by Nael Aqel
         </a>{" "}
-        ·{" "}
+        · © 2026 ·{" "}
         <a href="https://pypi.org" target="_blank" rel="noopener noreferrer">
           PyPI
         </a>{" "}

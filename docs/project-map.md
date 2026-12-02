@@ -90,30 +90,16 @@ Compose services: `postgres_db`, `db_seeder`, `backend`, `frontend`, `mcp`, `cad
 
 Caddy routing:
 
-- These paths go to FastAPI: `/` (home only), `/package/*`, `/explore*`, `/guide`, `/mcp`, `/galaxy/*`, sitemap, crawler files
-- Other `pypimap.com` paths go to the frontend
+- These paths go to FastAPI: `/` (home only), `/package/*`, `/explore*`, `/guide`, `/guide.md`, `/index.md`, `/mcp`, `/galaxy/*`, sitemap, crawler files
+- Other `pypimap.com` paths go to the frontend (`serve` without SPA fallback, so unknown paths 404)
 - `api.pypimap.com` → FastAPI
 - `mcp.pypimap.com` → MCP service
 
 ## Pipeline
 
-### Start
+Cron: `pipeline/run_etl.sh` on `/app/prod` → extract → Postgres load → Galaxy (fail-open) → rsync/push `raw_data/` to `daily_parquet_after_etl`.
 
-`pipeline/etl.py` runs in order:
-
-1. Extract (`etl_to_raw_data.py`)
-2. Load into Postgres (`fill_pg.py`)
-3. Rebuild Galaxy (`run_galaxy_post_etl.py`) - fail-open
-
-If extract/load fails, the run fails. If only Galaxy fails, package data is still OK.
-
-### Extract and load
-
-- `etl_to_raw_data.py` + `pipeline/sql/bigquery.sql` → Parquet
-- `fill_pg.py` + SQL under `pipeline/sql/` → Postgres
-- Full recreate uses stage tables, then rename in `pg_direct_migration.sql`
-
-### Main tables
+Daily load is inductive (Postgres + one day’s parquet) so DuckDB fits in 1 GB on CX23. Design, diagrams, and per-stage logic: **[etl-daily-design.md](etl-daily-design.md)**.
 
 | Table | Role |
 |---|---|
@@ -124,20 +110,16 @@ If extract/load fails, the run fails. If only Galaxy fails, package data is stil
 
 The spelling `indecies` is old and kept on purpose. Rename only with a careful migration.
 
-### Galaxy after ETL
-
-1. `run_galaxy_post_etl.py` calls `build_galaxy_from_pg.py`
-2. Positions come from `galaxy_layout.py` (see **Galaxy node placement** below)
-3. `build_map_tiles.py` writes tiles under `pipeline/artifacts/galaxy/`
-4. The graph file stores **nodes only**. Pin edges come from the live `/graph` API (not a big `neighbors.json` file)
+Galaxy after ETL: `run_galaxy_post_etl.py` → `build_galaxy_from_pg.py` / `galaxy_layout.py` (see **Galaxy node placement**) → tiles under `pipeline/artifacts/galaxy/`. Graph file stores **nodes only**; pin edges come from the live `/graph` API.
 
 ## Backend
 
 Main file: `backend/main.py`.
 
-- SEO HTML pages: `/`, `/guide`, `/mcp`
-- App links (not for Google index): `/explore`, `/explore/{name}`, `/package/{name}`
-- API: `/search`, `/package/api/{name}`, `/graph/.../depends-on`, `/graph/.../used-by`, `/last_update`
+- SEO HTML pages: `/`, `/guide`, `/mcp` (noscript on `/` and `/guide` includes live UTC ecosystem stats)
+- Markdown mirrors: `/guide.md`, `/index.md` (`text/markdown; charset=utf-8`)
+- App links (not for Google index): `/explore`, `/explore/{name}` (`noindex`); legacy `/package/{name}` **301** → `/explore/{name}`
+- API: `/search`, `/package/api/{name}`, `/graph/.../depends-on`, `/graph/.../used-by`, `/last_update`, `/stats`
 - Small sitemap (home, Guide, MCP) plus `robots.txt`, `ai.txt`, `llms.txt`
 - `/galaxy/*` serves tile files from `GALAXY_ARTIFACT_ROOT`
 
@@ -149,7 +131,7 @@ Main file: `backend/main.py`.
   - Far zoom uses LOD (fewer ambient dots); closer zoom shows more detail
   - First visit: short spotlight tour (`GalaxyTour.jsx`, localStorage dismiss)
   - Mobile: package panel is a bottom sheet; landscape uses a slim side column
-- Guide (`/guide`) is the crawlable how-to page; the tour is SPA-only and not part of SEO HTML shells
+- Guide (`/guide`, also `/guide.md`) is the crawlable how-to page; the tour is SPA-only and not part of SEO HTML shells
 - Explorer: force graph for Depends on / Used by
 - App shell and state: `App.jsx`, `AppShell.jsx`, `appStore.js`
 - Explorer data: `useGraphData.js` → API → `GraphCanvas.jsx`
@@ -169,49 +151,59 @@ flowchart LR
   Oval --> Tiles[build_map_tiles.py artifacts]
 ```
 
-1. **Hubs.** Cap count from graph size $N$ (defaults: floor 8, cap 96):
+1. **Hubs.** Cap count from graph size `N` (defaults: floor 8, cap 96):
 
-$$
-n_{\mathrm{hub}} = \mathrm{clamp}\!\left(8,\; \lfloor 2.5\sqrt{N}\rfloor + 8,\; 96\right)
-$$
+```math
+n_{\text{hub}} = \text{clamp}\bigl(8,\ \lfloor 2.5\sqrt{N}\rfloor + 8,\ 96\bigr)
+```
 
-Take the top $n_{\mathrm{hub}}$ packages by Used-by count.
+Take the top `n_hub` packages by Used-by count.
 
 2. **Clusters.** Multi-source BFS from hubs on undirected **core** dependency edges. Each package gets one owner hub (orphans become their own hub).
 
-3. **Sunflower place** (Vogel spiral). Slot $i \ge 0$, scale $c$, small angle jitter $\varepsilon$:
+3. **Sunflower place** (Vogel spiral). Slot `i >= 0`, scale `c`, small angle jitter `eps`:
 
-$$
-\phi = \pi(3 - \sqrt{5}),\qquad
-r_i = c\sqrt{i+1},\qquad
+```math
+\phi = \pi(3 - \sqrt{5})
+```
+
+```math
+r_i = c\sqrt{i + 1}
+```
+
+```math
 \theta_i = i\,\phi + \varepsilon
-$$
+```
 
-$$
-(x_i, y_i) = (r_i\cos\theta_i,\; r_i\sin\theta_i)
-$$
+```math
+(x_i,\ y_i) = (r_i\cos\theta_i,\ r_i\sin\theta_i)
+```
 
-Hubs use $c_{\mathrm{hub}} = 90$. Members sit in a local sunflower around their hub with
+Hubs use `c_hub = 90`. Members sit in a local sunflower around their hub with
 
-$$
-c_{\mathrm{local}} = 14 + 3.5\,\ln(1 + |cluster|)
-$$
+```math
+c_{\text{local}} = 14 + 3.5\ln(1 + |cluster|)
+```
 
-so $(x,y) = (x_{\mathrm{hub}}, y_{\mathrm{hub}}) + (x_{\mathrm{local}}, y_{\mathrm{local}})$.
+so `(x, y) = (x_hub, y_hub) + (x_local, y_local)`.
 
-4. **Collision** (only if $N$ is not huge). Pairwise inside each cluster; collision radius grows with Used-by:
+4. **Collision** (only if `N` is not huge). Pairwise inside each cluster; collision radius grows with Used-by:
 
-$$
-R(v) = 5 + 2.2\,\ln(1 + d_v)
-$$
+```math
+R(v) = 5 + 2.2\ln(1 + d_v)
+```
 
-If distance $< R(u)+R(v)$, push apart with force $\propto$ overlap, capped by a cooling temperature ($T \leftarrow 0.94\,T$ each round).
+If distance `< R(u) + R(v)`, push apart with force proportional to overlap, capped by a cooling temperature (`T = 0.94 * T` each round).
 
-5. **Oval + center.** Subtract centroid $(c_x, c_y)$, then stretch X (`oval_aspect` default $1.35$):
+5. **Oval + center.** Subtract centroid `(c_x, c_y)`, then stretch X (`oval_aspect` default `1.35`):
 
-$$
-(x', y') = \big((x - c_x)\,a,\;\; y - c_y\big),\qquad a = \max(a_{\mathrm{oval}},\, 0.5)
-$$
+```math
+a = \max(a_{\text{oval}},\ 0.5)
+```
+
+```math
+(x',\ y') = \bigl((x - c_x)\,a,\ y - c_y\bigr)
+```
 
 6. **Tiles.** `build_map_tiles.py` writes the tile set under `pipeline/artifacts/galaxy/`.
 
@@ -228,6 +220,7 @@ $$
 | Galaxy UI | Galaxy files under `frontend/src/` |
 | Explorer graph | `useGraphData.js`, `GraphCanvas.jsx` |
 | MCP tools / connect docs | `mcp/`, `/mcp` page, `backend/seo/llms.txt` |
+| SEO copy / markdown mirrors | `backend/seo/`, `/guide.md`, `/index.md` |
 | Deploy | `docker-compose.yml`, `Caddyfile`, `CONTRIBUTING.md` |
 
 ## Ripwire

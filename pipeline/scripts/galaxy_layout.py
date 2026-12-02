@@ -1,5 +1,4 @@
-"""Hub-cluster Galaxy layout on a mild oval for post-ETL map tiles.
-"""
+"""Hub-cluster Galaxy layout on a mild oval for post-ETL map tiles."""
 
 from __future__ import annotations
 
@@ -12,9 +11,7 @@ LAYOUT_FORCE_MAX_NODES = 2500
 HUB_COUNT_CAP = 96
 
 
-def _sunflower_slot(
-    slot: int, c: float, jitter: float = 0.02
-) -> tuple[float, float]:
+def _sunflower_slot(slot: int, c: float, jitter: float = 0.02) -> tuple[float, float]:
     golden = math.pi * (3 - math.sqrt(5))
     radius = c * math.sqrt(slot + 1)
     theta = slot * golden + random.uniform(-jitter, jitter)
@@ -145,6 +142,4 @@ def galaxy_layout(
     xs = [p[0] for p in pos.values()]
     ys = [p[1] for p in pos.values()]
     cx, cy = sum(xs) / n, sum(ys) / n
-    return {
-        name: ((x - cx) * aspect, y - cy) for name, (x, y) in pos.items()
-    }
+    return {name: ((x - cx) * aspect, y - cy) for name, (x, y) in pos.items()}

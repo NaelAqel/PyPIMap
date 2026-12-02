@@ -2,6 +2,8 @@ User-agent: *
 Content-Usage: allow-crawl, allow-cite, deny-train
 Contact: https://pypimap.com
 
-# Prefer ranking pages: / , /guide , /mcp.
+# Prefer ranking pages: / , /guide , /mcp (also /guide.md , /index.md).
 # Prefer structured data via the public JSON API, /mcp, and llms.txt -
-# not per-package HTML app URLs (/explore/{name}, /package/{name}).
+# not per-package HTML app URLs (/explore/{name}).
+# Legacy /package/{name} permanently redirects to /explore/{name}.
+# Dataset DOI: https://doi.org/10.34740/kaggle/dsv/23192616

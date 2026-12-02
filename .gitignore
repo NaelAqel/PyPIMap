@@ -24,6 +24,8 @@ dist/
 # Local data cache (DuckDB / Parquet)
 *.duckdb
 *.db
+pipeline/staging/pg_applied_dates.txt
+pipeline/staging/duckdb_tmp/
 
 # Logs
 *.log

@@ -20,7 +20,7 @@ const TOOLS = [
 
 const HOSTED_MCP = "https://mcp.pypimap.com/mcp";
 const API_DOCS = "https://api.pypimap.com/docs";
-const DOI_URL = "https://doi.org/10.34740/kaggle/ds/10945692";
+const DOI_URL = "https://doi.org/10.34740/kaggle/dsv/23192616";
 const KAGGLE_URL =
   "https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data";
 const MCP_REPO = "https://github.com/naelaqel/pypimap/tree/main/mcp";
@@ -47,7 +47,7 @@ function McpPage({ embedded = false }) {
     if (canonical) canonical.setAttribute("href", "https://pypimap.com/mcp");
     return () => {
       document.title =
-        "PyPIMap | Interactive map of the Python package ecosystem";
+        "PyPIMap | PyPI dependency graph - Depends on & Used by";
       if (metaDesc && originalDesc != null)
         metaDesc.setAttribute("content", originalDesc);
       if (canonical && originalCanonical != null)
@@ -226,7 +226,7 @@ API: https://api.pypimap.com/package/api/{name}`}</pre>
               rel="noopener noreferrer"
               className="text-sky-400 underline"
             >
-              10.34740/kaggle/ds/10945692
+              10.34740/kaggle/dsv/23192616
             </a>
             .
           </p>

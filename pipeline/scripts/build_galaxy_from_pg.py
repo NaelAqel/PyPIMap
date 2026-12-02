@@ -29,14 +29,18 @@ DEFAULT_OUT = _PIPELINE / "artifacts" / "galaxy"
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Galaxy artifacts from live Postgres (no ETL)")
+    p = argparse.ArgumentParser(
+        description="Galaxy artifacts from live Postgres (no ETL)"
+    )
     p.add_argument("--host", default="postgres_db")
     p.add_argument("--port", type=int, default=5432)
     p.add_argument("--dbname", default="pg_db")
     p.add_argument("--user", default="user_write")
     p.add_argument("--password", default="")
     p.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
-    p.add_argument("--grid", type=int, default=32, help="Tile grid (NxN). 32 suits ~1M.")
+    p.add_argument(
+        "--grid", type=int, default=32, help="Tile grid (NxN). 32 suits ~1M."
+    )
     p.add_argument("--overview", type=int, default=20000)
     p.add_argument("--oval-aspect", type=float, default=OVAL_ASPECT)
     p.add_argument(
@@ -153,9 +157,7 @@ def run_from_pg(
 ) -> dict:
     """Load active catalog from Postgres, layout, write tiles. Returns status dict."""
     print(f"connecting {user}@{host}:{port}/{dbname} …")
-    conn = _connect(
-        host=host, port=port, dbname=dbname, user=user, password=password
-    )
+    conn = _connect(host=host, port=port, dbname=dbname, user=user, password=password)
     try:
         nodes, edges, stats = load_from_pg(conn)
     finally:

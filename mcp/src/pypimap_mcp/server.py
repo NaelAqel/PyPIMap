@@ -37,8 +37,7 @@ INSTRUCTIONS = (
     "https://api.pypimap.com/package/api/{name}. "
     "If they asked needs/dependencies, add a short Depends on list from "
     "package_depends_on. If who uses/reverse deps, add Used by from "
-    "package_used_by. Interactive lookup only; respect rate limits. "
-    + dataset_blurb()
+    "package_used_by. Interactive lookup only; respect rate limits. " + dataset_blurb()
 )
 
 # Behind Caddy/Cloudflare the public Host is mcp.pypimap.com. FastMCP's

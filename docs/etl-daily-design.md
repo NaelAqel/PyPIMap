@@ -11,6 +11,8 @@ Code:
 | Cron wrapper | `pipeline/run_etl.sh` |
 | Orchestrator | `pipeline/etl.py` |
 | Extract | `pipeline/scripts/etl_to_raw_data.py` |
+| BigQuery day SQL | `pipeline/sql/bigquery.sql` |
+| Day merge SQL | `pipeline/sql/merged_to_raw_data.sql` |
 | Load | `pipeline/scripts/fill_pg.py` |
 | Daily DuckDB SQL | `pipeline/sql/duckdb_to_pg.sql` |
 | Scores / analyze | `pipeline/sql/pg_direct.sql` |
@@ -116,6 +118,19 @@ flowchart TB
 ```
 
 Then `pg_direct.sql` refreshes `importance_score` and runs `ANALYZE`. Then commit + watermark.
+
+---
+
+## Extract (one missing day)
+
+Order inside `etl_to_raw_data.py`:
+
+1. BigQuery via `bigquery.sql` → `pipeline/staging/tmp.parquet`  
+   Display `author` = Credits rule (`author`, else name before `<` in `author_email`).
+2. Owner fallback for rows still missing `author`: distinct `normalized_name` → PyPI JSON `ownership.roles` (Owner only) → `pipeline/staging/owner_authors.parquet`. Fail-open; cache across days in the same run.
+3. `merged_to_raw_data.sql` writes the day file: left-join Owners on the tmp branch (`coalesce(author, owner_author)`), set `is_active_package` from `active_packages.parquet`, append deactivation rows from existing history when needed.
+
+Historical parquet rewrite / silent PG author backfill is out of the daily path (see `docs/plan-author-backfill.md`).
 
 ---
 

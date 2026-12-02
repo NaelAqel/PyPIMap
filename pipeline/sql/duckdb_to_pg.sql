@@ -1,5 +1,5 @@
 set memory_limit = '1GB';
-set threads = 2;
+set threads = 1;
 set preserve_insertion_order = false;
 set temp_directory = '{cwd}/pipeline/staging/duckdb_tmp';
 
@@ -39,71 +39,181 @@ from daily_raw
 join pypi.indecies using(normalized_name);
 
 
--- active_version: PEP 440 active version (prefer final, then highest). last_upload_date: max upload_date
-create temp table last_records as
-select  
-    id
-    ,package_name
-    ,normalized_name
-    ,author
-    ,home_page
-    ,requires_dist
-    ,version
-    ,count(distinct version) over(partition by normalized_name)     releases_count
-    ,min(upload_date) over(partition by normalized_name)            first_upload_date
-    ,max(upload_date) over(partition by normalized_name)            last_upload_date
-    ,is_active_package
-from '{cwd}/pipeline/staging/raw_data/**/*.parquet' q
-join pypi.indecies using(normalized_name) 
+-- Versions already known in Postgres - used to count only new releases today
+create temp table known_versions as
+select distinct normalized_name, version
+from pypi.metadata_cdc
 where normalized_name in (select normalized_name from changed_packages)
-qualify row_number() over (
-    partition by normalized_name
-    order by
-        -- prefer final over pre/dev (PyPI project-page rule)
-        case
-            when regexp_matches(lower(version), '(?:^|[.\-_]|[0-9])(a|b|rc|alpha|beta|c|pre|preview)[0-9]*')
-              or regexp_matches(lower(version), '(?:^|[.\-_])dev')
-            then 1 else 0
-        end asc,
-        -- epoch (PEP 440)
-        coalesce(try_cast(regexp_extract(lower(version), '^([0-9]+)!', 1) as int), 0) desc,
-        -- release segment
-        coalesce(try_cast(split_part(regexp_extract(lower(version),
-            '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 1) as int), 0) desc,
-        coalesce(try_cast(split_part(regexp_extract(lower(version),
-            '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 2) as int), 0) desc,
-        coalesce(try_cast(split_part(regexp_extract(lower(version),
-            '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 3) as int), 0) desc,
-        coalesce(try_cast(split_part(regexp_extract(lower(version),
-            '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 4) as int), 0) desc,
-        coalesce(try_cast(split_part(regexp_extract(lower(version),
-            '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 5) as int), 0) desc,
-        coalesce(try_cast(split_part(regexp_extract(lower(version),
-            '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 6) as int), 0) desc,
-        coalesce(try_cast(split_part(regexp_extract(lower(version),
-            '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 7) as int), 0) desc,
-        coalesce(try_cast(split_part(regexp_extract(lower(version),
-            '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 8) as int), 0) desc,
-        -- pre: none > rc > b > a
-        case
-            when regexp_matches(lower(version), '(?:^|[.\-_]|[0-9])(rc|c|pre|preview)[0-9]*') then 3
-            when regexp_matches(lower(version), '(?:^|[.\-_]|[0-9])(b|beta)[0-9]*') then 2
-            when regexp_matches(lower(version), '(?:^|[.\-_]|[0-9])(a|alpha)[0-9]*') then 1
-            else 4
-        end desc,
-        coalesce(try_cast(regexp_extract(lower(version),
-            '(?:^|[.\-_]|[0-9])(?:a|b|rc|alpha|beta|c|pre|preview)\.?([0-9]+)', 1) as int), 0) desc,
-        -- post
-        case when regexp_matches(lower(version), '(?:^|[.\-_])post') then 1 else 0 end desc,
-        coalesce(try_cast(regexp_extract(lower(version),
-            '(?:^|[.\-_])post\.?([0-9]+)', 1) as int), 0) desc,
-        -- no-dev > dev
-        case when regexp_matches(lower(version), '(?:^|[.\-_])dev') then 0 else 1 end desc,
-        coalesce(try_cast(regexp_extract(lower(version),
-            '(?:^|[.\-_])dev\.?([0-9]+)', 1) as int), 0) desc,
-        upload_date desc,
-        q.inserted_at desc
-) = 1;
+union
+select m.normalized_name, m.active_version
+from pypi.metadata m
+join changed_packages cp using (id);
+
+
+-- Aggregate releases_count / first / last upload from metadata + today only.
+create temp table package_stats as
+select
+    cp.id
+    ,cp.normalized_name
+    ,case
+        when m.id is null then (
+            select count(distinct d.version)
+            from daily_raw d
+            where d.normalized_name = cp.normalized_name
+        )
+        else m.releases_count + (
+            select count(distinct d.version)
+            from daily_raw d
+            where d.normalized_name = cp.normalized_name
+              and not exists (
+                  select 1
+                  from known_versions kv
+                  where kv.normalized_name = d.normalized_name
+                    and kv.version = d.version
+              )
+        )
+     end                                                                    releases_count
+    ,case
+        when m.id is null then (
+            select min(d.upload_date)
+            from daily_raw d
+            where d.normalized_name = cp.normalized_name
+        )
+        else least(
+            m.first_upload_date,
+            (select min(d.upload_date) from daily_raw d where d.normalized_name = cp.normalized_name)
+        )
+     end                                                                    first_upload_date
+    ,case
+        when m.id is null then (
+            select max(d.upload_date)
+            from daily_raw d
+            where d.normalized_name = cp.normalized_name
+        )
+        else greatest(
+            m.last_upload_date,
+            (select max(d.upload_date) from daily_raw d where d.normalized_name = cp.normalized_name)
+        )
+     end                                                                    last_upload_date
+    ,(
+        select d.is_active_package
+        from daily_raw d
+        where d.normalized_name = cp.normalized_name
+        limit 1
+     )                                                                      daily_is_active
+from changed_packages cp
+left join pypi.metadata m using (id);
+
+
+-- Candidate active rows: existing metadata active_version plus today's uploads.
+create temp table version_candidates as
+select
+    cp.id
+    ,m.package_name
+    ,m.normalized_name
+    ,m.author
+    ,m.home_page
+    ,cast(null as varchar[])                                                requires_dist
+    ,m.active_version                                                       version
+    ,cast(m.last_upload_date as timestamptz)                                upload_date
+    ,m.is_active_package
+    ,cast(m.updated_at as timestamptz)                                      inserted_at
+    ,lower(m.active_version)                                                v
+    ,true                                                                   from_metadata
+from changed_packages cp
+join pypi.metadata m using (id)
+union all
+select
+    cp.id
+    ,d.package_name
+    ,d.normalized_name
+    ,d.author
+    ,d.home_page
+    ,d.requires_dist
+    ,d.version
+    ,d.upload_date
+    ,d.is_active_package
+    ,d.inserted_at
+    ,lower(d.version)                                                       v
+    ,false                                                                  from_metadata
+from daily_raw d
+join changed_packages cp using (normalized_name);
+
+
+-- Winner per package via PEP 440 over version_candidates - join package_stats
+create temp table last_records as
+with winners as (
+    select *
+    from version_candidates
+    qualify row_number() over (
+        partition by normalized_name
+        order by
+            -- prefer final over pre/dev (PyPI project-page rule)
+            case
+                when regexp_matches(v, '(?:^|[.\-_]|[0-9])(a|b|rc|alpha|beta|c|pre|preview)[0-9]*')
+                  or regexp_matches(v, '(?:^|[.\-_])dev')
+                then 1 else 0
+            end asc,
+            -- epoch (PEP 440)
+            coalesce(try_cast(regexp_extract(v, '^([0-9]+)!', 1) as int), 0) desc,
+            -- release segment
+            coalesce(try_cast(split_part(regexp_extract(v,
+                '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 1) as int), 0) desc,
+            coalesce(try_cast(split_part(regexp_extract(v,
+                '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 2) as int), 0) desc,
+            coalesce(try_cast(split_part(regexp_extract(v,
+                '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 3) as int), 0) desc,
+            coalesce(try_cast(split_part(regexp_extract(v,
+                '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 4) as int), 0) desc,
+            coalesce(try_cast(split_part(regexp_extract(v,
+                '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 5) as int), 0) desc,
+            coalesce(try_cast(split_part(regexp_extract(v,
+                '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 6) as int), 0) desc,
+            coalesce(try_cast(split_part(regexp_extract(v,
+                '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 7) as int), 0) desc,
+            coalesce(try_cast(split_part(regexp_extract(v,
+                '^(?:[0-9]+!)?([0-9]+(?:\.[0-9]+)*)', 1), '.', 8) as int), 0) desc,
+            -- pre: none > rc > b > a
+            case
+                when regexp_matches(v, '(?:^|[.\-_]|[0-9])(rc|c|pre|preview)[0-9]*') then 3
+                when regexp_matches(v, '(?:^|[.\-_]|[0-9])(b|beta)[0-9]*') then 2
+                when regexp_matches(v, '(?:^|[.\-_]|[0-9])(a|alpha)[0-9]*') then 1
+                else 4
+            end desc,
+            coalesce(try_cast(regexp_extract(v,
+                '(?:^|[.\-_]|[0-9])(?:a|b|rc|alpha|beta|c|pre|preview)\.?([0-9]+)', 1) as int), 0) desc,
+            -- post
+            case when regexp_matches(v, '(?:^|[.\-_])post') then 1 else 0 end desc,
+            coalesce(try_cast(regexp_extract(v,
+                '(?:^|[.\-_])post\.?([0-9]+)', 1) as int), 0) desc,
+            -- no-dev > dev
+            case when regexp_matches(v, '(?:^|[.\-_])dev') then 0 else 1 end desc,
+            coalesce(try_cast(regexp_extract(v,
+                '(?:^|[.\-_])dev\.?([0-9]+)', 1) as int), 0) desc,
+            upload_date desc,
+            inserted_at desc
+    ) = 1
+)
+select
+    w.id
+    ,w.package_name
+    ,w.normalized_name
+    ,w.author
+    ,w.home_page
+    ,w.requires_dist
+    ,w.version
+    ,s.releases_count
+    ,s.first_upload_date
+    ,s.last_upload_date
+    ,coalesce(s.daily_is_active, w.is_active_package)                       is_active_package
+    ,w.from_metadata
+from winners w
+join package_stats s using (normalized_name);
+
+
+drop table if exists version_candidates;
+drop table if exists package_stats;
+drop table if exists known_versions;
 
 
 insert into pypi.metadata_cdc (
@@ -201,6 +311,7 @@ where row(
 );
 
 
+-- Depends-on edges: parse today's requires_dist, or keep old edges if metadata still wins.
 create temp table dependencies as
 with extracted as (
     select 
@@ -209,17 +320,55 @@ with extracted as (
         ,regexp_extract(unnest(requires_dist), 'extra == ["'']([^"'' ]+)["'']', 1)   extra_name
     from last_records
     where is_active_package
+      and requires_dist is not null
+),
+from_requires as (
+    select distinct 
+        child.id                                                                    dependent_id
+        ,parent.id                                                                  depends_on_id
+        ,child.extra_name is null or child.extra_name = ''                          is_core_edge
+    from extracted child 
+    left join pypi.metadata parent
+        on parent.normalized_name = lower(regexp_replace(child.dependency, '[-._]+', '-', 'g'))
+    left join last_records parent_last_records
+        on parent.normalized_name = parent_last_records.normalized_name
+    where coalesce(parent_last_records.is_active_package, parent.is_active_package, false)
+),
+kept_old_raw as (
+    select
+        pc.id                                                                       dependent_id
+        ,unnest(pc.depends_on_core_ids)                                             depends_on_id
+        ,true                                                                       is_core_edge
+    from pypi.package_connections pc
+    join last_records lr on pc.id = lr.id
+    where lr.is_active_package
+      and lr.from_metadata
+    union all
+    select
+        pc.id
+        ,unnest(pc.depends_on_optional_ids)
+        ,false
+    from pypi.package_connections pc
+    join last_records lr on pc.id = lr.id
+    where lr.is_active_package
+      and lr.from_metadata
+),
+kept_old as (
+    -- Same active-parent rule as from_requires: drop deps that went inactive.
+    select
+        e.dependent_id
+        ,e.depends_on_id
+        ,e.is_core_edge
+    from kept_old_raw e
+    left join last_records parent_last_records
+        on parent_last_records.id = e.depends_on_id
+    left join pypi.metadata parent
+        on parent.id = e.depends_on_id
+    where coalesce(parent_last_records.is_active_package, parent.is_active_package, false)
 )
-select distinct 
-    child.id                                                                        dependent_id
-    ,parent.id                                                                      depends_on_id
-    ,child.extra_name is null or child.extra_name = ''                              is_core_edge
-from extracted child 
-left join pypi.metadata parent
-    on parent.normalized_name = lower(regexp_replace(child.dependency, '[-._]+', '-', 'g'))
-left join last_records parent_last_records
-    on parent.normalized_name = parent_last_records.normalized_name
-where coalesce(parent_last_records.is_active_package, parent.is_active_package, false);
+select * from from_requires
+union
+select * from kept_old;
 
 
 drop table if exists last_records;

@@ -5,7 +5,7 @@ const TOOLS = [
   ["search_packages", "Search by package name or author"],
   [
     "package_info",
-    "Metadata, Depends on / Used by counts, importance_score",
+    "Metadata (author, source_url), Depends on / Used by counts, importance_score",
   ],
   [
     "package_depends_on",
@@ -149,6 +149,15 @@ function McpPage({ embedded = false }) {
               dependents, reverse deps, who uses)
             </li>
             <li>
+              <strong>Author</strong> - display name (
+              <code className="text-slate-300 text-xs">author</code>)
+            </li>
+            <li>
+              <strong>Source</strong> - forge / repository URL when known (
+              <code className="text-slate-300 text-xs">source_url</code>), not a
+              generic homepage
+            </li>
+            <li>
               <strong>Core / optional</strong> - required vs extras edges
             </li>
             <li>
@@ -179,7 +188,7 @@ Author: {author}.
 Depends on: {depends_on_core_counts} core / {depends_on_optional_counts} optional.
 Used by: {used_by_core_counts} core / {used_by_optional_counts} optional.
 Importance: {importance_score} (used_by_core + 0.3 x used_by_optional; higher = more packages depend on this one).
-Home: {home_page}
+Source: {source_url}
 PyPIMap: https://pypimap.com/ (pin "{package_name}")
 API: https://api.pypimap.com/package/api/{name}`}</pre>
           <p className="text-slate-400 text-sm mt-2 leading-relaxed">

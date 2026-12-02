@@ -42,6 +42,8 @@ Start by searching for any package on PyPI. The pin panel shows metadata; Depend
 
 - **Depends on** - packages the pinned package needs (also: dependencies, requires, needs, imports).
 - **Used by** - packages that need the pinned package (also: dependents, reverse deps, who uses).
+- **Author** - display name for the package (Credits Author, with Owner fallback when Credits are empty). API field: `author`.
+- **Source** - forge / repository URL when known (not a generic homepage). API field: `source_url`.
 - **optional** - extras / non-required relationships (toggle in the pin panel); core edges are required.
 - **active_version** - under [PEP 440](https://peps.python.org/pep-0440/), preferring a final release when one exists (same idea as the PyPI project page), not the most recently uploaded tag.
 

@@ -3,7 +3,7 @@ import { formatDate } from "../../utils/formatDate";
 import { authorOrFallback } from "../../utils/nullGuards";
 import MetricsGrid from "../panel/MetricsGrid";
 
-function isHomepageUsable(value) {
+function isSourceUsable(value) {
   return value && String(value).toLowerCase() !== "not available";
 }
 
@@ -128,15 +128,15 @@ function ExplorerPackageCard({
         >
           Stats
         </a>
-        {isHomepageUsable(data.home_page) && (
+        {isSourceUsable(data.source_url) && (
           <>
             {" · "}
             <a
-              href={data.home_page}
+              href={data.source_url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Home
+              Source
             </a>
           </>
         )}

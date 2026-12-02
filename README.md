@@ -36,7 +36,7 @@ The Galaxy zoom/pin feel is inspired by [Open Model Family Tree / Model Galaxy](
 - **Galaxy map** - zoom and search across many packages
 - **Explorer graph** - Depends on / Used by, core vs optional
 - **Expand / recenter** - keep exploring without losing place
-- **Package metadata** - including `importance_score` and PEP 440 `active_version`
+- **Package metadata** - including `author`, `source_url` (Source), `importance_score`, and PEP 440 `active_version`
 - **Daily ETL** - plus public Parquet / Kaggle data
 - **Hosted MCP** for AI agents: [pypimap.com/mcp](https://pypimap.com/mcp)
 

@@ -97,23 +97,9 @@ Caddy routing:
 
 ## Pipeline
 
-### Start
+Cron: `pipeline/run_etl.sh` on `/app/prod` → extract → Postgres load → Galaxy (fail-open) → rsync/push `raw_data/` to `daily_parquet_after_etl`.
 
-`pipeline/etl.py` runs in order:
-
-1. Extract (`etl_to_raw_data.py`)
-2. Load into Postgres (`fill_pg.py`)
-3. Rebuild Galaxy (`run_galaxy_post_etl.py`) - fail-open
-
-If extract/load fails, the run fails. If only Galaxy fails, package data is still OK.
-
-### Extract and load
-
-- `etl_to_raw_data.py` + `pipeline/sql/bigquery.sql` → Parquet
-- `fill_pg.py` + SQL under `pipeline/sql/` → Postgres
-- Full recreate uses stage tables, then rename in `pg_direct_migration.sql`
-
-### Main tables
+Daily load is inductive (Postgres + one day’s parquet) so DuckDB fits in 1 GB on CX23. Design, diagrams, and per-stage logic: **[etl-daily-design.md](etl-daily-design.md)**.
 
 | Table | Role |
 |---|---|
@@ -124,12 +110,7 @@ If extract/load fails, the run fails. If only Galaxy fails, package data is stil
 
 The spelling `indecies` is old and kept on purpose. Rename only with a careful migration.
 
-### Galaxy after ETL
-
-1. `run_galaxy_post_etl.py` calls `build_galaxy_from_pg.py`
-2. Positions come from `galaxy_layout.py` (see **Galaxy node placement** below)
-3. `build_map_tiles.py` writes tiles under `pipeline/artifacts/galaxy/`
-4. The graph file stores **nodes only**. Pin edges come from the live `/graph` API (not a big `neighbors.json` file)
+Galaxy after ETL: `run_galaxy_post_etl.py` → `build_galaxy_from_pg.py` / `galaxy_layout.py` (see **Galaxy node placement**) → tiles under `pipeline/artifacts/galaxy/`. Graph file stores **nodes only**; pin edges come from the live `/graph` API.
 
 ## Backend
 

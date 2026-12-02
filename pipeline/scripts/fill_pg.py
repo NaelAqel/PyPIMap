@@ -45,6 +45,8 @@ def main(cwd, DB_URL, recreate_tables=False, processing_dates=None):
     if processing_dates is None:
         processing_dates = [datetime.now(timezone.utc).date() - timedelta(days=1)]
 
+    Path(f"{cwd}/pipeline/staging/duckdb_tmp").mkdir(parents=True, exist_ok=True)
+
     print("  Connecting to Postgres ... ", end="", flush=True)
     with psycopg.connect(DB_URL) as pg_conn, pg_conn.cursor() as cursor:
         print("Done.")

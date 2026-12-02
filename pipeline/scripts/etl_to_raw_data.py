@@ -1,4 +1,5 @@
 import re
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -53,6 +54,110 @@ def get_missed_raw_dates(cwd):
     ]
 
 
+def _fetch_owner_author(client, normalized_name):
+    """Return Owner usernames or None. Fail-open on errors / missing project."""
+    for attempt in range(3):
+        try:
+            response = client.get(f"https://pypi.org/pypi/{normalized_name}/json")
+            if response.status_code == 404:
+                return None
+            if response.status_code == 429:
+                time.sleep(2**attempt)
+                continue
+            response.raise_for_status()
+            payload = response.json()
+            roles = (payload.get("ownership") or {}).get("roles") or []
+            owners = sorted(
+                {r["user"] for r in roles if r.get("role") == "Owner" and r.get("user")}
+            )
+            return ", ".join(owners) if owners else None
+        except Exception as exc:  # noqa: BLE001 - fail-open for one name
+            if attempt == 2:
+                print(f"\n    warn: owner fetch failed for {normalized_name}: {exc}")
+                return None
+            time.sleep(2**attempt)
+    return None
+
+
+def fill_owner_authors_stage(cwd, duck_conn, owner_cache):
+    """Distinct null-author names in tmp.parquet → owner_authors.parquet.
+
+    Join key is normalized_name. Only successful Owner fills are written.
+    owner_cache is shared across days in one ETL run to avoid re-fetches.
+    """
+    stage_path = f"{cwd}/pipeline/staging/owner_authors.parquet"
+    names = [
+        row[0]
+        for row in duck_conn.execute(
+            f"""
+            select distinct normalized_name
+            from '{cwd}/pipeline/staging/tmp.parquet'
+            where author is null or trim(author) = ''
+            """
+        ).fetchall()
+    ]
+
+    if not names:
+        pq.write_table(
+            pa.Table.from_pylist(
+                [],
+                schema=pa.schema(
+                    [
+                        ("normalized_name", pa.string()),
+                        ("owner_author", pa.string()),
+                    ]
+                ),
+            ),
+            stage_path,
+            compression="ZSTD",
+        )
+        print("  Owner fallback: no empty authors in tmp.")
+        return
+
+    filled = []
+    to_fetch = []
+    for normalized_name in names:
+        if normalized_name in owner_cache:
+            cached = owner_cache[normalized_name]
+            if cached:
+                filled.append(
+                    {"normalized_name": normalized_name, "owner_author": cached}
+                )
+            continue
+        to_fetch.append(normalized_name)
+
+    print(
+        f"  Owner fallback: {len(to_fetch)} to fetch "
+        f"({len(names) - len(to_fetch)} cache hits) ... ",
+        end="",
+        flush=True,
+    )
+
+    with httpx.Client(follow_redirects=True, timeout=30.0) as client:
+        for normalized_name in to_fetch:
+            owner = _fetch_owner_author(client, normalized_name)
+            owner_cache[normalized_name] = owner
+            if owner:
+                filled.append(
+                    {"normalized_name": normalized_name, "owner_author": owner}
+                )
+
+    pq.write_table(
+        pa.Table.from_pylist(
+            filled,
+            schema=pa.schema(
+                [
+                    ("normalized_name", pa.string()),
+                    ("owner_author", pa.string()),
+                ]
+            ),
+        ),
+        stage_path,
+        compression="ZSTD",
+    )
+    print(f"Done ({len(filled)} filled).")
+
+
 def elt_bigquery_to_raw_data(cwd, missing_dates=None):
     missing_dates = missing_dates or []
 
@@ -81,6 +186,8 @@ def elt_bigquery_to_raw_data(cwd, missing_dates=None):
             ("upload_date", pa.timestamp("us", tz="UTC")),
         ]
     )
+
+    owner_cache = {}
 
     with duckdb.connect() as duck_conn:
         for day in missing_dates:
@@ -113,6 +220,9 @@ def elt_bigquery_to_raw_data(cwd, missing_dates=None):
                         writer.write_table(
                             pa.Table.from_pylist(rows, schema=raw_schema)
                         )
+            print("Done.")
+
+            fill_owner_authors_stage(cwd, duck_conn, owner_cache)
 
             duck_conn.execute(
                 add_active_column_query.format(
@@ -120,7 +230,9 @@ def elt_bigquery_to_raw_data(cwd, missing_dates=None):
                     file_name=f"{output_dir.resolve()!s}/{day.day:02d}.parquet",
                 )
             )
-            print("Done.")
+            print(
+                f"  Merged year={day.year}/month={day.month:02d}/{day.day:02d}.parquet."
+            )
 
     return missing_dates
 

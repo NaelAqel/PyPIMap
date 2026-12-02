@@ -2,6 +2,11 @@ create temp table active_packages as
 select normalized_name from '{cwd}/pipeline/staging/active_packages.parquet';
 
 
+create temp table owner_authors as
+select normalized_name, owner_author
+from '{cwd}/pipeline/staging/owner_authors.parquet';
+
+
 create temp table deactivated_packages as
 with latest_states as (
     select
@@ -25,10 +30,17 @@ where ls.latest_state.is_active_package
 
 copy (
     select
-        pr.*
+        pr.package_name
+        ,pr.normalized_name
+        ,coalesce(nullif(trim(pr.author), ''), oa.owner_author) author
+        ,pr.home_page
+        ,pr.requires_dist
+        ,pr.version
+        ,pr.upload_date
         ,ap.normalized_name is not null is_active_package
         ,now() inserted_at
     from '{cwd}/pipeline/staging/tmp.parquet' pr
+    left join owner_authors oa using(normalized_name)
     left join active_packages ap using(normalized_name)
 
     union all
@@ -46,4 +58,5 @@ copy (
 
 
 drop table if exists active_packages;
+drop table if exists owner_authors;
 drop table if exists deactivated_packages;

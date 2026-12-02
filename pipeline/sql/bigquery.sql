@@ -2,7 +2,17 @@ with base as (
     select distinct
         name                                                                                      package_name
         ,lower(regexp_replace(name, r'[-._]+', '-'))                                              normalized_name
-        ,last_value(author ignore nulls) over
+        -- Credits Author: author, else name before '<' in author_email (to match pypi)
+        ,last_value(
+            coalesce(
+                nullif(trim(author), ''),
+                if(
+                    strpos(author_email, '<') > 0,
+                    nullif(trim(split(author_email, '<')[safe_offset(0)]), ''),
+                    null
+                )
+            ) ignore nulls
+        ) over
             (partition by lower(regexp_replace(name, r'[-._]+', '-')), version 
              order by upload_time rows between unbounded preceding and unbounded following)       author
         ,last_value(home_page ignore nulls) over

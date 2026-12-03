@@ -8,7 +8,7 @@ import GuidePage from "../guide/GuidePage";
 import McpPage from "../mcp/McpPage";
 import GalaxyView from "../views/GalaxyView";
 
-const DOI_URL = "https://doi.org/10.34740/kaggle/dsv/23192616";
+const DOI_URL = "https://doi.org/10.34740/kaggle/ds/10945692";
 const GITHUB_URL = "https://github.com/naelaqel/PyPIMap";
 
 function NavLink({ view, label, activeView, onNavigate }) {

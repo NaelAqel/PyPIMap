@@ -20,7 +20,7 @@ const TOOLS = [
 
 const HOSTED_MCP = "https://mcp.pypimap.com/mcp";
 const API_DOCS = "https://api.pypimap.com/docs";
-const DOI_URL = "https://doi.org/10.34740/kaggle/dsv/23192616";
+const DOI_URL = "https://doi.org/10.34740/kaggle/ds/10945692";
 const KAGGLE_URL =
   "https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data";
 const MCP_REPO = "https://github.com/naelaqel/pypimap/tree/main/mcp";
@@ -235,7 +235,7 @@ API: https://api.pypimap.com/package/api/{name}`}</pre>
               rel="noopener noreferrer"
               className="text-sky-400 underline"
             >
-              10.34740/kaggle/dsv/23192616
+              10.34740/kaggle/ds/10945692
             </a>
             .
           </p>

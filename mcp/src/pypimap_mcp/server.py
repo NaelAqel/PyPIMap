@@ -28,10 +28,11 @@ INSTRUCTIONS = (
     "requires, needs, imports). Used by = packages that need this one "
     "(also: dependents, reverse deps, who uses). Author = display name "
     "(field author). Source = forge/repository URL when known (field "
-    "source_url), not a generic homepage. Core/optional = required vs "
-    "extras. active_version = PEP 440 active release (prefer final). "
-    "importance_score = used_by_core_counts + 0.3 * used_by_optional_counts. "
-    "parent/child is ambiguous - prefer Depends on / Used by. "
+    "source_url). Not a generic homepage. Core/optional = required vs "
+    "extras. active_version = PEP 440 active release (prefer final). Not "
+    "last upload time. importance_score = used_by_core_counts + 0.3 * "
+    "used_by_optional_counts. parent/child is ambiguous - prefer Depends on "
+    "/ Used by. "
     "After package_info, answer in a short card: name, active_version, author, "
     "Depends on counts, Used by counts, importance_score with meaning "
     "(used_by_core + 0.3 * used_by_optional; higher = more packages depend "
@@ -39,7 +40,7 @@ INSTRUCTIONS = (
     "https://api.pypimap.com/package/api/{name}. "
     "If they asked needs/dependencies, add a short Depends on list from "
     "package_depends_on. If who uses/reverse deps, add Used by from "
-    "package_used_by. Interactive lookup only; respect rate limits. " + dataset_blurb()
+    "package_used_by. Interactive lookup only. Respect rate limits. " + dataset_blurb()
 )
 
 # Behind Caddy/Cloudflare the public Host is mcp.pypimap.com. FastMCP's

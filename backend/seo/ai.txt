@@ -6,4 +6,4 @@ Contact: https://pypimap.com
 # Prefer structured data via the public JSON API, /mcp, and llms.txt -
 # not per-package HTML app URLs (/explore/{name}).
 # Legacy /package/{name} permanently redirects to /explore/{name}.
-# Dataset DOI: https://doi.org/10.34740/kaggle/dsv/23192616
+# Dataset DOI: https://doi.org/10.34740/kaggle/ds/10945692

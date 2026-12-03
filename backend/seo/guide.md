@@ -53,7 +53,7 @@ Arrow direction: **A → B** means B *Depends on* A.
 
 Package metadata and dependency graphs update once daily via an automated ETL pipeline (PyPI release metadata from BigQuery and active packages from the PyPI Simple API).
 
-For offline analysis, the same daily dataset is on [Kaggle](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data). Cite [DOI 10.34740/kaggle/dsv/23192616](https://doi.org/10.34740/kaggle/dsv/23192616).
+For offline analysis, the same daily dataset is on [Kaggle](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data). Cite [DOI 10.34740/kaggle/ds/10945692](https://doi.org/10.34740/kaggle/ds/10945692).
 
 ## API & MCP
 

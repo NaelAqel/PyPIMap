@@ -8,4 +8,4 @@ Explore what a package **Depends on**, who it is **Used by**, and browse the Gal
 - Guide: [pypimap.com/guide](https://pypimap.com/guide) ([guide.md](https://pypimap.com/guide.md))
 - MCP: [pypimap.com/mcp](https://pypimap.com/mcp)
 - API docs: [api.pypimap.com/docs](https://api.pypimap.com/docs)
-- Dataset DOI: [10.34740/kaggle/dsv/23192616](https://doi.org/10.34740/kaggle/dsv/23192616)
+- Dataset DOI: [10.34740/kaggle/ds/10945692](https://doi.org/10.34740/kaggle/ds/10945692)

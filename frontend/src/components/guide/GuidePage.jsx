@@ -117,13 +117,13 @@ function GuidePage({ embedded = false }) {
             </li>
             <li>
               <strong className="text-white">Author</strong> - display name for
-              the package (Credits Author, with Owner fallback when Credits are
-              empty). API field:{" "}
+              the package. From package credits when present. If empty, we use
+              PyPI Owner names when we can. API field:{" "}
               <code className="text-slate-300 text-xs">author</code>.
             </li>
             <li>
               <strong className="text-white">Source</strong> - forge / repository
-              URL when known (not a generic homepage). API field:{" "}
+              URL when known. Not a generic homepage. API field:{" "}
               <code className="text-slate-300 text-xs">source_url</code>.
             </li>
             <li>

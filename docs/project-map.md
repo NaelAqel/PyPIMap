@@ -24,11 +24,11 @@ Main parts of the site:
 
 ## Engineering note
 
-Most hard data work lives in the pipeline and SQL.
+Most heavy data work lives in the pipeline and SQL.
 
-We do heavy work once (BigQuery, cleaning, name rules, dependency lists). Then the website and the Kaggle dataset reuse that data.
+We do hard work once (BigQuery, cleaning, name rules, dependency lists). Then the website and the Kaggle dataset reuse that data.
 
-Prefer small daily updates and clear SQL unless a measurement shows you need something else.
+Prefer small daily updates and clear SQL. Change that only when a measurement says you must.
 
 ## End-to-end flow
 
@@ -54,7 +54,7 @@ flowchart TB
     CADDY --> MCP[mcp service]
 ```
 
-1. ETL reads package data from BigQuery and checks which packages are active.
+1. ETL reads package data from BigQuery. It also checks which packages are active.
 2. It writes daily Parquet files under `pipeline/staging/raw_data/`.
 3. DuckDB loads data into PostgreSQL (metadata and Depends on / Used by lists).
 4. A Galaxy job rebuilds package positions and map tiles from Postgres. If Galaxy fails, the main ETL can still succeed (**fail-open**).
@@ -83,10 +83,12 @@ Useful fields in the snapshot:
 
 Production path: **Cloudflare → Caddy → Docker** on Hetzner.
 
-- App code: `/app/prod` on branch `main`
+- App code: `/app/prod` (usually branch `dev` or `main` as you deploy)
 - ETL data copy: `/app/etl` on branch `daily_parquet_after_etl`
 
 Compose services: `postgres_db`, `db_seeder`, `backend`, `frontend`, `mcp`, `caddy`, `pipeline` (cron profile).
+
+On the server, do not start `db_seeder` by accident. Prefer an explicit service list. See `.cursor/rules/server-no-db-seeder.mdc`.
 
 Caddy routing:
 
@@ -99,7 +101,7 @@ Caddy routing:
 
 Cron: `pipeline/run_etl.sh` on `/app/prod` → extract → Postgres load → Galaxy (fail-open) → rsync/push `raw_data/` to `daily_parquet_after_etl`.
 
-Daily load is inductive (Postgres + one day’s parquet) so DuckDB fits in 1 GB on CX23. Design, diagrams, and per-stage logic: **[etl-daily-design.md](etl-daily-design.md)**.
+Daily load is inductive (Postgres + one day’s parquet). That keeps DuckDB inside about 1 GB on CX23. Design and per-stage logic: **[etl-daily-design.md](etl-daily-design.md)**.
 
 | Table | Role |
 |---|---|
@@ -108,9 +110,9 @@ Daily load is inductive (Postgres + one day’s parquet) so DuckDB fits in 1 GB 
 | `pypi.metadata` | Current metadata and scores (`author`, `source_url`, …) |
 | `pypi.package_connections` | Depends on / Used by IDs and counts |
 
-The spelling `indecies` is old and kept on purpose. Rename only with a careful migration.
+The spelling `indecies` is old on purpose. Rename only with a careful migration.
 
-Galaxy after ETL: `run_galaxy_post_etl.py` → `build_galaxy_from_pg.py` / `galaxy_layout.py` (see **Galaxy node placement**) → tiles under `pipeline/artifacts/galaxy/`. Graph file stores **nodes only**; pin edges come from the live `/graph` API.
+Galaxy after ETL: `run_galaxy_post_etl.py` → `build_galaxy_from_pg.py` / `galaxy_layout.py` (see **Galaxy node placement**) → tiles under `pipeline/artifacts/galaxy/`. The graph file stores **nodes only**. Pin edges come from the live `/graph` API.
 
 ## Backend
 
@@ -131,7 +133,7 @@ Main file: `backend/main.py`.
   - Far zoom uses LOD (fewer ambient dots); closer zoom shows more detail
   - First visit: short spotlight tour (`GalaxyTour.jsx`, localStorage dismiss)
   - Mobile: package panel is a bottom sheet; landscape uses a slim side column
-- Guide (`/guide`, also `/guide.md`) is the crawlable how-to page; the tour is SPA-only and not part of SEO HTML shells
+- Guide (`/guide`, also `/guide.md`) is the crawlable how-to page. The tour is SPA-only. It is not part of SEO HTML shells.
 - Explorer: force graph for Depends on / Used by
 - App shell and state: `App.jsx`, `AppShell.jsx`, `appStore.js`
 - Explorer data: `useGraphData.js` → API → `GraphCanvas.jsx`

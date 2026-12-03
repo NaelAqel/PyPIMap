@@ -4,7 +4,7 @@ Read-only [Model Context Protocol](https://modelcontextprotocol.io/) server over
 
 Product docs: [pypimap.com/mcp](https://pypimap.com/mcp) (same as frontend `/mcp`).
 
-Does **not** talk to Postgres. Tools call `https://api.pypimap.com` (override with `PYPIMAP_API_BASE`).
+This server does **not** talk to Postgres. Tools call `https://api.pypimap.com` (override with `PYPIMAP_API_BASE`).
 
 ## Start here - pick A or B
 
@@ -13,7 +13,7 @@ Does **not** talk to Postgres. Tools call `https://api.pypimap.com` (override wi
 | **A. Hosted URL** | Paste `https://mcp.pypimap.com/mcp` | The AI product has "add remote MCP" / "server URL" (streamable HTTP) |
 | **B. Local (stdio)** | Install this package and point the app at `pypimap-mcp` | The product only supports a **local** MCP server |
 
-No MCP in the product -> use the [public JSON API](https://api.pypimap.com/docs). That is the client's limit, not "MCP is down."
+No MCP in the product? Use the [public JSON API](https://api.pypimap.com/docs). That is a client limit, not "MCP is down."
 
 Examples (UI labels change; not guarantees):
 
@@ -36,9 +36,9 @@ Examples (UI labels change; not guarantees):
 - **Depends on** - packages this one needs (also: dependencies, requires, needs, imports)
 - **Used by** - packages that need this one (also: dependents, reverse deps, who uses)
 - **Author** - display name (API: `author`)
-- **Source** - forge / repository URL when known (API: `source_url`), not a generic homepage
+- **Source** - forge / repository URL when known (API: `source_url`). Not a generic homepage
 - **Core / optional** - required vs extras edges
-- **active_version** - PEP 440 active release (prefer final), not last upload time
+- **active_version** - PEP 440 active release (prefer final). Not last upload time
 - **importance_score** = `used_by_core_counts + 0.3 * used_by_optional_counts`
 - **parent / child** - ambiguous; prefer Depends on / Used by
 
@@ -57,8 +57,7 @@ PyPIMap: https://pypimap.com/ (pin "{package_name}")
 API: https://api.pypimap.com/package/api/{name}
 ```
 
-
-Add a short Depends on / Used by list when the question asked for that direction.
+Add a short Depends on / Used by list when the question asks for that direction.
 
 Bulk offline data: [Kaggle dataset](https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data) · DOI [10.34740/kaggle/dsv/23192616](https://doi.org/10.34740/kaggle/dsv/23192616).
 
@@ -111,7 +110,3 @@ pypimap-mcp --transport streamable-http --host 127.0.0.1 --port 8765
 Default rate limits (HTTP only): **60 req/min** and **2000 req/day** per client IP. Override with `--rate-limit-per-min` / `--rate-limit-per-day` or `PYPIMAP_MCP_RATE_PER_MIN` / `PYPIMAP_MCP_RATE_PER_DAY`.
 
 Logs go to stderr (`PYPIMAP_MCP_LOG_LEVEL`, default `INFO`).
-
-## Ops note
-
-Hosted MCP is already live (`mcp.pypimap.com` → Caddy → Docker `mcp`). Docs-only changes need a frontend/backend rebuild for `/mcp` and `llms.txt`; rebuild the `mcp` image when this package’s `INSTRUCTIONS` / tool text change. After deploy, purge Cloudflare for `/mcp` and `/llms.txt` if the edge still serves an old body.

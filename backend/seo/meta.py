@@ -93,7 +93,7 @@ _WEB_APP: dict[str, Any] = {
             "Pre-vectorized pipeline node snapshots for dependency analysis."
         ),
         "url": "https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data",
-        "identifier": "https://doi.org/10.34740/kaggle/dsv/23192616",
+        "identifier": "https://doi.org/10.34740/kaggle/ds/10945692",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": {"@id": _PERSON_ID},
     },

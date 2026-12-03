@@ -90,10 +90,13 @@ Compose services: `postgres_db`, `db_seeder`, `backend`, `frontend`, `mcp`, `cad
 
 Caddy routing:
 
+- `www.pypimap.com` **301** → `https://pypimap.com{uri}` (ACME cert for www)
+- Trailing `/` (except bare `/`) **301** to the slashless path on apex and `api` before proxy (keeps https)
 - These paths go to FastAPI: `/` (home only), `/package/*`, `/explore*`, `/guide`, `/guide.md`, `/index.md`, `/mcp`, `/galaxy/*`, sitemap, crawler files
-- Other `pypimap.com` paths go to the frontend (`serve` without SPA fallback, so unknown paths 404)
+- Other `pypimap.com` paths go to the frontend (`serve` without SPA fallback; `frontend/public/404.html` is the titled 404 page)
 - `api.pypimap.com` → FastAPI
 - `mcp.pypimap.com` → MCP service
+- Backend uvicorn uses `--proxy-headers` so any remaining absolute redirects stay https
 
 ## Pipeline
 

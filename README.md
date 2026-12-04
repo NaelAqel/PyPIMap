@@ -48,14 +48,55 @@ The Galaxy zoom and pin feel is inspired by [Open Model Family Tree / Model Gala
 - **Infra:** Hetzner, Cloudflare, Caddy; Docker Compose or Podman Compose
 - **MCP:** [`mcp/`](./mcp/README.md) at `https://mcp.pypimap.com/mcp`
 
-## MCP (agents)
+## MCP server
 
-Tools: `search_packages`, `package_info`, `package_depends_on`, `package_used_by`, `last_update`.
+Hosted URL (streamable HTTP): `https://mcp.pypimap.com/mcp`
 
-Pick **A** or **B** (details: [pypimap.com/mcp](https://pypimap.com/mcp)):
+Product docs: [pypimap.com/mcp](https://pypimap.com/mcp).
 
-- **A. Hosted URL** (streamable HTTP): `https://mcp.pypimap.com/mcp` - when the AI product supports a remote MCP / server URL
-- **B. Local stdio**: install from [`mcp/README.md`](./mcp/README.md) - Cursor, Claude Desktop, and similar
+### Tools
+
+| Tool | What it does |
+| --- | --- |
+| `search_packages` | Search active packages by name or author |
+| `package_info` | Metadata, Depends on / Used by counts, importance |
+| `package_depends_on` | What the package needs (dependencies) |
+| `package_used_by` | Who needs the package (dependents) |
+| `last_update` | Pipeline freshness |
+
+### Connect (remote URL)
+
+Cursor (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "pypimap": {
+      "url": "https://mcp.pypimap.com/mcp"
+    }
+  }
+}
+```
+
+Claude Desktop (remote / server URL when the client allows it):
+
+```json
+{
+  "mcpServers": {
+    "pypimap": {
+      "url": "https://mcp.pypimap.com/mcp"
+    }
+  }
+}
+```
+
+If the product only supports local stdio, see [`mcp/README.md`](./mcp/README.md) (plug B). Claude Desktop often rejects the hosted URL - use local install then.
+
+### Example questions
+
+- Which packages depend on requests?
+- What does fastapi depend on?
+- How important is numpy in the ecosystem?
 
 No MCP in the product? Use the [public JSON API](https://api.pypimap.com/docs).
 

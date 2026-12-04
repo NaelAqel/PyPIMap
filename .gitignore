@@ -4,6 +4,8 @@
 !example.json
 !package.json 
 !package-lock.json 
+!mcp/server.json
+
 production_secrets/
 *.pem
 

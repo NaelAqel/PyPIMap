@@ -20,7 +20,7 @@ const TOOLS = [
 
 const HOSTED_MCP = "https://mcp.pypimap.com/mcp";
 const API_DOCS = "https://api.pypimap.com/docs";
-const DOI_URL = "https://doi.org/10.34740/kaggle/dsv/23192616";
+const DOI_URL = "https://doi.org/10.34740/kaggle/ds/10945692";
 const KAGGLE_URL =
   "https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data";
 const MCP_REPO = "https://github.com/naelaqel/pypimap/tree/main/mcp";
@@ -70,9 +70,9 @@ function McpPage({ embedded = false }) {
           </p>
           <h1 className="text-3xl font-bold text-white">PyPIMap MCP</h1>
           <p className="text-slate-300 leading-relaxed mt-3">
-            MCP is a plug so an AI app can call PyPIMap tools (search,{" "}
-            <strong>Depends on</strong>, <strong>Used by</strong>) instead of
-            pasting API results by hand. Read-only{" "}
+            MCP lets an AI app call PyPIMap tools (search,{" "}
+            <strong>Depends on</strong>, <strong>Used by</strong>) without
+            pasting API results by hand. It is read-only{" "}
             <a
               href="https://modelcontextprotocol.io/"
               target="_blank"
@@ -81,7 +81,8 @@ function McpPage({ embedded = false }) {
             >
               Model Context Protocol
             </a>{" "}
-            over the public API - interactive lookup, not a bulk catalog dump.
+            over the public API. Use it for interactive lookup, not a bulk
+            catalog dump.
           </p>
         </div>
 
@@ -154,15 +155,15 @@ function McpPage({ embedded = false }) {
             </li>
             <li>
               <strong>Source</strong> - forge / repository URL when known (
-              <code className="text-slate-300 text-xs">source_url</code>), not a
-              generic homepage
+              <code className="text-slate-300 text-xs">source_url</code>). Not a
+              generic homepage.
             </li>
             <li>
               <strong>Core / optional</strong> - required vs extras edges
             </li>
             <li>
               <strong>active_version</strong> - PEP 440 active release (prefer
-              final), not last upload time
+              final). Not last upload time.
             </li>
             <li>
               <strong>importance_score</strong> = used_by_core_counts + 0.3 x
@@ -235,7 +236,7 @@ API: https://api.pypimap.com/package/api/{name}`}</pre>
               rel="noopener noreferrer"
               className="text-sky-400 underline"
             >
-              10.34740/kaggle/dsv/23192616
+              10.34740/kaggle/ds/10945692
             </a>
             .
           </p>

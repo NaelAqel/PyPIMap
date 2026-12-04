@@ -1,63 +1,90 @@
+# Apex www -> bare domain (ACME cert for www via this site block).
+www.pypimap.com {
+	redir https://pypimap.com{uri} permanent
+}
+
 pypimap.com {
-    # Exact `/` only - path `/` alone would match every URL. Rankable shell + JSON-LD.
-    @home path_regexp ^/$
-    handle @home {
-        reverse_proxy backend:8000
-    }
+	# One https 301 to the slashless path. Stops FastAPI/Starlette from
+	# emitting Location: http://... behind Cloudflare (no scheme yet).
+	# Bare `/` does not match (needs a char before the final /).
+	@trail path_regexp trail ^(.+)/$
+	redir @trail {http.regexp.trail.1} permanent
 
-    handle /package/* {
-        reverse_proxy backend:8000
-    }
+	# Exact `/` only - path `/` alone would match every URL. Rankable shell + JSON-LD.
+	@home path_regexp ^/$
+	handle @home {
+		reverse_proxy backend:8000
+	}
 
-    handle /explore* {
-        reverse_proxy backend:8000
-    }
+	handle /package/* {
+		reverse_proxy backend:8000
+	}
 
-    handle /guide {
-        reverse_proxy backend:8000
-    }
+	handle /explore* {
+		reverse_proxy backend:8000
+	}
 
-    handle /guide.md {
-        reverse_proxy backend:8000
-    }
+	handle /guide {
+		reverse_proxy backend:8000
+	}
 
-    handle /index.md {
-        reverse_proxy backend:8000
-    }
+	handle /guide.md {
+		reverse_proxy backend:8000
+	}
 
-    handle /mcp {
-        reverse_proxy backend:8000
-    }
+	handle /index.md {
+		reverse_proxy backend:8000
+	}
 
-    handle /galaxy/* {
-        reverse_proxy backend:8000
-    }
+	handle /mcp {
+		reverse_proxy backend:8000
+	}
 
-    handle /sitemap*.xml {
-        reverse_proxy backend:8000
-    }
+	handle /galaxy/* {
+		reverse_proxy backend:8000
+	}
 
-    handle /robots.txt {
-        reverse_proxy backend:8000
-    }
+	handle /sitemap*.xml {
+		reverse_proxy backend:8000
+	}
 
-    handle /ai.txt {
-        reverse_proxy backend:8000
-    }
+	handle /robots.txt {
+		reverse_proxy backend:8000
+	}
 
-    handle /llms.txt {
-        reverse_proxy backend:8000
-    }
+	handle /ai.txt {
+		reverse_proxy backend:8000
+	}
 
-    handle {
-        reverse_proxy frontend:3000
-    }
+	handle /llms.txt {
+		reverse_proxy backend:8000
+	}
+
+	# serve has no custom 404.html hook. Turn frontend 404 into a Caddy error,
+	# then serve the titled static page (keeps status 404).
+	handle {
+		reverse_proxy frontend:3000 {
+			@frontend404 status 404
+			handle_response @frontend404 {
+				error 404
+			}
+		}
+	}
+
+	handle_errors {
+		rewrite * /404.html
+		root * /etc/caddy/errors
+		file_server
+	}
 }
 
 api.pypimap.com {
-    reverse_proxy backend:8000
+	@trail path_regexp trail ^(.+)/$
+	redir @trail {http.regexp.trail.1} permanent
+
+	reverse_proxy backend:8000
 }
 
 mcp.pypimap.com {
-    reverse_proxy mcp:8765
+	reverse_proxy mcp:8765
 }

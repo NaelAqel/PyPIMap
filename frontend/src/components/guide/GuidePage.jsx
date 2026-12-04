@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useAppStore } from "../../store/appStore";
 
-const DOI_URL = "https://doi.org/10.34740/kaggle/dsv/23192616";
+const DOI_URL = "https://doi.org/10.34740/kaggle/ds/10945692";
 const KAGGLE_URL =
   "https://www.kaggle.com/datasets/naelaqel/pypi-daily-metadata-and-analytics-base-dataset/data";
 const HOSTED_MCP = "https://mcp.pypimap.com/mcp";
@@ -117,13 +117,13 @@ function GuidePage({ embedded = false }) {
             </li>
             <li>
               <strong className="text-white">Author</strong> - display name for
-              the package (Credits Author, with Owner fallback when Credits are
-              empty). API field:{" "}
+              the package. From package credits when present. If empty, we use
+              PyPI Owner names when we can. API field:{" "}
               <code className="text-slate-300 text-xs">author</code>.
             </li>
             <li>
               <strong className="text-white">Source</strong> - forge / repository
-              URL when known (not a generic homepage). API field:{" "}
+              URL when known. Not a generic homepage. API field:{" "}
               <code className="text-slate-300 text-xs">source_url</code>.
             </li>
             <li>
@@ -236,7 +236,7 @@ function GuidePage({ embedded = false }) {
               rel="noopener noreferrer"
               className="text-sky-400 underline"
             >
-              DOI 10.34740/kaggle/dsv/23192616
+              DOI 10.34740/kaggle/ds/10945692
             </a>
             .
           </p>

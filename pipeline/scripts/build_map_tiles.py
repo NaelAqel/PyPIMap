@@ -108,7 +108,6 @@ def build(
                 f"Missing {src} - run build_galaxy_positions first "
                 f"(or pass --from PATH)"
             )
-        print(f"reading {src} ...", flush=True)
         payload = json.loads(src.read_text(encoding="utf-8"))
         raw_nodes = payload["nodes"]
         payload.clear()
@@ -117,13 +116,11 @@ def build(
         del raw_nodes
     else:
         # Already laid out from Postgres rebuild - avoid a second huge JSON parse.
-        print(f"using in-memory nodes={len(nodes)}", flush=True)
         nodes = [compact_node(n) for n in nodes]
 
     n = len(nodes)
     if n == 0:
         raise SystemExit("no nodes")
-    print(f"loaded nodes={n} (neighbors=off)", flush=True)
 
     xs = [p["x"] for p in nodes]
     ys = [p["y"] for p in nodes]
@@ -144,7 +141,6 @@ def build(
         ty = int((y - min_y) / span_y * grid)
         return min(grid - 1, max(0, tx)), min(grid - 1, max(0, ty))
 
-    print("bucketing tiles + search_index ...", flush=True)
     buckets: dict[tuple[int, int], list] = {}
     search_index = []
     for node in nodes:
@@ -165,7 +161,6 @@ def build(
     ranked = sorted(nodes, key=lambda p: -p["importance_score"])
     overview = ranked[: min(overview_cap, n)]
 
-    print("writing tile files ...", flush=True)
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
@@ -220,22 +215,7 @@ def build(
     }
     meta_path = out_dir / "meta.json"
     meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
-
-    def mb(p: Path) -> float:
-        return p.stat().st_size / (1024 * 1024)
-
-    print(
-        f"tiles: grid={grid}x{grid} written={len(buckets)} "
-        f"overview={len(overview)} total={n}",
-        flush=True,
-    )
-    print(
-        f"sizes: overview={mb(overview_path):.3f}MB "
-        f"search={mb(search_path):.3f}MB neighbors={mb(neighbors_path):.3f}MB "
-        f"wall_s={time.time() - t0:.1f}",
-        flush=True,
-    )
-    print(f"meta: {meta_path}", flush=True)
+    meta["tile_wall_s"] = round(time.time() - t0, 1)
     return meta
 
 

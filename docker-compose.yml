@@ -138,6 +138,7 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frontend/public/404.html:/etc/caddy/errors/404.html:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

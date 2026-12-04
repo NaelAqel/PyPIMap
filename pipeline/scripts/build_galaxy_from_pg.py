@@ -134,10 +134,6 @@ def load_from_pg(conn) -> tuple[list[dict], list[dict], dict]:
         "core_edges": len(edges),
         "load_seconds": round(time.time() - t0, 2),
     }
-    print(
-        f"loaded from PG: packages={stats['active_packages']} "
-        f"core_edges={stats['core_edges']} in {stats['load_seconds']}s"
-    )
     return nodes, edges, stats
 
 
@@ -156,12 +152,16 @@ def run_from_pg(
     pin_cap: int = 16,
 ) -> dict:
     """Load active catalog from Postgres, layout, write tiles. Returns status dict."""
-    print(f"connecting {user}@{host}:{port}/{dbname} …")
+    print("  Load PG ... ", end="", flush=True)
     conn = _connect(host=host, port=port, dbname=dbname, user=user, password=password)
     try:
         nodes, edges, stats = load_from_pg(conn)
     finally:
         conn.close()
+    print(
+        f"Done ({stats['active_packages']} pkgs, "
+        f"{stats['core_edges']} edges, {stats['load_seconds']}s)."
+    )
 
     if len(nodes) < 1000:
         raise RuntimeError(
@@ -172,7 +172,7 @@ def run_from_pg(
     out_dir.mkdir(parents=True, exist_ok=True)
     graph_path = out_dir / "galaxy_graph.json"
 
-    print(f"layout (hub-cluster, polish rounds={layout_rounds}) ...")
+    print("  Layout ... ", end="", flush=True)
     t1 = time.time()
     dependent_count = {n["id"]: int(n["dependent_count"]) for n in nodes}
     edge_pairs = [(e["source"], e["target"]) for e in edges]
@@ -184,7 +184,7 @@ def run_from_pg(
         oval_aspect=oval_aspect,
     )
     layout_s = time.time() - t1
-    print(f"layout done in {layout_s:.1f}s")
+    print(f"Done ({layout_s:.1f}s).")
 
     laid_nodes = []
     positions = {}
@@ -218,7 +218,7 @@ def run_from_pg(
     # Do not persist them - reloading a 300MB+ edges blob OOMs tile build.
     del edges
 
-    print(f"writing {graph_path} (nodes only) ...", flush=True)
+    print("  Write graph ... ", end="", flush=True)
     t2 = time.time()
     graph_path.write_text(
         json.dumps({"nodes": laid_nodes}, separators=(",", ":")),
@@ -242,12 +242,9 @@ def run_from_pg(
     (out_dir / "galaxy_positions.meta.json").write_text(
         json.dumps(pos_meta, indent=2), encoding="utf-8"
     )
-    print(
-        f"wrote graph {graph_path.stat().st_size / 1e6:.1f} MB in {time.time() - t2:.1f}s",
-        flush=True,
-    )
+    print(f"Done ({graph_path.stat().st_size / 1e6:.1f} MB, {time.time() - t2:.1f}s).")
 
-    print("building map tiles ...", flush=True)
+    print("  Tiles ... ", end="", flush=True)
     # Pass nodes in-memory - do not re-parse the graph file.
     meta = tiles.build(
         graph_path,
@@ -280,7 +277,7 @@ def run_from_pg(
     (out_dir / "galaxy_job_status.json").write_text(
         json.dumps(status, indent=2) + "\n", encoding="utf-8"
     )
-    print("DONE", json.dumps(status))
+    print(f"Done ({meta['tile_count']} tiles, {meta.get('tile_wall_s', '?')}s).")
     return status
 
 

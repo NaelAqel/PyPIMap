@@ -1,5 +1,7 @@
 # PyPiMap
 
+[![mcptry](https://mcptry.com/badge/io.github.NaelAqel/pypimap)](https://mcptry.com/servers/io.github.NaelAqel/pypimap)
+
 An interactive map of the Python package dependency ecosystem.
 
 Site: [pypimap.com](https://pypimap.com)

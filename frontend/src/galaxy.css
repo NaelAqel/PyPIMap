@@ -253,7 +253,8 @@
   padding: 0.85rem 0.95rem 0.8rem;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #141210;
+  /* Lighter warm panel so the card reads clearly on the map */
+  background: #3f362c;
   color: #e8e2d9;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }

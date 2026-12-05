@@ -3,13 +3,20 @@
   "name": "io.github.NaelAqel/pypimap",
   "title": "PyPIMap",
   "description": "PyPIMap hosted MCP: package search, Depends on / Used by, importance score.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://pypimap.com/mcp",
   "repository": {
     "url": "https://github.com/NaelAqel/PyPIMap",
     "source": "github",
     "subfolder": "mcp"
   },
+  "icons": [
+    {
+      "src": "https://pypimap.com/android-chrome-192x192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

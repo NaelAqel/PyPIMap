@@ -306,6 +306,8 @@ def _spa_response(
         f'<meta property="og:url" content="{canonical}" />\n'
         f'<meta property="og:site_name" content="PyPIMap" />\n'
         f'<meta property="og:image" content="https://pypimap.com/assets/og-preview.png" />\n'
+        f'<meta property="og:image:width" content="1200" />\n'
+        f'<meta property="og:image:height" content="630" />\n'
         f'<meta name="twitter:card" content="summary_large_image" />\n'
         f'<meta name="twitter:title" content="{title}" />\n'
         f'<meta name="twitter:description" content="{description}" />\n'

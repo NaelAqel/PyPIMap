@@ -5,11 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from typing import Any
+from typing import Annotated, Any
 
 import uvicorn
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
+from mcp.types import ToolAnnotations
+from pydantic import Field
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse
 
@@ -22,6 +24,41 @@ DEFAULT_RATE_PER_MIN = 60
 DEFAULT_RATE_PER_DAY = 2000
 MCP_PATH = "/mcp"
 
+# All tools only read the public API; they never write PyPIMap state.
+_READ_ONLY = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
+
+_Q = Annotated[
+    str,
+    Field(description="Substring to match in package name or author."),
+]
+_LIMIT = Annotated[
+    int,
+    Field(
+        description="Max search hits to return. Clamped to 1-50 (default 10).",
+    ),
+]
+_NAME = Annotated[
+    str,
+    Field(description="PyPI package name (PEP 503 normalize on the API)."),
+]
+_DEPTH = Annotated[
+    int,
+    Field(
+        description="Graph walk depth. Clamped to 1-4 (default 1).",
+    ),
+]
+_NODE_CAP = Annotated[
+    int,
+    Field(
+        description="Max nodes in the graph response. Clamped to 10-500 (default 35).",
+    ),
+]
+_SHOW_OPTIONAL = Annotated[
+    bool,
+    Field(
+        description="Include optional (extras) edges when true (default true).",
+    ),
+]
 INSTRUCTIONS = (
     "Read-only PyPIMap tools for the Python package dependency ecosystem. "
     "Glossary: Depends on = packages this one needs (also: dependencies, "
@@ -80,17 +117,17 @@ async def root(_: Request) -> PlainTextResponse:
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 @log_tool("search_packages")
-def search_packages(q: str, limit: int = 10) -> str:
+def search_packages(q: _Q, limit: _LIMIT = 10) -> str:
     """Search active packages by substring of package name or author (GET /search)."""
     limit = max(1, min(limit, 50))
     return _dump(get_json("/search", {"q": q, "limit": limit}))
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 @log_tool("package_info")
-def package_info(name: str) -> str:
+def package_info(name: _NAME) -> str:
     """Package metadata and metrics (GET /package/api/{name}).
 
     Fields include active_version, depends_on_* / used_by_* counts (core and optional),
@@ -103,13 +140,13 @@ def package_info(name: str) -> str:
     return _dump(get_json(f"/package/api/{name}"))
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 @log_tool("package_depends_on")
 def package_depends_on(
-    name: str,
-    depth: int = 1,
-    node_cap: int = 35,
-    show_optional: bool = True,
+    name: _NAME,
+    depth: _DEPTH = 1,
+    node_cap: _NODE_CAP = 35,
+    show_optional: _SHOW_OPTIONAL = True,
 ) -> str:
     """Depends on - packages this one needs (GET /graph/{name}/depends-on).
 
@@ -130,13 +167,13 @@ def package_depends_on(
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 @log_tool("package_used_by")
 def package_used_by(
-    name: str,
-    depth: int = 1,
-    node_cap: int = 35,
-    show_optional: bool = True,
+    name: _NAME,
+    depth: _DEPTH = 1,
+    node_cap: _NODE_CAP = 35,
+    show_optional: _SHOW_OPTIONAL = True,
 ) -> str:
     """Used by - packages that need this one (GET /graph/{name}/used-by).
 
@@ -157,7 +194,7 @@ def package_used_by(
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 @log_tool("last_update")
 def last_update() -> str:
     """Latest data freshness from the pipeline (GET /last_update)."""

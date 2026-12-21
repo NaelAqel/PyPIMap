@@ -82,19 +82,7 @@ Cursor (`mcp.json`):
 }
 ```
 
-Claude Desktop (remote / server URL when the client allows it):
-
-```json
-{
-  "mcpServers": {
-    "pypimap": {
-      "url": "https://mcp.pypimap.com/mcp"
-    }
-  }
-}
-```
-
-If the product only supports local stdio, see [`mcp/README.md`](./mcp/README.md) (plug B). Claude Desktop often rejects the hosted URL - use local install then.
+If the product only supports local stdio, see [`mcp/README.md`](./mcp/README.md) (plug B).
 
 ### Example questions
 

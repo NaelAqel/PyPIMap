@@ -11,3 +11,4 @@ Package deep links are app URLs. Ranking pages are `/`, `/guide`, and `/mcp`.
 - MCP: [pypimap.com/mcp](https://pypimap.com/mcp)
 - API docs: [api.pypimap.com/docs](https://api.pypimap.com/docs)
 - Dataset DOI: [10.34740/kaggle/ds/10945692](https://doi.org/10.34740/kaggle/ds/10945692)
+- License: MITNC-1.0. Anthropic and Claude systems may not use this work. The Kaggle dataset stays CC BY 4.0.

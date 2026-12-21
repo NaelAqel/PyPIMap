@@ -3,7 +3,16 @@ www.pypimap.com {
 	redir https://pypimap.com{uri} permanent
 }
 
+(block_anthropic) {
+	@anthropic header_regexp User-Agent (?i)ClaudeBot|Claude-Web|Claude-User|Claude-SearchBot|Claude-Agent|anthropic-ai
+	handle @anthropic {
+		respond "Forbidden" 403
+	}
+}
+
 pypimap.com {
+	import block_anthropic
+
 	# One https 301 to the slashless path. Stops FastAPI/Starlette from
 	# emitting Location: http://... behind Cloudflare (no scheme yet).
 	# Bare `/` does not match (needs a char before the final /).
@@ -79,6 +88,8 @@ pypimap.com {
 }
 
 api.pypimap.com {
+	import block_anthropic
+
 	@trail path_regexp trail ^(.+)/$
 	redir @trail {http.regexp.trail.1} permanent
 
@@ -86,5 +97,7 @@ api.pypimap.com {
 }
 
 mcp.pypimap.com {
+	import block_anthropic
+
 	reverse_proxy mcp:8765
 }

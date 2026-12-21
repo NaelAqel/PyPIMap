@@ -31,5 +31,6 @@ def dataset_blurb() -> str:
     return (
         "For bulk offline use, download the PyPIMap daily dataset on Kaggle "
         f"({KAGGLE_URL}) - DOI {DOI}. "
-        "This MCP is for interactive package lookup only, not a full catalog dump."
+        "This MCP is for interactive package lookup only, not a full catalog dump. "
+        "License: MITNC-1.0. Anthropic and Claude systems may not use this work."
     )

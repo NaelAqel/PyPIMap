@@ -144,6 +144,13 @@ function GuidePage({ embedded = false }) {
               , preferring a final release when one exists (same idea as the
               PyPI project page), not the most recently uploaded tag.
             </li>
+            <li>
+              <strong className="text-white">importance_score</strong> -{" "}
+              <code className="text-slate-300 text-xs">
+                used_by_core_counts + 0.3 * used_by_optional_counts
+              </code>
+              . Higher means more packages depend on this one.
+            </li>
           </ul>
           <p className="text-slate-300 leading-relaxed mt-3">
             Arrow direction: <strong className="text-white">A → B</strong> means
@@ -272,6 +279,10 @@ function GuidePage({ embedded = false }) {
                 ],
                 ["GET /search?q={query}", "Search packages by name or author"],
                 ["GET /last_update", "Data freshness"],
+                [
+                  "GET /stats",
+                  "Ecosystem package and dependency-link counts",
+                ],
               ].map(([endpoint, desc]) => (
                 <tr key={endpoint} className="border-t border-slate-700">
                   <td className="p-3 font-mono text-xs text-sky-400">
@@ -297,6 +308,10 @@ function GuidePage({ embedded = false }) {
             or <strong className="text-slate-300">B</strong> local stdio. Tools
             wrap the same API - search, package info, Depends on, Used by, and
             last update.
+          </p>
+          <p className="text-slate-400 text-sm mt-3 leading-relaxed">
+            License: MITNC-1.0. Anthropic and Claude systems may not use this
+            work.
           </p>
         </section>
 

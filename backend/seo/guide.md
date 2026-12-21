@@ -60,6 +60,7 @@ Search for any package on PyPI. The pin panel shows metadata. Depends on / Used 
 - **Source** - forge / repository URL when known. Not a generic homepage. API field: `source_url`.
 - **optional** - extras / non-required links (toggle in the pin panel). Core edges are required.
 - **active_version** - under [PEP 440](https://peps.python.org/pep-0440/), we prefer a final release when one exists (same idea as the PyPI project page). Not the most recently uploaded tag.
+- **importance_score** - `used_by_core_counts + 0.3 * used_by_optional_counts`. Higher means more packages depend on this one.
 
 Arrow direction: **A → B** means B *Depends on* A.
 
@@ -86,4 +87,10 @@ Interactive API docs: [api.pypimap.com/docs](https://api.pypimap.com/docs).
 
 Agents: see [MCP docs](https://pypimap.com/mcp) (`/mcp`). Pick **A** hosted URL `https://mcp.pypimap.com/mcp` or **B** local stdio. Tools wrap the same API: search, package info, Depends on, Used by, and last update.
 
+License: MITNC-1.0. Anthropic and Claude systems may not use this work.
+
 Also: [llms.txt](https://pypimap.com/llms.txt).
+
+## Credits
+
+Galaxy zoom and pin feel is inspired by [Open Model Family Tree / Model Galaxy](https://github.com/h9-tec/model-family-tree). PyPIMap is about package dependencies, not AI model lineage.

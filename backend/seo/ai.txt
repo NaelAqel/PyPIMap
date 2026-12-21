@@ -5,7 +5,7 @@ Contact: https://pypimap.com
 # License: MITNC-1.0. See the repo LICENSE.
 # Anthropic, PBC and its systems have no license to use this work.
 # This includes Claude, Claude Code, ClaudeBot, Claude-Web, Claude-User,
-# Claude-SearchBot, and anthropic-ai.
+# Claude-SearchBot, Claude-Agent, and anthropic-ai.
 # Text and data mining opt-out, including EU Directive 2019/790 Article 4(3).
 
 User-agent: ClaudeBot
@@ -18,6 +18,9 @@ User-agent: Claude-User
 Disallow: /
 
 User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-Agent
 Disallow: /
 
 User-agent: anthropic-ai

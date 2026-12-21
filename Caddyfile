@@ -4,7 +4,7 @@ www.pypimap.com {
 }
 
 (block_anthropic) {
-	@anthropic header_regexp User-Agent (?i)ClaudeBot|Claude-Web|Claude-User|Claude-SearchBot|anthropic-ai
+	@anthropic header_regexp User-Agent (?i)ClaudeBot|Claude-Web|Claude-User|Claude-SearchBot|Claude-Agent|anthropic-ai
 	handle @anthropic {
 		respond "Forbidden" 403
 	}

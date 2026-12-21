@@ -45,7 +45,7 @@ Galaxy pin deep links (`/explore/{name}`) are **app URLs**. They are excluded fr
 Docs: [pypimap.com/mcp](https://pypimap.com/mcp). Pick A or B:
 
 - **A. Hosted URL** (streamable HTTP): `https://mcp.pypimap.com/mcp` - when the product has "add remote MCP" / server URL
-- **B. Local stdio**: `pypimap-mcp` from the [repo mcp/](https://github.com/naelaqel/pypimap/tree/main/mcp) - Cursor, Claude Desktop (Claude often rejects the hosted URL)
+- **B. Local stdio**: `pypimap-mcp` from the [repo mcp/](https://github.com/naelaqel/pypimap/tree/main/mcp) - Cursor
 - No MCP in the product -> public JSON API above
 
 Tools (read-only): search_packages, package_info, package_depends_on, package_used_by, last_update. Interactive lookup only. Rate-limited. For bulk offline use, use the Kaggle dataset (DOI below).

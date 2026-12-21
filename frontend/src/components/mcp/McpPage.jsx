@@ -113,7 +113,7 @@ function McpPage({ embedded = false }) {
               >
                 mcp/ README
               </a>
-              . Example: Cursor, Claude Desktop.
+              . Example: Cursor.
             </li>
           </ol>
           <p className="text-slate-400 text-sm mt-3 leading-relaxed">
@@ -129,8 +129,6 @@ function McpPage({ embedded = false }) {
               public JSON API
             </a>
             . That is the client&apos;s limit, not &quot;MCP is down.&quot;
-            Claude Desktop often rejects the hosted URL (client policy) - use
-            B.
           </p>
           <p className="text-slate-500 text-sm mt-2">
             Local HTTP test:{" "}

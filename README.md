@@ -18,9 +18,9 @@ More detail: [`docs/project-map.md`](./docs/project-map.md).
 
 ## What is PyPiMap?
 
-PyPiMap shows PyPI packages on a **Galaxy** map. You can also open an **Explorer** graph for one package.
+PyPiMap shows PyPI packages on a **Galaxy** map. Search or click to pin a package.
 
-Search or select a package to see:
+The pin panel and map show:
 
 - what it **Depends on**
 - what **Used by** it
@@ -36,15 +36,15 @@ The Galaxy zoom and pin feel is inspired by [Open Model Family Tree / Model Gala
 ## Features
 
 - **Galaxy map** - zoom and search across many packages
-- **Explorer graph** - Depends on / Used by, core vs optional
-- **Expand / recenter** - keep exploring without losing place
+- **Pin panel** - Depends on / Used by, core vs optional
+- **Walk** - click a related package to re-pin and keep exploring
 - **Package metadata** - Author, Source (`source_url`), `importance_score`, and PEP 440 `active_version`
 - **Daily ETL** - plus public Parquet / Kaggle data
 - **Hosted MCP** for AI agents: [pypimap.com/mcp](https://pypimap.com/mcp)
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, Tailwind CSS, Zustand; Galaxy map + `react-force-graph-2d` (Explorer)
+- **Frontend:** React, Vite, Tailwind CSS, Zustand; Galaxy map and pin panel
 - **Backend:** FastAPI, PostgreSQL
 - **Pipeline:** DuckDB + PostgreSQL ETL; Galaxy tiles after each load
 - **Infra:** Hetzner, Cloudflare, Caddy; Docker Compose or Podman Compose

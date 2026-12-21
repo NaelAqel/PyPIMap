@@ -10,13 +10,12 @@ PyPIMap helps people explore Python packages on PyPI.
 
 Main parts of the site:
 
-- **Galaxy** - a zoomable map of many packages. Search or click to select one.
-- **Explorer** - a graph of **Depends on** and **Used by** for the selected package.
+- **Galaxy** - a zoomable map of many packages. Search or click to pin one. The pin panel shows **Depends on** and **Used by**.
 - **Guide** and **MCP docs** - help for people and for AI agents.
 
 | Part | What it does | Where |
 |---|---|---|
-| Frontend | Galaxy, Explorer, search, package info | `frontend/src/` |
+| Frontend | Galaxy, pin panel, search, package info | `frontend/src/` |
 | Backend | API, database queries, HTML shells, Galaxy files | `backend/main.py` |
 | Pipeline | Daily data from BigQuery into Parquet and Postgres; Galaxy tiles | `pipeline/` |
 | MCP | Tools for AI agents over the public API | `mcp/` |
@@ -46,8 +45,7 @@ flowchart TB
     DB --> API[FastAPI backend]
     ART --> API
     API --> FE[React frontend]
-    FE --> MAP[Galaxy map]
-    FE --> GRAPH[Explorer graph]
+    FE --> MAP[Galaxy map and pin panel]
 
     CADDY[Caddy] --> API
     CADDY --> FE
@@ -59,7 +57,7 @@ flowchart TB
 3. DuckDB loads data into PostgreSQL (metadata and Depends on / Used by lists).
 4. A Galaxy job rebuilds package positions and map tiles from Postgres. If Galaxy fails, the main ETL can still succeed (**fail-open**).
 5. FastAPI serves the API, HTML pages for search engines, and `/galaxy/*` files.
-6. The site opens on Galaxy. Explorer opens when you focus a package.
+6. The site opens on Galaxy. Search or click pins a package and opens the info panel on the same map.
 7. The same Parquet files also feed the public Kaggle dataset.
 
 ## Kaggle dataset
@@ -137,9 +135,9 @@ Main file: `backend/main.py`.
   - First visit: short spotlight tour (`GalaxyTour.jsx`, localStorage dismiss)
   - Mobile: package panel is a bottom sheet; landscape uses a slim side column
 - Guide (`/guide`, also `/guide.md`) is the crawlable how-to page. The tour is SPA-only. It is not part of SEO HTML shells.
-- Explorer: force graph for Depends on / Used by
+- Pin panel: metadata plus Depends on / Used by on the same map (`GalaxyPinPanel.jsx`)
 - App shell and state: `App.jsx`, `AppShell.jsx`, `appStore.js`
-- Explorer data: `useGraphData.js` → API → `GraphCanvas.jsx`
+- Pin edges: live `/graph` API
 
 ## Galaxy node placement
 
@@ -223,7 +221,7 @@ a = \max(a_{\text{oval}},\ 0.5)
 | Recreate tables | `pg_create_tables.sql`, `pg_direct_migration.sql` |
 | Galaxy layout / tiles | `galaxy_layout.py`, `build_galaxy_from_pg.py`, `build_map_tiles.py` |
 | Galaxy UI | Galaxy files under `frontend/src/` |
-| Explorer graph | `useGraphData.js`, `GraphCanvas.jsx` |
+| Pin panel | `GalaxyPinPanel.jsx` |
 | MCP tools / connect docs | `mcp/`, `/mcp` page, `backend/seo/llms.txt` |
 | SEO copy / markdown mirrors | `backend/seo/`, `/guide.md`, `/index.md` |
 | Deploy | `docker-compose.yml`, `Caddyfile`, `CONTRIBUTING.md` |

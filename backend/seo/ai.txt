@@ -2,8 +2,33 @@ User-agent: *
 Content-Usage: allow-crawl, allow-cite, deny-train
 Contact: https://pypimap.com
 
+# License: MITNC-1.0. See the repo LICENSE.
+# Anthropic, PBC and its systems have no license to use this work.
+# This includes Claude, Claude Code, ClaudeBot, Claude-Web, Claude-User,
+# Claude-SearchBot, Claude-Agent, and anthropic-ai.
+# Text and data mining opt-out, including EU Directive 2019/790 Article 4(3).
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-Agent
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
 # Prefer ranking pages: / , /guide , /mcp (also /guide.md , /index.md).
 # Prefer structured data via the public JSON API, /mcp, and llms.txt -
 # not per-package HTML app URLs (/explore/{name}).
 # Legacy /package/{name} permanently redirects to /explore/{name}.
 # Dataset DOI: https://doi.org/10.34740/kaggle/ds/10945692
+# The Kaggle dataset stays CC BY 4.0.

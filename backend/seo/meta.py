@@ -65,7 +65,7 @@ _WEB_APP: dict[str, Any] = {
     "publisher": {"@id": _PERSON_ID},
     "maintainer": {"@id": _PERSON_ID},
     "codeRepository": "https://github.com/naelaqel/pypimap",
-    "license": "https://opensource.org/licenses/MIT",
+    "license": "https://github.com/naelaqel/pypimap/blob/main/LICENSE",
     "isBasedOn": [
         {
             "@type": "Dataset",

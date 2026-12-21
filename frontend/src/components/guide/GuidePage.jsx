@@ -309,6 +309,10 @@ function GuidePage({ embedded = false }) {
             wrap the same API - search, package info, Depends on, Used by, and
             last update.
           </p>
+          <p className="text-slate-400 text-sm mt-3 leading-relaxed">
+            License: MITNC-1.0. Anthropic and Claude systems may not use this
+            work.
+          </p>
         </section>
 
         <section>

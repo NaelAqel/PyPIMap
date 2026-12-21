@@ -23,6 +23,7 @@ Read this before you send a change. It keeps the project easy to maintain.
 - Keep commits focused and clear.
 - Add or update tests when it makes sense.
 - Open the Pull Request against `dev`. Describe what the change does.
+- A pull request uses the same license as this repo: [MITNC-1.0](./LICENSE).
 
 ## Branching Strategy
 

@@ -13,6 +13,9 @@ Main parts of the site:
 - **Galaxy** - a zoomable map of many packages. Search or click to pin one. The pin panel shows **Depends on** and **Used by**.
 - **Guide** and **MCP docs** - help for people and for AI agents.
 
+Repo code and docs use MITNC-1.0. See [`LICENSE`](../LICENSE).
+The Kaggle dataset stays CC BY 4.0.
+
 | Part | What it does | Where |
 |---|---|---|
 | Frontend | Galaxy, pin panel, search, package info | `frontend/src/` |
@@ -96,6 +99,7 @@ Caddy routing:
 - Other `pypimap.com` paths go to the frontend (`serve` without SPA fallback). Caddy replaces upstream 404 bodies with `frontend/public/404.html` (titled page, status 404)
 - `api.pypimap.com` → FastAPI
 - `mcp.pypimap.com` → MCP service
+- Caddy blocks the named Anthropic User-Agents on `pypimap.com`, `api.pypimap.com`, and `mcp.pypimap.com`
 - Backend uvicorn uses `--proxy-headers` so any remaining absolute redirects stay https
 
 ## Pipeline
@@ -124,6 +128,7 @@ Main file: `backend/main.py`.
 - App links (not for Google index): `/explore`, `/explore/{name}` (`noindex`); legacy `/package/{name}` **301** → `/explore/{name}`
 - API: `/search`, `/package/api/{name}`, `/graph/.../depends-on`, `/graph/.../used-by`, `/last_update`, `/stats`
 - Small sitemap (home, Guide, MCP) plus `robots.txt`, `ai.txt`, `llms.txt`
+- Caddy returns 403 for Anthropic bots: ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, Claude-Agent, anthropic-ai
 - `/galaxy/*` serves tile files from `GALAXY_ARTIFACT_ROOT`
 
 ## Frontend

@@ -20,7 +20,7 @@ No MCP in the product? Use the [public JSON API](https://api.pypimap.com/docs). 
 Examples (UI labels change; not guarantees):
 
 - **ChatGPT** (when remote MCP exists) → A
-- **Cursor / Claude Desktop** → B (Claude often rejects the hosted URL)
+- **Cursor** → B
 - **Gemini / Grok / DeepSeek / others** → A if URL field, B if local only, else API
 
 ## Tools
@@ -74,7 +74,7 @@ https://mcp.pypimap.com/mcp
 
 Use **streamable HTTP**, not stdio. There is no separate PyPIMap plugin per vendor.
 
-### B. Stdio (Cursor / Claude Desktop)
+### B. Stdio (Cursor)
 
 ```bash
 cd mcp
@@ -98,8 +98,6 @@ Cursor example (`mcp.json`):
   }
 }
 ```
-
-Claude Desktop uses the same idea: run `pypimap-mcp` over stdio in its MCP config.
 
 ### Local HTTP (for testing)
 

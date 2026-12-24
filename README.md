@@ -1,4 +1,4 @@
-# PyPiMap
+# PyPIMap
 
 [![mcptry](https://mcptry.com/badge/io.github.NaelAqel/pypimap)](https://mcptry.com/servers/io.github.NaelAqel/pypimap)
 
@@ -14,11 +14,13 @@ Site: [pypimap.com](https://pypimap.com)
 
 More detail: [`docs/project-map.md`](./docs/project-map.md).
 
+Agents: start with [`AGENTS.md`](./AGENTS.md).
+
 ---
 
-## What is PyPiMap?
+## What is PyPIMap?
 
-PyPiMap shows PyPI packages on a **Galaxy** map. Search or click to pin a package.
+PyPIMap shows PyPI packages on a **Galaxy** map. Search or click to pin a package.
 
 The pin panel and map show:
 
@@ -103,7 +105,7 @@ Generated Parquet data
        ↓
 PostgreSQL
        ↓
-PyPiMap API
+PyPIMap API
        ↓
 Interactive frontend
 ```
@@ -128,7 +130,7 @@ Sort details live in `pipeline/sql/duckdb_to_pg.sql` (and the migration SQL).
 
 ## Data Sources & Attribution
 
-PyPiMap builds on:
+PyPIMap builds on:
 
 - [PyPIStats](https://pypistats.org) distribution metadata from the Google BigQuery public dataset
 - [PyPI](https://pypi.org) Simple API to check which packages are active
@@ -144,10 +146,13 @@ PyPiMap builds on:
 ```bash
 git clone https://github.com/naelaqel/pypimap.git
 cd pypimap
+cp .env.example .env
 docker compose up --build
 ```
 
 The same `docker-compose.yml` works with **Podman**: `podman compose up --build` (or `podman-compose`).
+
+On a first local run, Compose starts `db_seeder`. It fills Postgres from parquet already in the repo. Do not use this bare `up` on the production server. Production rules are in [`AGENTS.md`](./AGENTS.md).
 
 Then open `http://localhost:3000`.
 
@@ -237,6 +242,6 @@ Built and maintained by **[Nael Aqel](https://naelaqel.com)**.
 
 ## Support
 
-If PyPiMap helps you, you can support hosting and development:
+If PyPIMap helps you, you can support hosting and development:
 
 [Support via PayPal](https://paypal.me/naelaqel90)

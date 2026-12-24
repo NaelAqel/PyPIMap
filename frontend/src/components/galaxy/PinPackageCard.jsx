@@ -9,17 +9,17 @@ function isSourceUsable(value) {
 
 function EmptyField({ label, value = "-" }) {
   return (
-    <p className="explorer-card-line">
-      {label}: <span className="explorer-card-muted">{value}</span>
+    <p className="pin-card-line">
+      {label}: <span className="pin-card-muted">{value}</span>
     </p>
   );
 }
 
 /**
- * Honest package card - fields from `/package/api/{name}` only.
+ * Pin panel package card. Fields come from `/package/api/{name}` only.
  * Empty selection still shows field titles with blank values.
  */
-function ExplorerPackageCard({
+function PinPackageCard({
   focusedPackageId,
   notFound = false,
   variant = "panel",
@@ -28,24 +28,22 @@ function ExplorerPackageCard({
 
   if (!focusedPackageId) {
     return (
-      <div className={`explorer-card explorer-card--${variant}`}>
-        <h2 className="explorer-card-title explorer-card-title--empty">
-          Package
-        </h2>
+      <div className={`pin-card pin-card--${variant}`}>
+        <h2 className="pin-card-title pin-card-title--empty">Package</h2>
         <EmptyField label="Author" />
         <EmptyField label="Links" />
-        <div className="explorer-card-dates">
+        <div className="pin-card-dates">
           <div>
-            Active version: <span className="explorer-card-muted">-</span>
+            Active version: <span className="pin-card-muted">-</span>
           </div>
           <div>
-            Releases: <span className="explorer-card-muted">-</span>
+            Releases: <span className="pin-card-muted">-</span>
           </div>
           <div>
-            First upload: <span className="explorer-card-muted">-</span>
+            First upload: <span className="pin-card-muted">-</span>
           </div>
           <div>
-            Last upload: <span className="explorer-card-muted">-</span>
+            Last upload: <span className="pin-card-muted">-</span>
           </div>
         </div>
         <MetricsGrid
@@ -60,9 +58,9 @@ function ExplorerPackageCard({
 
   if (notFound || (error && error.name === "NotFoundError")) {
     return (
-      <div className={`explorer-card explorer-card--${variant}`}>
-        <h2 className="explorer-card-title">{focusedPackageId}</h2>
-        <p className="explorer-card-muted">
+      <div className={`pin-card pin-card--${variant}`}>
+        <h2 className="pin-card-title">{focusedPackageId}</h2>
+        <p className="pin-card-muted">
           Package not found in the registry. Check the name or pick another
           from Galaxy.
         </p>
@@ -72,22 +70,22 @@ function ExplorerPackageCard({
 
   if (isLoading || !data) {
     return (
-      <div className={`explorer-card explorer-card--${variant}`}>
-        <h2 className="explorer-card-title">{focusedPackageId}</h2>
+      <div className={`pin-card pin-card--${variant}`}>
+        <h2 className="pin-card-title">{focusedPackageId}</h2>
         <EmptyField label="Author" value="…" />
         <EmptyField label="Links" value="…" />
-        <div className="explorer-card-dates">
+        <div className="pin-card-dates">
           <div>
-            Active version: <span className="explorer-card-muted">…</span>
+            Active version: <span className="pin-card-muted">…</span>
           </div>
           <div>
-            Releases: <span className="explorer-card-muted">…</span>
+            Releases: <span className="pin-card-muted">…</span>
           </div>
           <div>
-            First upload: <span className="explorer-card-muted">…</span>
+            First upload: <span className="pin-card-muted">…</span>
           </div>
           <div>
-            Last upload: <span className="explorer-card-muted">…</span>
+            Last upload: <span className="pin-card-muted">…</span>
           </div>
         </div>
         <MetricsGrid
@@ -104,14 +102,12 @@ function ExplorerPackageCard({
   const title = data.package_name || name;
 
   return (
-    <div className={`explorer-card explorer-card--${variant}`}>
-      <h2 className="explorer-card-title" title={title}>
+    <div className={`pin-card pin-card--${variant}`}>
+      <h2 className="pin-card-title" title={title}>
         {title}
       </h2>
-      <p className="explorer-card-line">
-        Author: {authorOrFallback(data.author)}
-      </p>
-      <p className="explorer-card-line">
+      <p className="pin-card-line">Author: {authorOrFallback(data.author)}</p>
+      <p className="pin-card-line">
         Links:{" "}
         <a
           href={`https://pypi.org/project/${name}`}
@@ -131,17 +127,13 @@ function ExplorerPackageCard({
         {isSourceUsable(data.source_url) && (
           <>
             {" · "}
-            <a
-              href={data.source_url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={data.source_url} target="_blank" rel="noopener noreferrer">
               Source
             </a>
           </>
         )}
       </p>
-      <div className="explorer-card-dates">
+      <div className="pin-card-dates">
         <div>Active version: {data.active_version ?? "-"}</div>
         <div>Releases: {data.releases_count ?? "-"}</div>
         <div>First upload: {formatDate(data.first_upload_date)} UTC</div>
@@ -157,4 +149,4 @@ function ExplorerPackageCard({
   );
 }
 
-export default ExplorerPackageCard;
+export default PinPackageCard;

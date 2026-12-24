@@ -176,7 +176,7 @@
   border-radius: 999px;
 }
 
-.galaxy-side .explorer-card {
+.galaxy-side .pin-card {
   background: transparent;
   border: none;
   box-shadow: none;
@@ -185,27 +185,27 @@
   overflow: visible;
 }
 
-.galaxy-side .explorer-card-title {
+.galaxy-side .pin-card-title {
   color: #f1f5f9;
 }
 
-.galaxy-side .explorer-card-title--empty {
+.galaxy-side .pin-card-title--empty {
   color: #cbd5e1;
 }
 
-.galaxy-side .explorer-card-line {
+.galaxy-side .pin-card-line {
   color: #dbe4f3;
 }
 
-.galaxy-side .explorer-card-line a {
+.galaxy-side .pin-card-line a {
   color: #7dd3fc;
 }
 
-.galaxy-side .explorer-card-dates {
+.galaxy-side .pin-card-dates {
   color: #b6c4db;
 }
 
-.galaxy-side .explorer-card-muted {
+.galaxy-side .pin-card-muted {
   color: #9aabc8;
 }
 
@@ -388,23 +388,23 @@
     padding: 0.65rem 0.75rem 0.4rem;
   }
 
-  .galaxy-side .explorer-card,
-  .galaxy-side .explorer-card--sheet {
+  .galaxy-side .pin-card,
+  .galaxy-side .pin-card--sheet {
     max-height: none;
     overflow: visible;
   }
 
-  .galaxy-side .explorer-card-title {
+  .galaxy-side .pin-card-title {
     font-size: 1rem;
     margin-bottom: 0.25rem;
   }
 
-  .galaxy-side .explorer-card-line {
+  .galaxy-side .pin-card-line {
     margin: 0.15rem 0;
     font-size: 0.8rem;
   }
 
-  .galaxy-side .explorer-card-dates {
+  .galaxy-side .pin-card-dates {
     margin-top: 0.3rem;
     font-size: 0.72rem;
   }

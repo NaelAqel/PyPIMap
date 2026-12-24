@@ -27,20 +27,20 @@ const STEPS = [
   },
   {
     title: "Pick a package",
-    points: ["Search by name", "Or click a bright hub"],
+    points: ["Search by name", "Or click a package on the map"],
     anchor: "search",
   },
   {
     title: "Pin panel",
     points: [
       "Show optional = extra packages",
-      "Panel = package info",
+      "Pin panel = package info",
       "Blue / green = Depends on / Used by",
     ],
     anchor: "side",
   },
   {
-    title: "More later",
+    title: "Guide and MCP",
     points: ["Guide = glossary + API", "Connect MCP = agents"],
     anchor: "nav-more",
   },

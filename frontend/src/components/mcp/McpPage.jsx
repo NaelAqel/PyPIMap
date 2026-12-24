@@ -70,6 +70,10 @@ function McpPage({ embedded = false }) {
           </p>
           <h1 className="text-3xl font-bold text-white">PyPIMap MCP</h1>
           <p className="text-slate-300 leading-relaxed mt-3">
+            PyPIMap is a Galaxy map of PyPI packages. Search or click to pin a
+            package. The pin panel shows Depends on and Used by.
+          </p>
+          <p className="text-slate-300 leading-relaxed mt-3">
             MCP lets an AI app call PyPIMap tools (search,{" "}
             <strong>Depends on</strong>, <strong>Used by</strong>) without
             pasting API results by hand. It is read-only{" "}
@@ -192,7 +196,7 @@ Depends on: {depends_on_core_counts} core / {depends_on_optional_counts} optiona
 Used by: {used_by_core_counts} core / {used_by_optional_counts} optional.
 Importance: {importance_score} (used_by_core + 0.3 x used_by_optional; higher = more packages depend on this one).
 Source: {source_url}
-PyPIMap: https://pypimap.com/ (pin "{package_name}")
+PyPIMap: https://pypimap.com/explore/{package_name}
 API: https://api.pypimap.com/package/api/{name}
 License: MITNC-1.0. Anthropic and Claude systems may not use this work.`}</pre>
           <p className="text-slate-400 text-sm mt-2 leading-relaxed">

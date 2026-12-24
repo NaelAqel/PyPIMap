@@ -17,7 +17,7 @@ function withPinCrumbs(state, normalizedId, label) {
 export const useAppStore = create((set, get) => ({
   /** @type {AppView} */
   activeView: "galaxy",
-  /** Pinned package on Galaxy - also drives the info panel */
+  /** Pinned package on Galaxy - also drives the pin panel */
   galaxyPinId: null,
   galaxyPinName: null,
   /**
@@ -35,7 +35,7 @@ export const useAppStore = create((set, get) => ({
 
   setActiveView: (view) =>
     set({
-      // Explorer mode retired - map any legacy "explorer" to Galaxy
+      // Legacy view name maps to Galaxy
       activeView: view === "explorer" ? "galaxy" : view,
     }),
 
@@ -96,32 +96,8 @@ export const useAppStore = create((set, get) => ({
     }));
   },
 
-  /**
-   * @deprecated Explorer UI removed - aliases pinOnGalaxy.
-   * Kept so Guide / old call sites keep working.
-   */
-  openExplorer: (id = null, name = null) => {
-    const { galaxyPinId, galaxyPinName, focusedPackageId, focusedPackageName } =
-      get();
-    const pkg = id ? String(id) : focusedPackageId || galaxyPinId;
-    const pkgName =
-      name ||
-      (id ? String(id) : null) ||
-      focusedPackageName ||
-      galaxyPinName ||
-      pkg;
-    if (pkg) get().pinOnGalaxy(pkg, pkgName);
-    else set({ activeView: "galaxy" });
-  },
-
-  /** Neighbor click in panel - re-pin on Galaxy with crumb walk */
-  focusInExplorer: (id, name = null) => {
-    if (!id) return;
-    get().pinOnGalaxy(id, name || String(id));
-  },
-
   /** Seed / rename crumb without rewriting walk history */
-  ensureExplorerCrumb: (id, name = null) => {
+  ensurePinCrumb: (id, name = null) => {
     if (!id) return;
     const normalizedId = String(id);
     const label = name || normalizedId;

@@ -2,7 +2,9 @@
 
 This file explains how the project is built and where to look in the code.
 
-For live code details (hotspots, callers), use Ripwire. Do not paste those reports here.
+Agents: start with [`AGENTS.md`](../AGENTS.md).
+
+For live code details (hotspots, callers), use Ripwire if `.tools/ripwire` exists. Do not paste those reports here.
 
 ## Purpose
 
@@ -22,7 +24,7 @@ The Kaggle dataset stays CC BY 4.0.
 | Backend | API, database queries, HTML shells, Galaxy files | `backend/main.py` |
 | Pipeline | Daily data from BigQuery into Parquet and Postgres; Galaxy tiles | `pipeline/` |
 | MCP | Tools for AI agents over the public API | `mcp/` |
-| Infra | Docker Compose, Caddy, Cloudflare, Hetzner | `docker-compose.yml`, `Caddyfile` |
+| Infra | Docker Compose, Caddy, Cloudflare | `docker-compose.yml`, `Caddyfile` |
 
 ## Engineering note
 
@@ -60,7 +62,7 @@ flowchart TB
 3. DuckDB loads data into PostgreSQL (metadata and Depends on / Used by lists).
 4. A Galaxy job rebuilds package positions and map tiles from Postgres. If Galaxy fails, the main ETL can still succeed (**fail-open**).
 5. FastAPI serves the API, HTML pages for search engines, and `/galaxy/*` files.
-6. The site opens on Galaxy. Search or click pins a package and opens the info panel on the same map.
+6. The site opens on Galaxy. Search or click pins a package and opens the pin panel on the same map.
 7. The same Parquet files also feed the public Kaggle dataset.
 
 ## Kaggle dataset
@@ -82,14 +84,11 @@ Useful fields in the snapshot:
 
 ## Deploy
 
-Production path: **Cloudflare → Caddy → Docker** on Hetzner.
-
-- App code: `/app/prod` (usually branch `dev` or `main` as you deploy)
-- ETL data copy: `/app/etl` on branch `daily_parquet_after_etl`
+Public path: Cloudflare, then Caddy, then Docker.
 
 Compose services: `postgres_db`, `db_seeder`, `backend`, `frontend`, `mcp`, `caddy`, `pipeline` (cron profile).
 
-On the server, do not start `db_seeder` by accident. Prefer an explicit service list. See `.cursor/rules/server-no-db-seeder.mdc`.
+Local first run and production bans live in [`AGENTS.md`](../AGENTS.md). If local `docs/deploy.md` exists, that runbook is the server guide.
 
 Caddy routing:
 
@@ -104,9 +103,9 @@ Caddy routing:
 
 ## Pipeline
 
-Cron: `pipeline/run_etl.sh` on `/app/prod` → extract → Postgres load → Galaxy (fail-open) → rsync/push `raw_data/` to `daily_parquet_after_etl`.
+Cron: `pipeline/run_etl.sh` → extract → Postgres load → Galaxy (fail-open) → rsync/push `raw_data/` to `daily_parquet_after_etl`.
 
-Daily load is inductive (Postgres + one day’s parquet). That keeps DuckDB inside about 1 GB on CX23. Design and per-stage logic: **[etl-daily-design.md](etl-daily-design.md)**.
+Daily load is inductive (Postgres + one day’s parquet). That keeps DuckDB inside about 1 GB. Design and per-stage logic: **[etl-daily-design.md](etl-daily-design.md)**.
 
 | Table | Role |
 |---|---|
@@ -138,9 +137,9 @@ Main file: `backend/main.py`.
   - Wheel zoom is overview-relative (smooth lerp; zoom-out eases back to Full view)
   - Far zoom uses LOD (fewer ambient dots); closer zoom shows more detail
   - First visit: short spotlight tour (`GalaxyTour.jsx`, localStorage dismiss)
-  - Mobile: package panel is a bottom sheet; landscape uses a slim side column
+  - Mobile: pin panel is a bottom sheet; landscape uses a slim side column
 - Guide (`/guide`, also `/guide.md`) is the crawlable how-to page. The tour is SPA-only. It is not part of SEO HTML shells.
-- Pin panel: metadata plus Depends on / Used by on the same map (`GalaxyPinPanel.jsx`)
+- Pin panel: metadata plus Depends on / Used by on the same map (`GalaxyPinPanel.jsx`, `PinPackageCard.jsx`, `pin-card.css`)
 - App shell and state: `App.jsx`, `AppShell.jsx`, `appStore.js`
 - Pin edges: live `/graph` API
 
@@ -226,12 +225,18 @@ a = \max(a_{\text{oval}},\ 0.5)
 | Recreate tables | `pg_create_tables.sql`, `pg_direct_migration.sql` |
 | Galaxy layout / tiles | `galaxy_layout.py`, `build_galaxy_from_pg.py`, `build_map_tiles.py` |
 | Galaxy UI | Galaxy files under `frontend/src/` |
-| Pin panel | `GalaxyPinPanel.jsx` |
+| Pin panel | `GalaxyPinPanel.jsx`, `PinPackageCard.jsx`, `pin-card.css` |
 | MCP tools / connect docs | `mcp/`, `/mcp` page, `backend/seo/llms.txt` |
 | SEO copy / markdown mirrors | `backend/seo/`, `/guide.md`, `/index.md` |
-| Deploy | `docker-compose.yml`, `Caddyfile`, `CONTRIBUTING.md` |
+| Deploy | `docker-compose.yml`, `Caddyfile`, `AGENTS.md` |
+| Agent start | `AGENTS.md` |
+| Local product baseline | `docs/product-specs.md` if present |
+| Local git flow | `AGENTS.md`, or `docs/git.md` if present |
+| Local deploy runbook | `docs/deploy.md` if present |
 
 ## Ripwire
+
+Ripwire is a local tool. It may be missing on GitHub.
 
 ```bash
 .tools/ripwire . --recall="<task>"

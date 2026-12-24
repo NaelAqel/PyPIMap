@@ -32,7 +32,7 @@ services:
       retries: 10
 
   # 2. filling data inside postgres when run for first time
-  # It will use the version available in `pipeline/base.parquet`
+  # Local first fill. Loads parquet already in pipeline/staging/raw_data.
   db_seeder:
     build:
       context: .

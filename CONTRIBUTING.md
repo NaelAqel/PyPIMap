@@ -1,6 +1,8 @@
-# Contributing to PyPI Map
+# Contributing to PyPIMap
 
-Thanks for helping with PyPI Map ([pypimap.com](https://pypimap.com)).
+Thanks for helping with PyPIMap ([pypimap.com](https://pypimap.com)).
+
+Agents: read [`AGENTS.md`](./AGENTS.md) first.
 
 Read this before you send a change. It keeps the project easy to maintain.
 
@@ -20,7 +22,8 @@ Read this before you send a change. It keeps the project easy to maintain.
 
 - **Fork** the repo. Create your branch from `dev` (example: `git checkout -b feature/awesome-new-view dev`).
 - Follow normal style (PEP 8 for Python, Prettier for frontend).
-- Keep commits focused and clear.
+- Keep commits focused. Use a one-line message on a feature or fix branch.
+- Use a detailed message only for a release commit on `main`.
 - Add or update tests when it makes sense.
 - Open the Pull Request against `dev`. Describe what the change does.
 - A pull request uses the same license as this repo: [MITNC-1.0](./LICENSE).
@@ -47,18 +50,25 @@ The Kaggle dataset also uses that data branch. App releases can pick up dataset 
 
 ## Development Setup
 
-1. **Clone your fork:**
+1. **Clone, then switch to `dev`:**
 
 ```bash
 git clone https://github.com/naelaqel/pypimap.git
 cd pypimap
+git checkout dev
+git pull origin dev
 ```
+
+A new clone starts on `main`. Start new work from `dev`.
 
 2. **Build and start the stack:**
 
 ```bash
+cp .env.example .env
 docker compose up --build
 ```
+
+On a first local run, Compose starts `db_seeder` and fills Postgres from parquet in the repo. This is for local use. Do not run a bare `docker compose up` on production. See [`AGENTS.md`](./AGENTS.md).
 
 3. **Check the app:** open `http://localhost:3000` (or the port in your `.env`).
 
@@ -86,10 +96,13 @@ For hot reload:
 2. **Start support services (no local frontend container):**
 
 ```bash
-docker compose up -d frontend
-docker compose up -d postgres_db backend caddy
+docker compose up -d postgres_db
+docker compose up -d --no-deps db_seeder
+docker compose up -d --no-deps backend caddy
 docker compose stop frontend
 ```
+
+Run `db_seeder` when Postgres is empty. Skip it later if the local DB already has data.
 
 3. **Run the frontend on your machine:**
 

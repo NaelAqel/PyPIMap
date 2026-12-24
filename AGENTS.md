@@ -115,6 +115,8 @@ git checkout -b fix/my-change
 
 Flow: feature or fix branch -> `dev` -> release -> `main`.
 
+Do not push a feature or fix branch. Merge into `dev` locally. Then push `dev`.
+
 After release, align `dev` and `daily_parquet_after_etl` to `main`.
 
 Feature, fix, merge-to-`dev`, and ETL commit messages are one line.

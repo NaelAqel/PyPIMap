@@ -117,6 +117,10 @@ Flow: feature or fix branch -> `dev` -> release -> `main`.
 
 Do not push a feature or fix branch. Merge into `dev` locally. Then push `dev`.
 
+Before release, merge `daily_parquet_after_etl` into `dev`. Then push `dev`.
+
+Put the parquet sync last in the release points.
+
 After release, align `dev` and `daily_parquet_after_etl` to `main`.
 
 Feature, fix, merge-to-`dev`, and ETL commit messages are one line.

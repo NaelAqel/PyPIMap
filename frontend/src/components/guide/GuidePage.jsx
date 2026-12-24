@@ -79,7 +79,7 @@ function GuidePage({ embedded = false }) {
             The home view is <strong className="text-white">Galaxy</strong>: an
             overview of many packages with <em>no package selected</em> until
             you click or search. Search or click pins a package and opens its
-            info panel (Depends on / Used by / metadata) on the same map. Use{" "}
+            pin panel (Depends on / Used by / metadata) on the same map. Use{" "}
             <em>Full view</em> after zooming to reset the camera to the whole
             map. First open shows a short tour near the controls (you can skip
             it anytime).
@@ -199,7 +199,7 @@ function GuidePage({ embedded = false }) {
               {[
                 [
                   "Click / search a package",
-                  "Pin on Galaxy and open the info panel",
+                  "Pin on Galaxy and open the pin panel",
                 ],
                 [
                   "Click a related package on the map",

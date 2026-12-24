@@ -5,7 +5,7 @@ import { NotFoundError, NetworkError } from "../api/client";
 
 export function usePackageData() {
   const focusedPackageId = useAppStore((state) => state.focusedPackageId);
-  const ensureExplorerCrumb = useAppStore((state) => state.ensureExplorerCrumb);
+  const ensurePinCrumb = useAppStore((state) => state.ensurePinCrumb);
   const setError = useAppStore((state) => state.setError);
   const setFocusedPackage = useAppStore((state) => state.setFocusedPackage);
 
@@ -26,8 +26,8 @@ export function usePackageData() {
         if (cancelled) return;
         setData(result);
         setFocusedPackage(result.name, result.package_name);
-        // Rename crumb only - Explorer owns walk history
-        ensureExplorerCrumb(result.name, result.package_name);
+        // Rename crumb only. Pin walk owns history.
+        ensurePinCrumb(result.name, result.package_name);
         setIsLoading(false);
       })
       .catch((err) => {
@@ -48,7 +48,7 @@ export function usePackageData() {
     return () => {
       cancelled = true;
     };
-  }, [focusedPackageId, setError, setFocusedPackage, ensureExplorerCrumb]);
+  }, [focusedPackageId, setError, setFocusedPackage, ensurePinCrumb]);
 
   return { data, isLoading, error };
 }

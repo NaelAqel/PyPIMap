@@ -32,7 +32,7 @@ function SearchBar() {
   }, [query]);
 
   function handleSelect(id, name) {
-    // Product rule: search pins Galaxy - does not open Explorer.
+    // Product rule: search pins Galaxy.
     // id must be normalized (API `name`); package_name is display-only.
     const normalized = id || name;
     pinOnGalaxy(normalized, name || normalized);

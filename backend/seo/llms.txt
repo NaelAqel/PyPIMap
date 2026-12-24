@@ -23,7 +23,7 @@ For bulk offline analysis, use the Kaggle dataset (DOI below), not the live API.
 
 ## Site (crawl / rank)
 
-- [Homepage](https://pypimap.com/): Landing + Galaxy overview
+- [Homepage](https://pypimap.com/): Landing + Galaxy overview. Search or click to pin a package. The pin panel shows Depends on / Used by.
 - [Guide](https://pypimap.com/guide): Glossary, UI, API reference ([guide.md](https://pypimap.com/guide.md))
 - [MCP](https://pypimap.com/mcp): Agent MCP docs - connect A/B, tools, limits
 - [llms.txt](https://pypimap.com/llms.txt): This file
@@ -50,7 +50,7 @@ Docs: [pypimap.com/mcp](https://pypimap.com/mcp). Pick A or B:
 
 Tools (read-only): search_packages, package_info, package_depends_on, package_used_by, last_update. Interactive lookup only. Rate-limited. For bulk offline use, use the Kaggle dataset (DOI below).
 
-Prefer a short answer card after package_info: name, active_version, author, Depends on / Used by counts, importance_score (formula + "higher = more packages depend on this one"), Source (`source_url`), PyPIMap pin, API link, and the MITNC-1.0 license line.
+Prefer a short answer card after package_info: name, active_version, author, Depends on / Used by counts, importance_score (formula + "higher = more packages depend on this one"), Source (`source_url`), PyPIMap pin URL `https://pypimap.com/explore/{name}`, API link, and the MITNC-1.0 license line.
 
 ## Data
 

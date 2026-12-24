@@ -53,7 +53,7 @@ function purgeOrbitNeighbors(byId) {
 
 /**
  * Real Galaxy map: overview + viewport tiles from /galaxy/*.
- * Camera persists in appStore.galaxyCamera (namespaced - do not collide with Explorer).
+ * Camera persists in appStore.galaxyCamera.
  * Full view = only intentional fit-all. Search pin does not zoom-thrash.
  */
 function GalaxyView({ active = true }) {
@@ -412,7 +412,7 @@ function GalaxyView({ active = true }) {
         useAppStore
           .getState()
           .setToastMessage(
-            `“${pinId}” is not on this Galaxy map overview - the info panel still works.`,
+            `“${pinId}” is not on this Galaxy map overview - the pin panel still works.`,
           );
         rebuildVisibleNodes();
         redraw();
@@ -430,7 +430,7 @@ function GalaxyView({ active = true }) {
   );
 
   // Boot ONLY while Galaxy is visible. Never pull search_index/neighbors into
-  // the browser - pins use /galaxy/locate, Explorer uses the live API.
+  // the browser. Pins use /galaxy/locate. The pin panel uses the live API.
   useEffect(() => {
     if (!active) return undefined;
     if (stateRef.current.bootOk) {
@@ -511,7 +511,7 @@ function GalaxyView({ active = true }) {
     redraw,
   ]);
 
-  // Pin sync only when Galaxy is visible (avoids tile storms under Explorer)
+  // Pin sync only when Galaxy is visible
   useEffect(() => {
     if (!active) return;
     syncPinFromStore(galaxyPinId);
@@ -715,7 +715,7 @@ function GalaxyView({ active = true }) {
         clearGalaxyPin();
         return;
       }
-      // Pin opens the Galaxy info panel (Explorer UI retired)
+      // Pin opens the Galaxy pin panel
       pinOnGalaxy(n.id, n.name);
     };
 

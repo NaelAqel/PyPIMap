@@ -20,7 +20,7 @@ You can:
 
 The home view is **Galaxy**. No package is selected until you click or search.
 
-Search or click to pin a package. The info panel opens on the same map (Depends on / Used by / metadata).
+Search or click to pin a package. The pin panel opens on the same map (Depends on / Used by / metadata).
 
 Use **Full view** after zoom to reset the camera to the whole map.
 
@@ -47,7 +47,7 @@ Search for any package on PyPI. The pin panel shows metadata. Depends on / Used 
 
 | Action | Result |
 | --- | --- |
-| Click / search a package | Pin on Galaxy and open the info panel |
+| Click / search a package | Pin on Galaxy and open the pin panel |
 | Click a related package on the map | Re-pin; edges and panel update |
 | Full view | Reset Galaxy zoom/pan to the whole map |
 | Clear pin | Close the panel and clear the map pin |

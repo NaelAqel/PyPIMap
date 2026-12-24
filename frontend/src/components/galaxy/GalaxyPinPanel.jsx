@@ -1,7 +1,7 @@
 import { useAppStore } from "../../store/appStore";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import ExplorerPackageCard from "../explorer/ExplorerPackageCard";
-import "../../explorer.css";
+import PinPackageCard from "./PinPackageCard";
+import "../../pin-card.css";
 
 /**
  * Galaxy side card - package meta + edge legend + optional toggle.
@@ -23,7 +23,7 @@ function GalaxyPinPanel() {
       aria-label={pinId ? `Package ${pinId}` : "Package details"}
     >
       <div className="galaxy-side-card">
-        <ExplorerPackageCard
+        <PinPackageCard
           focusedPackageId={pinId}
           variant={isMobile ? "sheet" : "panel"}
         />

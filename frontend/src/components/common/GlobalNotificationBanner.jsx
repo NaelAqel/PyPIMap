@@ -62,7 +62,7 @@ function GlobalNotificationBanner() {
             setFocusedPackage(null);
             setTimeout(() => setFocusedPackage(idToRestore), 0);
           }}
-          className="bg-blue-600 hover:bg-blue-500 px-2 py-0.5 rounded text-white font-medium transition"
+          className="bg-accent hover:bg-[#d4b98a] px-3 py-1 rounded text-bg font-medium transition"
         >
           Retry
         </button>
@@ -74,7 +74,7 @@ function GlobalNotificationBanner() {
       <div className="flex items-center justify-between w-full gap-3">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-          <span className="font-medium text-slate-400">Warning</span>
+          <span className="font-medium text-muted">Warning</span>
         </div>
         <span>{toastMessage || errorState?.message}</span>
         <button
@@ -82,11 +82,11 @@ function GlobalNotificationBanner() {
             setToastMessage(null);
             setError(null);
           }}
-          className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors flex items-center justify-center"
+          className="p-1 rounded-lg text-muted hover:text-text hover:bg-surface-2 transition-colors flex items-center justify-center"
           aria-label="Dismiss"
         >
           <svg
-            className="w-3.5 h-3.5"
+            className="w-4 h-4"
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth="2.5"
@@ -107,16 +107,16 @@ function GlobalNotificationBanner() {
 
   // Dynamic status border colors mapping
   const borderColors = {
-    error: "border-red-500/20 shadow-red-950/10 text-slate-200",
-    warning: "border-amber-500/20 shadow-amber-950/10 text-slate-200",
-    info: "border-slate-800 text-slate-200",
+    error: "border-red-500/30 shadow-red-950/10 text-text",
+    warning: "border-amber-500/30 shadow-amber-950/10 text-text",
+    info: "border-line text-text",
   };
 
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-2 w-full max-w-[340px] flex flex-col gap-2 pointer-events-none">
+    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-2 w-full max-w-[420px] flex flex-col gap-2 pointer-events-none">
       <div
-        className={`bg-[#161b26]/90 backdrop-blur-xl border ${borderColors[bannerType]} 
-          shadow-xl rounded-xl pl-3 pr-2 py-2.5 text-[11px] tracking-wide flex flex-col gap-1.5 justify-between 
+        className={`app-notification bg-surface/95 backdrop-blur-xl border ${borderColors[bannerType]} 
+          shadow-xl rounded-xl pl-3 pr-2 py-2.5 text-sm tracking-wide flex flex-col gap-1.5 justify-between 
           transition-all duration-200 pointer-events-auto`}
       >
         {currentContent}

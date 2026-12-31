@@ -65,7 +65,7 @@ function SearchBar() {
   return (
     <div className="relative w-full" ref={containerRef}>
       <input
-        className="w-full px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-white text-sm placeholder-slate-500 outline-none focus:outline focus:outline-1 focus:outline-sky-400/45"
+        className="w-full px-3 py-2 rounded-md bg-surface border border-line text-text text-base placeholder-muted outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         placeholder="Search package..."
         aria-label="Search packages"
         value={query}

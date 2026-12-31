@@ -70,6 +70,8 @@ docker compose up --build
 
 On a first local run, Compose starts `db_seeder` and fills Postgres from parquet in the repo. This is for local use. Do not run a bare `docker compose up` on production. See [`AGENTS.md`](./AGENTS.md).
 
+Baseline report files are already in `pipeline/artifacts/report/`. A fresh clone can open `/report` without running the report generator first.
+
 3. **Check the app:** open `http://localhost:3000` (or the port in your `.env`).
 
 4. **Stop containers:**
@@ -85,6 +87,29 @@ The `pipeline/` folder holds ETL and database load code.
 Daily ETL writes Parquet to `daily_parquet_after_etl`. That branch is for data distribution. It is separate from app feature work.
 
 When you change the pipeline, test data and pipeline code on their own. Do not mix that with frontend or backend UI checks unless you need an end-to-end test.
+
+## Report Generation (Local)
+
+The report generator reads `pipeline/templates/` and the report SQL files, then writes fixed files under `pipeline/artifacts/report/`:
+
+- `report-data.json`
+- `report.md`
+- `monthly.pdf`, `monthly.png`
+- `yearly.pdf`, `yearly.png`
+
+Generate a manual month or year:
+
+```bash
+docker compose --profile cron run --rm --no-deps pipeline python -u -m pipeline.scripts.build_report --period-type month --period-start 2026-11-01 --snapshot-source parquet
+docker compose --profile cron run --rm --no-deps pipeline python -u -m pipeline.scripts.build_report --period-type year --period-start 2025-01-01 --snapshot-source parquet
+```
+
+- Use `--snapshot-source db` only on the expected run date after daily ETL.
+- Report runs overwrite the fixed files. There are no archive files.
+- Commit only `pipeline/artifacts/report/` baseline files. Do not commit `pipeline/artifacts/galaxy/`.
+- If local `pipeline/artifacts/` is excluded, use `git add -f pipeline/artifacts/report/` only when updating the baseline.
+- After production overwrites, Nael manually purges the fixed `/report-files/*` URLs in Cloudflare. Manual purge is the only purge path.
+- Optional local email signup env: `SENDER_API_TOKEN` and `SENDER_GROUP_ID`. Do not put real tokens in tracked files.
 
 ## Local Frontend Development (Hot Reload)
 

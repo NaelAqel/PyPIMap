@@ -36,6 +36,20 @@ These local files may be missing on GitHub. Do not depend on them.
 
 Follow the hard rules in this file even if `.cursor/rules/` is missing.
 
+## Ripwire
+
+If `.tools/ripwire` exists, use it first in every session and task before grep, read, or broad search.
+
+Start with:
+
+```bash
+.tools/ripwire . --for="<task>"
+```
+
+Use `--recall`, `--exemplar`, `--situ`, `--edit-check`, and `--quality-delta` as needed.
+
+If `.tools/ripwire` is missing, for example on a GitHub clone, use normal tools.
+
 ## Product snapshot
 
 PyPIMap is a Galaxy map of PyPI packages.

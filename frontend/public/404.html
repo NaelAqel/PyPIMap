@@ -6,31 +6,86 @@
     <title>Page not found | PyPIMap</title>
     <meta name="robots" content="noindex" />
     <style>
+      @font-face {
+        font-family: "Source Sans 3";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url("/fonts/source-sans-3.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Source Serif 4";
+        font-style: normal;
+        font-weight: 500 700;
+        font-display: swap;
+        src: url("/fonts/source-serif-4.woff2") format("woff2");
+      }
+      html {
+        color-scheme: dark;
+      }
       body {
         margin: 0;
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: system-ui, sans-serif;
-        background: #0b1220;
-        color: #e8eef8;
+        font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+        background-color: #141210;
+        background-image:
+          radial-gradient(
+            ellipse 90% 55% at 10% -10%,
+            rgba(196, 165, 116, 0.14),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 70% 45% at 100% 0%,
+            rgba(232, 226, 217, 0.05),
+            transparent 50%
+          ),
+          linear-gradient(180deg, #141210 0%, #12100e 45%, #141210 100%);
+        background-attachment: fixed;
+        color: #e8e2d9;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
       main {
         text-align: center;
         padding: 2rem;
       }
       h1 {
-        font-size: 1.25rem;
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 1.6rem;
         font-weight: 600;
         margin: 0 0 0.5rem;
+        color: #e8e2d9;
       }
       p {
         margin: 0 0 1.25rem;
-        color: #9aa8bd;
+        color: #aea49a;
       }
       a {
-        color: #8ec5ff;
+        color: #c4a574;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+        transition: color 160ms ease;
+      }
+      a:hover {
+        color: #e8e2d9;
+      }
+      a:focus-visible {
+        outline: 2px solid #c4a574;
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      ::selection {
+        background: rgba(196, 165, 116, 0.35);
+        color: #e8e2d9;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        a {
+          transition: none;
+        }
       }
     </style>
   </head>

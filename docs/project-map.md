@@ -236,15 +236,21 @@ a = \max(a_{\text{oval}},\ 0.5)
 
 ## Ripwire
 
-Ripwire is a local tool. It may be missing on GitHub.
+Ripwire is a local tool. It may be missing on GitHub. This local copy is v0.7.3.
+
+Use it first in every session and task before broad grep or read.
 
 ```bash
+.tools/ripwire . --for="<task>"
+.tools/ripwire . --for="<task>" --given=<symbol>
 .tools/ripwire . --recall="<task>"
-.tools/ripwire . --pack-task="<task>" --token-budget=10000
+.tools/ripwire . --pack-task="<task>"
 .tools/ripwire . --exemplar="<subtask>"
 .tools/ripwire . --edit-check=<symbol>
 .tools/ripwire . --situ
 .tools/ripwire . --quality-delta
 ```
+
+`--for` and `--pack-task` use the v0.7.3 default token budget. Add `--token-budget=N` only when needed.
 
 Put long-lived notes in `.ripwire_notes`. Do not store temporary Ripwire numbers in this file.

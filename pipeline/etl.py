@@ -1,6 +1,7 @@
 import argparse
 import logging
 import os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from pipeline.scripts.etl_to_raw_data import main as etl_to_raw
@@ -9,6 +10,41 @@ from pipeline.scripts.fill_pg import pending_pg_dates
 
 # start the logger
 logger = logging.getLogger(__name__)
+
+
+def _run_report(cwd, DB_URL):
+    today = datetime.now(timezone.utc).date()
+    if today.day != 1:
+        return
+    from pipeline.scripts.build_report import build_report
+
+    month_start = (today - timedelta(days=1)).replace(day=1)
+    logger.info("-------- REPORT MONTH --------")
+    try:
+        build_report(
+            cwd=Path(cwd),
+            db_url=DB_URL,
+            period_type="month",
+            period_start=month_start.isoformat(),
+            snapshot_source="db",
+        )
+    except Exception:
+        logger.exception("Monthly report failed")
+        raise
+    if today.month == 1:
+        year = today.year - 1
+        logger.info("-------- REPORT YEAR --------")
+        try:
+            build_report(
+                cwd=Path(cwd),
+                db_url=DB_URL,
+                period_type="year",
+                period_start=f"{year}-01-01",
+                snapshot_source="db",
+            )
+        except Exception:
+            logger.exception("Yearly report failed")
+            raise
 
 
 def main(cwd, DB_URL, seed_only=False, recreate_tables=False):
@@ -46,6 +82,10 @@ def main(cwd, DB_URL, seed_only=False, recreate_tables=False):
         galaxy_post(fail_open=True, db_url=DB_URL)
     except Exception as ge:  # noqa: BLE001 - fail-open must not block package ETL
         logger.warning("Galaxy post-ETL failed (fail-open; ETL still OK): %s", ge)
+
+    if not seed_only:
+        logger.info("-------- REPORT --------")
+        _run_report(cwd, DB_URL)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3500 @@
+{
+  "year": {
+    "title": "PyPI Report: 2025",
+    "periodLabel": "Year",
+    "period": "2025",
+    "subtitle": "A snapshot of the Python package ecosystem: growth, releases, core dependencies, top authors, and open-source health.",
+    "periodStart": "2025-01-01T00:00:00Z",
+    "periodEnd": "2026-01-01T00:00:00Z",
+    "stats": {
+      "active": {
+        "value": 701798,
+        "delta": "+22.0% vs previous year",
+        "note": "Packages available on PyPI as of end of 2025."
+      },
+      "links": {
+        "value": 1923089,
+        "delta": "+38.7% vs previous year",
+        "note": "Required dependencies between active packages."
+      },
+      "newPackages": {
+        "value": 139543,
+        "delta": "+33.3% vs previous year",
+        "label": "New packages in 2025",
+        "note": "First released in 2025."
+      },
+      "releases": {
+        "value": 1602492,
+        "delta": "+16.8% vs previous year",
+        "note": "Distinct versions uploaded in the period."
+      },
+      "uniquePackages": {
+        "value": 221314,
+        "delta": "+20.5% vs previous year",
+        "note": "Packages with at least one new version in the period."
+      }
+    },
+    "chart": {
+      "definition": "Monthly totals for all packages, active and inactive, from 2005 to Dec 2025. Not cumulative.",
+      "endLabel": "Dec 2025",
+      "monthly": [
+        {
+          "year": 2005,
+          "month": 3,
+          "releases": 4,
+          "newPackages": 4
+        },
+        {
+          "year": 2005,
+          "month": 4,
+          "releases": 6,
+          "newPackages": 5
+        },
+        {
+          "year": 2005,
+          "month": 5,
+          "releases": 5,
+          "newPackages": 2
+        },
+        {
+          "year": 2005,
+          "month": 6,
+          "releases": 5,
+          "newPackages": 2
+        },
+        {
+          "year": 2005,
+          "month": 7,
+          "releases": 13,
+          "newPackages": 7
+        },
+        {
+          "year": 2005,
+          "month": 8,
+          "releases": 25,
+          "newPackages": 17
+        },
+        {
+          "year": 2005,
+          "month": 9,
+          "releases": 26,
+          "newPackages": 9
+        },
+        {
+          "year": 2005,
+          "month": 10,
+          "releases": 54,
+          "newPackages": 20
+        },
+        {
+          "year": 2005,
+          "month": 11,
+          "releases": 47,
+          "newPackages": 11
+        },
+        {
+          "year": 2005,
+          "month": 12,
+          "releases": 57,
+          "newPackages": 18
+        },
+        {
+          "year": 2006,
+          "month": 1,
+          "releases": 59,
+          "newPackages": 26
+        },
+        {
+          "year": 2006,
+          "month": 2,
+          "releases": 58,
+          "newPackages": 23
+        },
+        {
+          "year": 2006,
+          "month": 3,
+          "releases": 67,
+          "newPackages": 29
+        },
+        {
+          "year": 2006,
+          "month": 4,
+          "releases": 57,
+          "newPackages": 17
+        },
+        {
+          "year": 2006,
+          "month": 5,
+          "releases": 53,
+          "newPackages": 17
+        },
+        {
+          "year": 2006,
+          "month": 6,
+          "releases": 74,
+          "newPackages": 30
+        },
+        {
+          "year": 2006,
+          "month": 7,
+          "releases": 91,
+          "newPackages": 19
+        },
+        {
+          "year": 2006,
+          "month": 8,
+          "releases": 97,
+          "newPackages": 27
+        },
+        {
+          "year": 2006,
+          "month": 9,
+          "releases": 123,
+          "newPackages": 43
+        },
+        {
+          "year": 2006,
+          "month": 10,
+          "releases": 134,
+          "newPackages": 36
+        },
+        {
+          "year": 2006,
+          "month": 11,
+          "releases": 168,
+          "newPackages": 56
+        },
+        {
+          "year": 2006,
+          "month": 12,
+          "releases": 133,
+          "newPackages": 41
+        },
+        {
+          "year": 2007,
+          "month": 1,
+          "releases": 127,
+          "newPackages": 39
+        },
+        {
+          "year": 2007,
+          "month": 2,
+          "releases": 196,
+          "newPackages": 67
+        },
+        {
+          "year": 2007,
+          "month": 3,
+          "releases": 244,
+          "newPackages": 86
+        },
+        {
+          "year": 2007,
+          "month": 4,
+          "releases": 222,
+          "newPackages": 100
+        },
+        {
+          "year": 2007,
+          "month": 5,
+          "releases": 185,
+          "newPackages": 49
+        },
+        {
+          "year": 2007,
+          "month": 6,
+          "releases": 170,
+          "newPackages": 42
+        },
+        {
+          "year": 2007,
+          "month": 7,
+          "releases": 290,
+          "newPackages": 72
+        },
+        {
+          "year": 2007,
+          "month": 8,
+          "releases": 240,
+          "newPackages": 62
+        },
+        {
+          "year": 2007,
+          "month": 9,
+          "releases": 287,
+          "newPackages": 73
+        },
+        {
+          "year": 2007,
+          "month": 10,
+          "releases": 395,
+          "newPackages": 98
+        },
+        {
+          "year": 2007,
+          "month": 11,
+          "releases": 322,
+          "newPackages": 94
+        },
+        {
+          "year": 2007,
+          "month": 12,
+          "releases": 290,
+          "newPackages": 92
+        },
+        {
+          "year": 2008,
+          "month": 1,
+          "releases": 410,
+          "newPackages": 131
+        },
+        {
+          "year": 2008,
+          "month": 2,
+          "releases": 480,
+          "newPackages": 133
+        },
+        {
+          "year": 2008,
+          "month": 3,
+          "releases": 493,
+          "newPackages": 92
+        },
+        {
+          "year": 2008,
+          "month": 4,
+          "releases": 490,
+          "newPackages": 154
+        },
+        {
+          "year": 2008,
+          "month": 5,
+          "releases": 524,
+          "newPackages": 145
+        },
+        {
+          "year": 2008,
+          "month": 6,
+          "releases": 504,
+          "newPackages": 154
+        },
+        {
+          "year": 2008,
+          "month": 7,
+          "releases": 572,
+          "newPackages": 137
+        },
+        {
+          "year": 2008,
+          "month": 8,
+          "releases": 674,
+          "newPackages": 127
+        },
+        {
+          "year": 2008,
+          "month": 9,
+          "releases": 610,
+          "newPackages": 175
+        },
+        {
+          "year": 2008,
+          "month": 10,
+          "releases": 645,
+          "newPackages": 154
+        },
+        {
+          "year": 2008,
+          "month": 11,
+          "releases": 635,
+          "newPackages": 130
+        },
+        {
+          "year": 2008,
+          "month": 12,
+          "releases": 689,
+          "newPackages": 160
+        },
+        {
+          "year": 2009,
+          "month": 1,
+          "releases": 866,
+          "newPackages": 177
+        },
+        {
+          "year": 2009,
+          "month": 2,
+          "releases": 808,
+          "newPackages": 178
+        },
+        {
+          "year": 2009,
+          "month": 3,
+          "releases": 993,
+          "newPackages": 245
+        },
+        {
+          "year": 2009,
+          "month": 4,
+          "releases": 880,
+          "newPackages": 206
+        },
+        {
+          "year": 2009,
+          "month": 5,
+          "releases": 978,
+          "newPackages": 188
+        },
+        {
+          "year": 2009,
+          "month": 6,
+          "releases": 974,
+          "newPackages": 205
+        },
+        {
+          "year": 2009,
+          "month": 7,
+          "releases": 1029,
+          "newPackages": 188
+        },
+        {
+          "year": 2009,
+          "month": 8,
+          "releases": 1083,
+          "newPackages": 204
+        },
+        {
+          "year": 2009,
+          "month": 9,
+          "releases": 1098,
+          "newPackages": 221
+        },
+        {
+          "year": 2009,
+          "month": 10,
+          "releases": 1163,
+          "newPackages": 251
+        },
+        {
+          "year": 2009,
+          "month": 11,
+          "releases": 1273,
+          "newPackages": 249
+        },
+        {
+          "year": 2009,
+          "month": 12,
+          "releases": 1257,
+          "newPackages": 220
+        },
+        {
+          "year": 2010,
+          "month": 1,
+          "releases": 1231,
+          "newPackages": 226
+        },
+        {
+          "year": 2010,
+          "month": 2,
+          "releases": 1290,
+          "newPackages": 248
+        },
+        {
+          "year": 2010,
+          "month": 3,
+          "releases": 1458,
+          "newPackages": 291
+        },
+        {
+          "year": 2010,
+          "month": 4,
+          "releases": 1431,
+          "newPackages": 268
+        },
+        {
+          "year": 2010,
+          "month": 5,
+          "releases": 1348,
+          "newPackages": 260
+        },
+        {
+          "year": 2010,
+          "month": 6,
+          "releases": 1511,
+          "newPackages": 279
+        },
+        {
+          "year": 2010,
+          "month": 7,
+          "releases": 1673,
+          "newPackages": 354
+        },
+        {
+          "year": 2010,
+          "month": 8,
+          "releases": 1449,
+          "newPackages": 304
+        },
+        {
+          "year": 2010,
+          "month": 9,
+          "releases": 1669,
+          "newPackages": 279
+        },
+        {
+          "year": 2010,
+          "month": 10,
+          "releases": 1836,
+          "newPackages": 348
+        },
+        {
+          "year": 2010,
+          "month": 11,
+          "releases": 1614,
+          "newPackages": 308
+        },
+        {
+          "year": 2010,
+          "month": 12,
+          "releases": 1449,
+          "newPackages": 310
+        },
+        {
+          "year": 2011,
+          "month": 1,
+          "releases": 1810,
+          "newPackages": 355
+        },
+        {
+          "year": 2011,
+          "month": 2,
+          "releases": 1907,
+          "newPackages": 350
+        },
+        {
+          "year": 2011,
+          "month": 3,
+          "releases": 1998,
+          "newPackages": 356
+        },
+        {
+          "year": 2011,
+          "month": 4,
+          "releases": 1995,
+          "newPackages": 454
+        },
+        {
+          "year": 2011,
+          "month": 5,
+          "releases": 2166,
+          "newPackages": 415
+        },
+        {
+          "year": 2011,
+          "month": 6,
+          "releases": 2261,
+          "newPackages": 454
+        },
+        {
+          "year": 2011,
+          "month": 7,
+          "releases": 2072,
+          "newPackages": 350
+        },
+        {
+          "year": 2011,
+          "month": 8,
+          "releases": 2094,
+          "newPackages": 417
+        },
+        {
+          "year": 2011,
+          "month": 9,
+          "releases": 2061,
+          "newPackages": 361
+        },
+        {
+          "year": 2011,
+          "month": 10,
+          "releases": 2197,
+          "newPackages": 384
+        },
+        {
+          "year": 2011,
+          "month": 11,
+          "releases": 2411,
+          "newPackages": 416
+        },
+        {
+          "year": 2011,
+          "month": 12,
+          "releases": 2325,
+          "newPackages": 437
+        },
+        {
+          "year": 2012,
+          "month": 1,
+          "releases": 2439,
+          "newPackages": 480
+        },
+        {
+          "year": 2012,
+          "month": 2,
+          "releases": 2851,
+          "newPackages": 537
+        },
+        {
+          "year": 2012,
+          "month": 3,
+          "releases": 3316,
+          "newPackages": 589
+        },
+        {
+          "year": 2012,
+          "month": 4,
+          "releases": 3135,
+          "newPackages": 527
+        },
+        {
+          "year": 2012,
+          "month": 5,
+          "releases": 3210,
+          "newPackages": 571
+        },
+        {
+          "year": 2012,
+          "month": 6,
+          "releases": 3076,
+          "newPackages": 560
+        },
+        {
+          "year": 2012,
+          "month": 7,
+          "releases": 3196,
+          "newPackages": 639
+        },
+        {
+          "year": 2012,
+          "month": 8,
+          "releases": 3481,
+          "newPackages": 643
+        },
+        {
+          "year": 2012,
+          "month": 9,
+          "releases": 3506,
+          "newPackages": 594
+        },
+        {
+          "year": 2012,
+          "month": 10,
+          "releases": 3945,
+          "newPackages": 660
+        },
+        {
+          "year": 2012,
+          "month": 11,
+          "releases": 4115,
+          "newPackages": 747
+        },
+        {
+          "year": 2012,
+          "month": 12,
+          "releases": 3498,
+          "newPackages": 605
+        },
+        {
+          "year": 2013,
+          "month": 1,
+          "releases": 4756,
+          "newPackages": 819
+        },
+        {
+          "year": 2013,
+          "month": 2,
+          "releases": 4683,
+          "newPackages": 801
+        },
+        {
+          "year": 2013,
+          "month": 3,
+          "releases": 5321,
+          "newPackages": 867
+        },
+        {
+          "year": 2013,
+          "month": 4,
+          "releases": 4918,
+          "newPackages": 774
+        },
+        {
+          "year": 2013,
+          "month": 5,
+          "releases": 5268,
+          "newPackages": 842
+        },
+        {
+          "year": 2013,
+          "month": 6,
+          "releases": 4734,
+          "newPackages": 784
+        },
+        {
+          "year": 2013,
+          "month": 7,
+          "releases": 5151,
+          "newPackages": 865
+        },
+        {
+          "year": 2013,
+          "month": 8,
+          "releases": 5314,
+          "newPackages": 893
+        },
+        {
+          "year": 2013,
+          "month": 9,
+          "releases": 5535,
+          "newPackages": 864
+        },
+        {
+          "year": 2013,
+          "month": 10,
+          "releases": 6085,
+          "newPackages": 931
+        },
+        {
+          "year": 2013,
+          "month": 11,
+          "releases": 5699,
+          "newPackages": 827
+        },
+        {
+          "year": 2013,
+          "month": 12,
+          "releases": 5802,
+          "newPackages": 1056
+        },
+        {
+          "year": 2014,
+          "month": 1,
+          "releases": 6697,
+          "newPackages": 968
+        },
+        {
+          "year": 2014,
+          "month": 2,
+          "releases": 6192,
+          "newPackages": 919
+        },
+        {
+          "year": 2014,
+          "month": 3,
+          "releases": 7250,
+          "newPackages": 1111
+        },
+        {
+          "year": 2014,
+          "month": 4,
+          "releases": 6819,
+          "newPackages": 1041
+        },
+        {
+          "year": 2014,
+          "month": 5,
+          "releases": 7353,
+          "newPackages": 1147
+        },
+        {
+          "year": 2014,
+          "month": 6,
+          "releases": 7531,
+          "newPackages": 1131
+        },
+        {
+          "year": 2014,
+          "month": 7,
+          "releases": 7894,
+          "newPackages": 1125
+        },
+        {
+          "year": 2014,
+          "month": 8,
+          "releases": 7587,
+          "newPackages": 1069
+        },
+        {
+          "year": 2014,
+          "month": 9,
+          "releases": 7897,
+          "newPackages": 1203
+        },
+        {
+          "year": 2014,
+          "month": 10,
+          "releases": 8407,
+          "newPackages": 1140
+        },
+        {
+          "year": 2014,
+          "month": 11,
+          "releases": 7930,
+          "newPackages": 1165
+        },
+        {
+          "year": 2014,
+          "month": 12,
+          "releases": 8257,
+          "newPackages": 1138
+        },
+        {
+          "year": 2015,
+          "month": 1,
+          "releases": 8731,
+          "newPackages": 1219
+        },
+        {
+          "year": 2015,
+          "month": 2,
+          "releases": 9370,
+          "newPackages": 1252
+        },
+        {
+          "year": 2015,
+          "month": 3,
+          "releases": 10708,
+          "newPackages": 1455
+        },
+        {
+          "year": 2015,
+          "month": 4,
+          "releases": 10197,
+          "newPackages": 1392
+        },
+        {
+          "year": 2015,
+          "month": 5,
+          "releases": 10099,
+          "newPackages": 1408
+        },
+        {
+          "year": 2015,
+          "month": 6,
+          "releases": 10421,
+          "newPackages": 1354
+        },
+        {
+          "year": 2015,
+          "month": 7,
+          "releases": 11175,
+          "newPackages": 1480
+        },
+        {
+          "year": 2015,
+          "month": 8,
+          "releases": 10739,
+          "newPackages": 1447
+        },
+        {
+          "year": 2015,
+          "month": 9,
+          "releases": 11327,
+          "newPackages": 1443
+        },
+        {
+          "year": 2015,
+          "month": 10,
+          "releases": 12132,
+          "newPackages": 1630
+        },
+        {
+          "year": 2015,
+          "month": 11,
+          "releases": 11595,
+          "newPackages": 1545
+        },
+        {
+          "year": 2015,
+          "month": 12,
+          "releases": 11072,
+          "newPackages": 1459
+        },
+        {
+          "year": 2016,
+          "month": 1,
+          "releases": 12522,
+          "newPackages": 1648
+        },
+        {
+          "year": 2016,
+          "month": 2,
+          "releases": 13414,
+          "newPackages": 1724
+        },
+        {
+          "year": 2016,
+          "month": 3,
+          "releases": 14846,
+          "newPackages": 1920
+        },
+        {
+          "year": 2016,
+          "month": 4,
+          "releases": 14045,
+          "newPackages": 1716
+        },
+        {
+          "year": 2016,
+          "month": 5,
+          "releases": 13646,
+          "newPackages": 1685
+        },
+        {
+          "year": 2016,
+          "month": 6,
+          "releases": 13665,
+          "newPackages": 1672
+        },
+        {
+          "year": 2016,
+          "month": 7,
+          "releases": 14273,
+          "newPackages": 1882
+        },
+        {
+          "year": 2016,
+          "month": 8,
+          "releases": 16102,
+          "newPackages": 1840
+        },
+        {
+          "year": 2016,
+          "month": 9,
+          "releases": 14722,
+          "newPackages": 1863
+        },
+        {
+          "year": 2016,
+          "month": 10,
+          "releases": 14945,
+          "newPackages": 1840
+        },
+        {
+          "year": 2016,
+          "month": 11,
+          "releases": 15374,
+          "newPackages": 1874
+        },
+        {
+          "year": 2016,
+          "month": 12,
+          "releases": 13943,
+          "newPackages": 1734
+        },
+        {
+          "year": 2017,
+          "month": 1,
+          "releases": 16388,
+          "newPackages": 1978
+        },
+        {
+          "year": 2017,
+          "month": 2,
+          "releases": 16316,
+          "newPackages": 1934
+        },
+        {
+          "year": 2017,
+          "month": 3,
+          "releases": 18078,
+          "newPackages": 2166
+        },
+        {
+          "year": 2017,
+          "month": 4,
+          "releases": 27405,
+          "newPackages": 4264
+        },
+        {
+          "year": 2017,
+          "month": 5,
+          "releases": 19840,
+          "newPackages": 2322
+        },
+        {
+          "year": 2017,
+          "month": 6,
+          "releases": 20547,
+          "newPackages": 2218
+        },
+        {
+          "year": 2017,
+          "month": 7,
+          "releases": 19620,
+          "newPackages": 2279
+        },
+        {
+          "year": 2017,
+          "month": 8,
+          "releases": 20583,
+          "newPackages": 2287
+        },
+        {
+          "year": 2017,
+          "month": 9,
+          "releases": 20962,
+          "newPackages": 2323
+        },
+        {
+          "year": 2017,
+          "month": 10,
+          "releases": 21401,
+          "newPackages": 2443
+        },
+        {
+          "year": 2017,
+          "month": 11,
+          "releases": 22072,
+          "newPackages": 2499
+        },
+        {
+          "year": 2017,
+          "month": 12,
+          "releases": 19907,
+          "newPackages": 2360
+        },
+        {
+          "year": 2018,
+          "month": 1,
+          "releases": 23072,
+          "newPackages": 2713
+        },
+        {
+          "year": 2018,
+          "month": 2,
+          "releases": 22313,
+          "newPackages": 2593
+        },
+        {
+          "year": 2018,
+          "month": 3,
+          "releases": 26399,
+          "newPackages": 3083
+        },
+        {
+          "year": 2018,
+          "month": 4,
+          "releases": 28525,
+          "newPackages": 3341
+        },
+        {
+          "year": 2018,
+          "month": 5,
+          "releases": 25435,
+          "newPackages": 3006
+        },
+        {
+          "year": 2018,
+          "month": 6,
+          "releases": 27960,
+          "newPackages": 2880
+        },
+        {
+          "year": 2018,
+          "month": 7,
+          "releases": 26389,
+          "newPackages": 4092
+        },
+        {
+          "year": 2018,
+          "month": 8,
+          "releases": 26698,
+          "newPackages": 3196
+        },
+        {
+          "year": 2018,
+          "month": 9,
+          "releases": 25438,
+          "newPackages": 2972
+        },
+        {
+          "year": 2018,
+          "month": 10,
+          "releases": 29320,
+          "newPackages": 3440
+        },
+        {
+          "year": 2018,
+          "month": 11,
+          "releases": 29116,
+          "newPackages": 3332
+        },
+        {
+          "year": 2018,
+          "month": 12,
+          "releases": 25962,
+          "newPackages": 3003
+        },
+        {
+          "year": 2019,
+          "month": 1,
+          "releases": 31078,
+          "newPackages": 3369
+        },
+        {
+          "year": 2019,
+          "month": 2,
+          "releases": 30673,
+          "newPackages": 3473
+        },
+        {
+          "year": 2019,
+          "month": 3,
+          "releases": 34506,
+          "newPackages": 4020
+        },
+        {
+          "year": 2019,
+          "month": 4,
+          "releases": 36172,
+          "newPackages": 3745
+        },
+        {
+          "year": 2019,
+          "month": 5,
+          "releases": 35693,
+          "newPackages": 3931
+        },
+        {
+          "year": 2019,
+          "month": 6,
+          "releases": 32870,
+          "newPackages": 3696
+        },
+        {
+          "year": 2019,
+          "month": 7,
+          "releases": 39599,
+          "newPackages": 4400
+        },
+        {
+          "year": 2019,
+          "month": 8,
+          "releases": 38319,
+          "newPackages": 4024
+        },
+        {
+          "year": 2019,
+          "month": 9,
+          "releases": 37290,
+          "newPackages": 3926
+        },
+        {
+          "year": 2019,
+          "month": 10,
+          "releases": 40533,
+          "newPackages": 4214
+        },
+        {
+          "year": 2019,
+          "month": 11,
+          "releases": 42351,
+          "newPackages": 4380
+        },
+        {
+          "year": 2019,
+          "month": 12,
+          "releases": 42556,
+          "newPackages": 4170
+        },
+        {
+          "year": 2020,
+          "month": 1,
+          "releases": 47735,
+          "newPackages": 4832
+        },
+        {
+          "year": 2020,
+          "month": 2,
+          "releases": 47621,
+          "newPackages": 4737
+        },
+        {
+          "year": 2020,
+          "month": 3,
+          "releases": 57190,
+          "newPackages": 5166
+        },
+        {
+          "year": 2020,
+          "month": 4,
+          "releases": 60727,
+          "newPackages": 5842
+        },
+        {
+          "year": 2020,
+          "month": 5,
+          "releases": 62568,
+          "newPackages": 6401
+        },
+        {
+          "year": 2020,
+          "month": 6,
+          "releases": 65021,
+          "newPackages": 6544
+        },
+        {
+          "year": 2020,
+          "month": 7,
+          "releases": 76071,
+          "newPackages": 10777
+        },
+        {
+          "year": 2020,
+          "month": 8,
+          "releases": 66467,
+          "newPackages": 6277
+        },
+        {
+          "year": 2020,
+          "month": 9,
+          "releases": 68548,
+          "newPackages": 6234
+        },
+        {
+          "year": 2020,
+          "month": 10,
+          "releases": 70029,
+          "newPackages": 6206
+        },
+        {
+          "year": 2020,
+          "month": 11,
+          "releases": 68672,
+          "newPackages": 6418
+        },
+        {
+          "year": 2020,
+          "month": 12,
+          "releases": 71750,
+          "newPackages": 6717
+        },
+        {
+          "year": 2021,
+          "month": 1,
+          "releases": 74106,
+          "newPackages": 6979
+        },
+        {
+          "year": 2021,
+          "month": 2,
+          "releases": 81128,
+          "newPackages": 12733
+        },
+        {
+          "year": 2021,
+          "month": 3,
+          "releases": 103089,
+          "newPackages": 20198
+        },
+        {
+          "year": 2021,
+          "month": 4,
+          "releases": 83045,
+          "newPackages": 7421
+        },
+        {
+          "year": 2021,
+          "month": 5,
+          "releases": 83735,
+          "newPackages": 8228
+        },
+        {
+          "year": 2021,
+          "month": 6,
+          "releases": 79229,
+          "newPackages": 6773
+        },
+        {
+          "year": 2021,
+          "month": 7,
+          "releases": 78115,
+          "newPackages": 7634
+        },
+        {
+          "year": 2021,
+          "month": 8,
+          "releases": 79449,
+          "newPackages": 6941
+        },
+        {
+          "year": 2021,
+          "month": 9,
+          "releases": 79383,
+          "newPackages": 6598
+        },
+        {
+          "year": 2021,
+          "month": 10,
+          "releases": 83876,
+          "newPackages": 7001
+        },
+        {
+          "year": 2021,
+          "month": 11,
+          "releases": 82822,
+          "newPackages": 7298
+        },
+        {
+          "year": 2021,
+          "month": 12,
+          "releases": 78360,
+          "newPackages": 8003
+        },
+        {
+          "year": 2022,
+          "month": 1,
+          "releases": 86582,
+          "newPackages": 8370
+        },
+        {
+          "year": 2022,
+          "month": 2,
+          "releases": 82283,
+          "newPackages": 9467
+        },
+        {
+          "year": 2022,
+          "month": 3,
+          "releases": 94373,
+          "newPackages": 9541
+        },
+        {
+          "year": 2022,
+          "month": 4,
+          "releases": 89073,
+          "newPackages": 8860
+        },
+        {
+          "year": 2022,
+          "month": 5,
+          "releases": 92045,
+          "newPackages": 7366
+        },
+        {
+          "year": 2022,
+          "month": 6,
+          "releases": 88345,
+          "newPackages": 7240
+        },
+        {
+          "year": 2022,
+          "month": 7,
+          "releases": 86652,
+          "newPackages": 7071
+        },
+        {
+          "year": 2022,
+          "month": 8,
+          "releases": 97816,
+          "newPackages": 10612
+        },
+        {
+          "year": 2022,
+          "month": 9,
+          "releases": 88334,
+          "newPackages": 7403
+        },
+        {
+          "year": 2022,
+          "month": 10,
+          "releases": 89471,
+          "newPackages": 9343
+        },
+        {
+          "year": 2022,
+          "month": 11,
+          "releases": 93904,
+          "newPackages": 9247
+        },
+        {
+          "year": 2022,
+          "month": 12,
+          "releases": 86820,
+          "newPackages": 7478
+        },
+        {
+          "year": 2023,
+          "month": 1,
+          "releases": 100742,
+          "newPackages": 8811
+        },
+        {
+          "year": 2023,
+          "month": 2,
+          "releases": 119016,
+          "newPackages": 23539
+        },
+        {
+          "year": 2023,
+          "month": 3,
+          "releases": 119853,
+          "newPackages": 9150
+        },
+        {
+          "year": 2023,
+          "month": 4,
+          "releases": 106535,
+          "newPackages": 8566
+        },
+        {
+          "year": 2023,
+          "month": 5,
+          "releases": 111911,
+          "newPackages": 8700
+        },
+        {
+          "year": 2023,
+          "month": 6,
+          "releases": 110507,
+          "newPackages": 7961
+        },
+        {
+          "year": 2023,
+          "month": 7,
+          "releases": 111161,
+          "newPackages": 7922
+        },
+        {
+          "year": 2023,
+          "month": 8,
+          "releases": 116325,
+          "newPackages": 7822
+        },
+        {
+          "year": 2023,
+          "month": 9,
+          "releases": 116383,
+          "newPackages": 7367
+        },
+        {
+          "year": 2023,
+          "month": 10,
+          "releases": 123011,
+          "newPackages": 7435
+        },
+        {
+          "year": 2023,
+          "month": 11,
+          "releases": 117039,
+          "newPackages": 7565
+        },
+        {
+          "year": 2023,
+          "month": 12,
+          "releases": 102687,
+          "newPackages": 7010
+        },
+        {
+          "year": 2024,
+          "month": 1,
+          "releases": 113333,
+          "newPackages": 8022
+        },
+        {
+          "year": 2024,
+          "month": 2,
+          "releases": 112946,
+          "newPackages": 8265
+        },
+        {
+          "year": 2024,
+          "month": 3,
+          "releases": 118104,
+          "newPackages": 9027
+        },
+        {
+          "year": 2024,
+          "month": 4,
+          "releases": 113485,
+          "newPackages": 8160
+        },
+        {
+          "year": 2024,
+          "month": 5,
+          "releases": 120390,
+          "newPackages": 11548
+        },
+        {
+          "year": 2024,
+          "month": 6,
+          "releases": 111541,
+          "newPackages": 7912
+        },
+        {
+          "year": 2024,
+          "month": 7,
+          "releases": 112282,
+          "newPackages": 8684
+        },
+        {
+          "year": 2024,
+          "month": 8,
+          "releases": 111967,
+          "newPackages": 8013
+        },
+        {
+          "year": 2024,
+          "month": 9,
+          "releases": 111219,
+          "newPackages": 7988
+        },
+        {
+          "year": 2024,
+          "month": 10,
+          "releases": 122531,
+          "newPackages": 9196
+        },
+        {
+          "year": 2024,
+          "month": 11,
+          "releases": 116606,
+          "newPackages": 9485
+        },
+        {
+          "year": 2024,
+          "month": 12,
+          "releases": 109154,
+          "newPackages": 8417
+        },
+        {
+          "year": 2025,
+          "month": 1,
+          "releases": 122607,
+          "newPackages": 9158
+        },
+        {
+          "year": 2025,
+          "month": 2,
+          "releases": 120371,
+          "newPackages": 8523
+        },
+        {
+          "year": 2025,
+          "month": 3,
+          "releases": 141480,
+          "newPackages": 12932
+        },
+        {
+          "year": 2025,
+          "month": 4,
+          "releases": 135505,
+          "newPackages": 11846
+        },
+        {
+          "year": 2025,
+          "month": 5,
+          "releases": 134210,
+          "newPackages": 11589
+        },
+        {
+          "year": 2025,
+          "month": 6,
+          "releases": 129799,
+          "newPackages": 12441
+        },
+        {
+          "year": 2025,
+          "month": 7,
+          "releases": 134181,
+          "newPackages": 11982
+        },
+        {
+          "year": 2025,
+          "month": 8,
+          "releases": 129634,
+          "newPackages": 11080
+        },
+        {
+          "year": 2025,
+          "month": 9,
+          "releases": 135310,
+          "newPackages": 11691
+        },
+        {
+          "year": 2025,
+          "month": 10,
+          "releases": 141145,
+          "newPackages": 11819
+        },
+        {
+          "year": 2025,
+          "month": 11,
+          "releases": 137377,
+          "newPackages": 12715
+        },
+        {
+          "year": 2025,
+          "month": 12,
+          "releases": 142423,
+          "newPackages": 13767
+        }
+      ]
+    },
+    "dependedOn": [
+      {
+        "name": "numpy",
+        "core": 86894,
+        "optional": 3635
+      },
+      {
+        "name": "requests",
+        "core": 76466,
+        "optional": 2992
+      },
+      {
+        "name": "pandas",
+        "core": 56481,
+        "optional": 4206
+      },
+      {
+        "name": "matplotlib",
+        "core": 34836,
+        "optional": 5352
+      },
+      {
+        "name": "scipy",
+        "core": 32922,
+        "optional": 2093
+      },
+      {
+        "name": "pydantic",
+        "core": 32029,
+        "optional": 1226
+      },
+      {
+        "name": "pyyaml",
+        "core": 30166,
+        "optional": 2020
+      },
+      {
+        "name": "click",
+        "core": 28653,
+        "optional": 1264
+      },
+      {
+        "name": "tqdm",
+        "core": 25318,
+        "optional": 1419
+      },
+      {
+        "name": "scikit-learn",
+        "core": 18927,
+        "optional": 1747
+      }
+    ],
+    "mostReleases": [
+      {
+        "name": "authentik-client",
+        "releases": 4035
+      },
+      {
+        "name": "xpln2me",
+        "releases": 2666
+      },
+      {
+        "name": "scc-firewall-manager-sdk",
+        "releases": 1828
+      },
+      {
+        "name": "omniopt2",
+        "releases": 1823
+      },
+      {
+        "name": "sqlmesh",
+        "releases": 1634
+      },
+      {
+        "name": "tobiko-cloud-helpers",
+        "releases": 1551
+      },
+      {
+        "name": "tobiko-cloud-api-client",
+        "releases": 1550
+      },
+      {
+        "name": "coiled",
+        "releases": 1271
+      },
+      {
+        "name": "scope-client",
+        "releases": 1080
+      },
+      {
+        "name": "tobiko-cloud-pydantic",
+        "releases": 1067
+      }
+    ],
+    "topAuthors": [
+      {
+        "name": "Tencent Cloud",
+        "releases": 28966,
+        "packages": 283
+      },
+      {
+        "name": "Vlad Emelianov",
+        "releases": 20149,
+        "packages": 1307
+      },
+      {
+        "name": "pulumi",
+        "releases": 16506,
+        "packages": 93
+      },
+      {
+        "name": "Amazon Web Services",
+        "releases": 9919,
+        "packages": 350
+      },
+      {
+        "name": "HuaweiCloud SDK",
+        "releases": 9134,
+        "packages": 186
+      },
+      {
+        "name": "Kitware, Inc.",
+        "releases": 9040,
+        "packages": 66
+      },
+      {
+        "name": "The Sage Developers",
+        "releases": 8048,
+        "packages": 125
+      },
+      {
+        "name": "NVIDIA Corporation",
+        "releases": 7623,
+        "packages": 304
+      },
+      {
+        "name": "Jeremy Howard",
+        "releases": 5957,
+        "packages": 26
+      },
+      {
+        "name": "Nuclia",
+        "releases": 5131,
+        "packages": 11
+      }
+    ],
+    "health": {
+      "sourcePct": 66.7,
+      "activePct": 29.6,
+      "activePctLabel": "Packages updated in 2025",
+      "healthNote": "Uploaded at least one new version in 2025. 207,389 active packages had a release."
+    },
+    "faq": [
+      {
+        "question": "What is an active package?",
+        "answer": "An active package is a package in the PyPI active package list at the end of 2025. It does not mean a package that had a release in that year."
+      },
+      {
+        "question": "What is a release?",
+        "answer": "A release is one new version of a package uploaded to PyPI. The report counts distinct versions uploaded in 2025."
+      },
+      {
+        "question": "What is the difference between Core and Optional Used by?",
+        "answer": "Core means required. Optional means listed as an extra or optional dependency."
+      },
+      {
+        "question": "How do I cite this report?",
+        "answer": "Cite PyPI Daily Package Profiles & Analytics Graph (CC BY 4.0), DOI 10.34740/kaggle/ds/10945692."
+      }
+    ],
+    "files": {
+      "pdf": "/report-files/yearly.pdf",
+      "png": "/report-files/yearly.png"
+    }
+  },
+  "month": {
+    "title": "PyPI Report: Nov 2026",
+    "periodLabel": "Month",
+    "period": "Nov 2026",
+    "subtitle": "A monthly snapshot of the Python package ecosystem: growth, releases, core dependencies, top authors, and open-source health.",
+    "periodStart": "2026-11-01T00:00:00Z",
+    "periodEnd": "2026-12-01T00:00:00Z",
+    "stats": {
+      "active": {
+        "value": 939955,
+        "delta": "+2.8% vs previous month",
+        "note": "Packages available on PyPI as of end of Nov 2026."
+      },
+      "links": {
+        "value": 2739703,
+        "delta": "+2.7% vs previous month",
+        "note": "Required dependencies between active packages."
+      },
+      "newPackages": {
+        "value": 27046,
+        "delta": "+2.1% vs previous month",
+        "label": "New packages in Nov 2026",
+        "note": "First released in Nov 2026."
+      },
+      "releases": {
+        "value": 338453,
+        "delta": "+0.8% vs previous month",
+        "note": "Distinct versions uploaded in the period."
+      },
+      "uniquePackages": {
+        "value": 88544,
+        "delta": "+4.0% vs previous month",
+        "note": "Packages with at least one new version in the period."
+      }
+    },
+    "chart": {
+      "definition": "Monthly totals for all packages, active and inactive, from 2005 to Nov 2026. Not cumulative.",
+      "endLabel": "Nov 2026",
+      "monthly": [
+        {
+          "year": 2005,
+          "month": 3,
+          "releases": 4,
+          "newPackages": 4
+        },
+        {
+          "year": 2005,
+          "month": 4,
+          "releases": 6,
+          "newPackages": 5
+        },
+        {
+          "year": 2005,
+          "month": 5,
+          "releases": 5,
+          "newPackages": 2
+        },
+        {
+          "year": 2005,
+          "month": 6,
+          "releases": 5,
+          "newPackages": 2
+        },
+        {
+          "year": 2005,
+          "month": 7,
+          "releases": 13,
+          "newPackages": 7
+        },
+        {
+          "year": 2005,
+          "month": 8,
+          "releases": 25,
+          "newPackages": 17
+        },
+        {
+          "year": 2005,
+          "month": 9,
+          "releases": 26,
+          "newPackages": 9
+        },
+        {
+          "year": 2005,
+          "month": 10,
+          "releases": 54,
+          "newPackages": 20
+        },
+        {
+          "year": 2005,
+          "month": 11,
+          "releases": 47,
+          "newPackages": 11
+        },
+        {
+          "year": 2005,
+          "month": 12,
+          "releases": 57,
+          "newPackages": 18
+        },
+        {
+          "year": 2006,
+          "month": 1,
+          "releases": 59,
+          "newPackages": 26
+        },
+        {
+          "year": 2006,
+          "month": 2,
+          "releases": 58,
+          "newPackages": 23
+        },
+        {
+          "year": 2006,
+          "month": 3,
+          "releases": 67,
+          "newPackages": 29
+        },
+        {
+          "year": 2006,
+          "month": 4,
+          "releases": 57,
+          "newPackages": 17
+        },
+        {
+          "year": 2006,
+          "month": 5,
+          "releases": 53,
+          "newPackages": 17
+        },
+        {
+          "year": 2006,
+          "month": 6,
+          "releases": 74,
+          "newPackages": 30
+        },
+        {
+          "year": 2006,
+          "month": 7,
+          "releases": 91,
+          "newPackages": 19
+        },
+        {
+          "year": 2006,
+          "month": 8,
+          "releases": 97,
+          "newPackages": 27
+        },
+        {
+          "year": 2006,
+          "month": 9,
+          "releases": 123,
+          "newPackages": 43
+        },
+        {
+          "year": 2006,
+          "month": 10,
+          "releases": 134,
+          "newPackages": 36
+        },
+        {
+          "year": 2006,
+          "month": 11,
+          "releases": 168,
+          "newPackages": 56
+        },
+        {
+          "year": 2006,
+          "month": 12,
+          "releases": 133,
+          "newPackages": 41
+        },
+        {
+          "year": 2007,
+          "month": 1,
+          "releases": 127,
+          "newPackages": 39
+        },
+        {
+          "year": 2007,
+          "month": 2,
+          "releases": 196,
+          "newPackages": 67
+        },
+        {
+          "year": 2007,
+          "month": 3,
+          "releases": 244,
+          "newPackages": 86
+        },
+        {
+          "year": 2007,
+          "month": 4,
+          "releases": 222,
+          "newPackages": 100
+        },
+        {
+          "year": 2007,
+          "month": 5,
+          "releases": 185,
+          "newPackages": 49
+        },
+        {
+          "year": 2007,
+          "month": 6,
+          "releases": 170,
+          "newPackages": 42
+        },
+        {
+          "year": 2007,
+          "month": 7,
+          "releases": 290,
+          "newPackages": 72
+        },
+        {
+          "year": 2007,
+          "month": 8,
+          "releases": 240,
+          "newPackages": 62
+        },
+        {
+          "year": 2007,
+          "month": 9,
+          "releases": 287,
+          "newPackages": 73
+        },
+        {
+          "year": 2007,
+          "month": 10,
+          "releases": 395,
+          "newPackages": 98
+        },
+        {
+          "year": 2007,
+          "month": 11,
+          "releases": 322,
+          "newPackages": 94
+        },
+        {
+          "year": 2007,
+          "month": 12,
+          "releases": 290,
+          "newPackages": 92
+        },
+        {
+          "year": 2008,
+          "month": 1,
+          "releases": 410,
+          "newPackages": 131
+        },
+        {
+          "year": 2008,
+          "month": 2,
+          "releases": 480,
+          "newPackages": 133
+        },
+        {
+          "year": 2008,
+          "month": 3,
+          "releases": 493,
+          "newPackages": 92
+        },
+        {
+          "year": 2008,
+          "month": 4,
+          "releases": 490,
+          "newPackages": 154
+        },
+        {
+          "year": 2008,
+          "month": 5,
+          "releases": 524,
+          "newPackages": 145
+        },
+        {
+          "year": 2008,
+          "month": 6,
+          "releases": 504,
+          "newPackages": 154
+        },
+        {
+          "year": 2008,
+          "month": 7,
+          "releases": 572,
+          "newPackages": 137
+        },
+        {
+          "year": 2008,
+          "month": 8,
+          "releases": 674,
+          "newPackages": 127
+        },
+        {
+          "year": 2008,
+          "month": 9,
+          "releases": 610,
+          "newPackages": 175
+        },
+        {
+          "year": 2008,
+          "month": 10,
+          "releases": 645,
+          "newPackages": 154
+        },
+        {
+          "year": 2008,
+          "month": 11,
+          "releases": 635,
+          "newPackages": 130
+        },
+        {
+          "year": 2008,
+          "month": 12,
+          "releases": 689,
+          "newPackages": 160
+        },
+        {
+          "year": 2009,
+          "month": 1,
+          "releases": 866,
+          "newPackages": 177
+        },
+        {
+          "year": 2009,
+          "month": 2,
+          "releases": 808,
+          "newPackages": 178
+        },
+        {
+          "year": 2009,
+          "month": 3,
+          "releases": 993,
+          "newPackages": 245
+        },
+        {
+          "year": 2009,
+          "month": 4,
+          "releases": 880,
+          "newPackages": 206
+        },
+        {
+          "year": 2009,
+          "month": 5,
+          "releases": 978,
+          "newPackages": 188
+        },
+        {
+          "year": 2009,
+          "month": 6,
+          "releases": 974,
+          "newPackages": 205
+        },
+        {
+          "year": 2009,
+          "month": 7,
+          "releases": 1029,
+          "newPackages": 188
+        },
+        {
+          "year": 2009,
+          "month": 8,
+          "releases": 1083,
+          "newPackages": 204
+        },
+        {
+          "year": 2009,
+          "month": 9,
+          "releases": 1098,
+          "newPackages": 221
+        },
+        {
+          "year": 2009,
+          "month": 10,
+          "releases": 1163,
+          "newPackages": 251
+        },
+        {
+          "year": 2009,
+          "month": 11,
+          "releases": 1273,
+          "newPackages": 249
+        },
+        {
+          "year": 2009,
+          "month": 12,
+          "releases": 1257,
+          "newPackages": 220
+        },
+        {
+          "year": 2010,
+          "month": 1,
+          "releases": 1231,
+          "newPackages": 226
+        },
+        {
+          "year": 2010,
+          "month": 2,
+          "releases": 1290,
+          "newPackages": 248
+        },
+        {
+          "year": 2010,
+          "month": 3,
+          "releases": 1458,
+          "newPackages": 291
+        },
+        {
+          "year": 2010,
+          "month": 4,
+          "releases": 1431,
+          "newPackages": 268
+        },
+        {
+          "year": 2010,
+          "month": 5,
+          "releases": 1348,
+          "newPackages": 260
+        },
+        {
+          "year": 2010,
+          "month": 6,
+          "releases": 1511,
+          "newPackages": 279
+        },
+        {
+          "year": 2010,
+          "month": 7,
+          "releases": 1673,
+          "newPackages": 354
+        },
+        {
+          "year": 2010,
+          "month": 8,
+          "releases": 1449,
+          "newPackages": 304
+        },
+        {
+          "year": 2010,
+          "month": 9,
+          "releases": 1669,
+          "newPackages": 279
+        },
+        {
+          "year": 2010,
+          "month": 10,
+          "releases": 1836,
+          "newPackages": 348
+        },
+        {
+          "year": 2010,
+          "month": 11,
+          "releases": 1614,
+          "newPackages": 308
+        },
+        {
+          "year": 2010,
+          "month": 12,
+          "releases": 1449,
+          "newPackages": 310
+        },
+        {
+          "year": 2011,
+          "month": 1,
+          "releases": 1810,
+          "newPackages": 355
+        },
+        {
+          "year": 2011,
+          "month": 2,
+          "releases": 1907,
+          "newPackages": 350
+        },
+        {
+          "year": 2011,
+          "month": 3,
+          "releases": 1998,
+          "newPackages": 356
+        },
+        {
+          "year": 2011,
+          "month": 4,
+          "releases": 1995,
+          "newPackages": 454
+        },
+        {
+          "year": 2011,
+          "month": 5,
+          "releases": 2166,
+          "newPackages": 415
+        },
+        {
+          "year": 2011,
+          "month": 6,
+          "releases": 2261,
+          "newPackages": 454
+        },
+        {
+          "year": 2011,
+          "month": 7,
+          "releases": 2072,
+          "newPackages": 350
+        },
+        {
+          "year": 2011,
+          "month": 8,
+          "releases": 2094,
+          "newPackages": 417
+        },
+        {
+          "year": 2011,
+          "month": 9,
+          "releases": 2061,
+          "newPackages": 361
+        },
+        {
+          "year": 2011,
+          "month": 10,
+          "releases": 2197,
+          "newPackages": 384
+        },
+        {
+          "year": 2011,
+          "month": 11,
+          "releases": 2411,
+          "newPackages": 416
+        },
+        {
+          "year": 2011,
+          "month": 12,
+          "releases": 2325,
+          "newPackages": 437
+        },
+        {
+          "year": 2012,
+          "month": 1,
+          "releases": 2439,
+          "newPackages": 480
+        },
+        {
+          "year": 2012,
+          "month": 2,
+          "releases": 2851,
+          "newPackages": 537
+        },
+        {
+          "year": 2012,
+          "month": 3,
+          "releases": 3316,
+          "newPackages": 589
+        },
+        {
+          "year": 2012,
+          "month": 4,
+          "releases": 3135,
+          "newPackages": 527
+        },
+        {
+          "year": 2012,
+          "month": 5,
+          "releases": 3210,
+          "newPackages": 571
+        },
+        {
+          "year": 2012,
+          "month": 6,
+          "releases": 3076,
+          "newPackages": 560
+        },
+        {
+          "year": 2012,
+          "month": 7,
+          "releases": 3196,
+          "newPackages": 639
+        },
+        {
+          "year": 2012,
+          "month": 8,
+          "releases": 3481,
+          "newPackages": 643
+        },
+        {
+          "year": 2012,
+          "month": 9,
+          "releases": 3506,
+          "newPackages": 594
+        },
+        {
+          "year": 2012,
+          "month": 10,
+          "releases": 3945,
+          "newPackages": 660
+        },
+        {
+          "year": 2012,
+          "month": 11,
+          "releases": 4115,
+          "newPackages": 747
+        },
+        {
+          "year": 2012,
+          "month": 12,
+          "releases": 3498,
+          "newPackages": 605
+        },
+        {
+          "year": 2013,
+          "month": 1,
+          "releases": 4756,
+          "newPackages": 819
+        },
+        {
+          "year": 2013,
+          "month": 2,
+          "releases": 4683,
+          "newPackages": 801
+        },
+        {
+          "year": 2013,
+          "month": 3,
+          "releases": 5321,
+          "newPackages": 867
+        },
+        {
+          "year": 2013,
+          "month": 4,
+          "releases": 4918,
+          "newPackages": 774
+        },
+        {
+          "year": 2013,
+          "month": 5,
+          "releases": 5268,
+          "newPackages": 842
+        },
+        {
+          "year": 2013,
+          "month": 6,
+          "releases": 4734,
+          "newPackages": 784
+        },
+        {
+          "year": 2013,
+          "month": 7,
+          "releases": 5151,
+          "newPackages": 865
+        },
+        {
+          "year": 2013,
+          "month": 8,
+          "releases": 5314,
+          "newPackages": 893
+        },
+        {
+          "year": 2013,
+          "month": 9,
+          "releases": 5535,
+          "newPackages": 864
+        },
+        {
+          "year": 2013,
+          "month": 10,
+          "releases": 6085,
+          "newPackages": 931
+        },
+        {
+          "year": 2013,
+          "month": 11,
+          "releases": 5699,
+          "newPackages": 827
+        },
+        {
+          "year": 2013,
+          "month": 12,
+          "releases": 5802,
+          "newPackages": 1056
+        },
+        {
+          "year": 2014,
+          "month": 1,
+          "releases": 6697,
+          "newPackages": 968
+        },
+        {
+          "year": 2014,
+          "month": 2,
+          "releases": 6192,
+          "newPackages": 919
+        },
+        {
+          "year": 2014,
+          "month": 3,
+          "releases": 7250,
+          "newPackages": 1111
+        },
+        {
+          "year": 2014,
+          "month": 4,
+          "releases": 6819,
+          "newPackages": 1041
+        },
+        {
+          "year": 2014,
+          "month": 5,
+          "releases": 7353,
+          "newPackages": 1147
+        },
+        {
+          "year": 2014,
+          "month": 6,
+          "releases": 7531,
+          "newPackages": 1131
+        },
+        {
+          "year": 2014,
+          "month": 7,
+          "releases": 7894,
+          "newPackages": 1125
+        },
+        {
+          "year": 2014,
+          "month": 8,
+          "releases": 7587,
+          "newPackages": 1069
+        },
+        {
+          "year": 2014,
+          "month": 9,
+          "releases": 7897,
+          "newPackages": 1203
+        },
+        {
+          "year": 2014,
+          "month": 10,
+          "releases": 8407,
+          "newPackages": 1140
+        },
+        {
+          "year": 2014,
+          "month": 11,
+          "releases": 7930,
+          "newPackages": 1165
+        },
+        {
+          "year": 2014,
+          "month": 12,
+          "releases": 8257,
+          "newPackages": 1138
+        },
+        {
+          "year": 2015,
+          "month": 1,
+          "releases": 8731,
+          "newPackages": 1219
+        },
+        {
+          "year": 2015,
+          "month": 2,
+          "releases": 9370,
+          "newPackages": 1252
+        },
+        {
+          "year": 2015,
+          "month": 3,
+          "releases": 10708,
+          "newPackages": 1455
+        },
+        {
+          "year": 2015,
+          "month": 4,
+          "releases": 10197,
+          "newPackages": 1392
+        },
+        {
+          "year": 2015,
+          "month": 5,
+          "releases": 10099,
+          "newPackages": 1408
+        },
+        {
+          "year": 2015,
+          "month": 6,
+          "releases": 10421,
+          "newPackages": 1354
+        },
+        {
+          "year": 2015,
+          "month": 7,
+          "releases": 11175,
+          "newPackages": 1480
+        },
+        {
+          "year": 2015,
+          "month": 8,
+          "releases": 10739,
+          "newPackages": 1447
+        },
+        {
+          "year": 2015,
+          "month": 9,
+          "releases": 11327,
+          "newPackages": 1443
+        },
+        {
+          "year": 2015,
+          "month": 10,
+          "releases": 12132,
+          "newPackages": 1630
+        },
+        {
+          "year": 2015,
+          "month": 11,
+          "releases": 11595,
+          "newPackages": 1545
+        },
+        {
+          "year": 2015,
+          "month": 12,
+          "releases": 11072,
+          "newPackages": 1459
+        },
+        {
+          "year": 2016,
+          "month": 1,
+          "releases": 12522,
+          "newPackages": 1648
+        },
+        {
+          "year": 2016,
+          "month": 2,
+          "releases": 13414,
+          "newPackages": 1724
+        },
+        {
+          "year": 2016,
+          "month": 3,
+          "releases": 14846,
+          "newPackages": 1920
+        },
+        {
+          "year": 2016,
+          "month": 4,
+          "releases": 14045,
+          "newPackages": 1716
+        },
+        {
+          "year": 2016,
+          "month": 5,
+          "releases": 13646,
+          "newPackages": 1685
+        },
+        {
+          "year": 2016,
+          "month": 6,
+          "releases": 13665,
+          "newPackages": 1672
+        },
+        {
+          "year": 2016,
+          "month": 7,
+          "releases": 14273,
+          "newPackages": 1882
+        },
+        {
+          "year": 2016,
+          "month": 8,
+          "releases": 16102,
+          "newPackages": 1840
+        },
+        {
+          "year": 2016,
+          "month": 9,
+          "releases": 14722,
+          "newPackages": 1863
+        },
+        {
+          "year": 2016,
+          "month": 10,
+          "releases": 14945,
+          "newPackages": 1840
+        },
+        {
+          "year": 2016,
+          "month": 11,
+          "releases": 15374,
+          "newPackages": 1874
+        },
+        {
+          "year": 2016,
+          "month": 12,
+          "releases": 13943,
+          "newPackages": 1734
+        },
+        {
+          "year": 2017,
+          "month": 1,
+          "releases": 16388,
+          "newPackages": 1978
+        },
+        {
+          "year": 2017,
+          "month": 2,
+          "releases": 16316,
+          "newPackages": 1934
+        },
+        {
+          "year": 2017,
+          "month": 3,
+          "releases": 18078,
+          "newPackages": 2166
+        },
+        {
+          "year": 2017,
+          "month": 4,
+          "releases": 27405,
+          "newPackages": 4264
+        },
+        {
+          "year": 2017,
+          "month": 5,
+          "releases": 19840,
+          "newPackages": 2322
+        },
+        {
+          "year": 2017,
+          "month": 6,
+          "releases": 20547,
+          "newPackages": 2218
+        },
+        {
+          "year": 2017,
+          "month": 7,
+          "releases": 19620,
+          "newPackages": 2279
+        },
+        {
+          "year": 2017,
+          "month": 8,
+          "releases": 20583,
+          "newPackages": 2287
+        },
+        {
+          "year": 2017,
+          "month": 9,
+          "releases": 20962,
+          "newPackages": 2323
+        },
+        {
+          "year": 2017,
+          "month": 10,
+          "releases": 21401,
+          "newPackages": 2443
+        },
+        {
+          "year": 2017,
+          "month": 11,
+          "releases": 22072,
+          "newPackages": 2499
+        },
+        {
+          "year": 2017,
+          "month": 12,
+          "releases": 19907,
+          "newPackages": 2360
+        },
+        {
+          "year": 2018,
+          "month": 1,
+          "releases": 23072,
+          "newPackages": 2713
+        },
+        {
+          "year": 2018,
+          "month": 2,
+          "releases": 22313,
+          "newPackages": 2593
+        },
+        {
+          "year": 2018,
+          "month": 3,
+          "releases": 26399,
+          "newPackages": 3083
+        },
+        {
+          "year": 2018,
+          "month": 4,
+          "releases": 28525,
+          "newPackages": 3341
+        },
+        {
+          "year": 2018,
+          "month": 5,
+          "releases": 25435,
+          "newPackages": 3006
+        },
+        {
+          "year": 2018,
+          "month": 6,
+          "releases": 27960,
+          "newPackages": 2880
+        },
+        {
+          "year": 2018,
+          "month": 7,
+          "releases": 26389,
+          "newPackages": 4092
+        },
+        {
+          "year": 2018,
+          "month": 8,
+          "releases": 26698,
+          "newPackages": 3196
+        },
+        {
+          "year": 2018,
+          "month": 9,
+          "releases": 25438,
+          "newPackages": 2972
+        },
+        {
+          "year": 2018,
+          "month": 10,
+          "releases": 29320,
+          "newPackages": 3440
+        },
+        {
+          "year": 2018,
+          "month": 11,
+          "releases": 29116,
+          "newPackages": 3332
+        },
+        {
+          "year": 2018,
+          "month": 12,
+          "releases": 25962,
+          "newPackages": 3003
+        },
+        {
+          "year": 2019,
+          "month": 1,
+          "releases": 31078,
+          "newPackages": 3369
+        },
+        {
+          "year": 2019,
+          "month": 2,
+          "releases": 30673,
+          "newPackages": 3473
+        },
+        {
+          "year": 2019,
+          "month": 3,
+          "releases": 34506,
+          "newPackages": 4020
+        },
+        {
+          "year": 2019,
+          "month": 4,
+          "releases": 36172,
+          "newPackages": 3745
+        },
+        {
+          "year": 2019,
+          "month": 5,
+          "releases": 35693,
+          "newPackages": 3931
+        },
+        {
+          "year": 2019,
+          "month": 6,
+          "releases": 32870,
+          "newPackages": 3696
+        },
+        {
+          "year": 2019,
+          "month": 7,
+          "releases": 39599,
+          "newPackages": 4400
+        },
+        {
+          "year": 2019,
+          "month": 8,
+          "releases": 38319,
+          "newPackages": 4024
+        },
+        {
+          "year": 2019,
+          "month": 9,
+          "releases": 37290,
+          "newPackages": 3926
+        },
+        {
+          "year": 2019,
+          "month": 10,
+          "releases": 40533,
+          "newPackages": 4214
+        },
+        {
+          "year": 2019,
+          "month": 11,
+          "releases": 42351,
+          "newPackages": 4380
+        },
+        {
+          "year": 2019,
+          "month": 12,
+          "releases": 42556,
+          "newPackages": 4170
+        },
+        {
+          "year": 2020,
+          "month": 1,
+          "releases": 47735,
+          "newPackages": 4832
+        },
+        {
+          "year": 2020,
+          "month": 2,
+          "releases": 47621,
+          "newPackages": 4737
+        },
+        {
+          "year": 2020,
+          "month": 3,
+          "releases": 57190,
+          "newPackages": 5166
+        },
+        {
+          "year": 2020,
+          "month": 4,
+          "releases": 60727,
+          "newPackages": 5842
+        },
+        {
+          "year": 2020,
+          "month": 5,
+          "releases": 62568,
+          "newPackages": 6401
+        },
+        {
+          "year": 2020,
+          "month": 6,
+          "releases": 65021,
+          "newPackages": 6544
+        },
+        {
+          "year": 2020,
+          "month": 7,
+          "releases": 76071,
+          "newPackages": 10777
+        },
+        {
+          "year": 2020,
+          "month": 8,
+          "releases": 66467,
+          "newPackages": 6277
+        },
+        {
+          "year": 2020,
+          "month": 9,
+          "releases": 68548,
+          "newPackages": 6234
+        },
+        {
+          "year": 2020,
+          "month": 10,
+          "releases": 70029,
+          "newPackages": 6206
+        },
+        {
+          "year": 2020,
+          "month": 11,
+          "releases": 68672,
+          "newPackages": 6418
+        },
+        {
+          "year": 2020,
+          "month": 12,
+          "releases": 71750,
+          "newPackages": 6717
+        },
+        {
+          "year": 2021,
+          "month": 1,
+          "releases": 74106,
+          "newPackages": 6979
+        },
+        {
+          "year": 2021,
+          "month": 2,
+          "releases": 81128,
+          "newPackages": 12733
+        },
+        {
+          "year": 2021,
+          "month": 3,
+          "releases": 103089,
+          "newPackages": 20198
+        },
+        {
+          "year": 2021,
+          "month": 4,
+          "releases": 83045,
+          "newPackages": 7421
+        },
+        {
+          "year": 2021,
+          "month": 5,
+          "releases": 83735,
+          "newPackages": 8228
+        },
+        {
+          "year": 2021,
+          "month": 6,
+          "releases": 79229,
+          "newPackages": 6773
+        },
+        {
+          "year": 2021,
+          "month": 7,
+          "releases": 78115,
+          "newPackages": 7634
+        },
+        {
+          "year": 2021,
+          "month": 8,
+          "releases": 79449,
+          "newPackages": 6941
+        },
+        {
+          "year": 2021,
+          "month": 9,
+          "releases": 79383,
+          "newPackages": 6598
+        },
+        {
+          "year": 2021,
+          "month": 10,
+          "releases": 83876,
+          "newPackages": 7001
+        },
+        {
+          "year": 2021,
+          "month": 11,
+          "releases": 82822,
+          "newPackages": 7298
+        },
+        {
+          "year": 2021,
+          "month": 12,
+          "releases": 78360,
+          "newPackages": 8003
+        },
+        {
+          "year": 2022,
+          "month": 1,
+          "releases": 86582,
+          "newPackages": 8370
+        },
+        {
+          "year": 2022,
+          "month": 2,
+          "releases": 82283,
+          "newPackages": 9467
+        },
+        {
+          "year": 2022,
+          "month": 3,
+          "releases": 94373,
+          "newPackages": 9541
+        },
+        {
+          "year": 2022,
+          "month": 4,
+          "releases": 89073,
+          "newPackages": 8860
+        },
+        {
+          "year": 2022,
+          "month": 5,
+          "releases": 92045,
+          "newPackages": 7366
+        },
+        {
+          "year": 2022,
+          "month": 6,
+          "releases": 88345,
+          "newPackages": 7240
+        },
+        {
+          "year": 2022,
+          "month": 7,
+          "releases": 86652,
+          "newPackages": 7071
+        },
+        {
+          "year": 2022,
+          "month": 8,
+          "releases": 97816,
+          "newPackages": 10612
+        },
+        {
+          "year": 2022,
+          "month": 9,
+          "releases": 88334,
+          "newPackages": 7403
+        },
+        {
+          "year": 2022,
+          "month": 10,
+          "releases": 89471,
+          "newPackages": 9343
+        },
+        {
+          "year": 2022,
+          "month": 11,
+          "releases": 93904,
+          "newPackages": 9247
+        },
+        {
+          "year": 2022,
+          "month": 12,
+          "releases": 86820,
+          "newPackages": 7478
+        },
+        {
+          "year": 2023,
+          "month": 1,
+          "releases": 100742,
+          "newPackages": 8811
+        },
+        {
+          "year": 2023,
+          "month": 2,
+          "releases": 119016,
+          "newPackages": 23539
+        },
+        {
+          "year": 2023,
+          "month": 3,
+          "releases": 119853,
+          "newPackages": 9150
+        },
+        {
+          "year": 2023,
+          "month": 4,
+          "releases": 106535,
+          "newPackages": 8566
+        },
+        {
+          "year": 2023,
+          "month": 5,
+          "releases": 111911,
+          "newPackages": 8700
+        },
+        {
+          "year": 2023,
+          "month": 6,
+          "releases": 110507,
+          "newPackages": 7961
+        },
+        {
+          "year": 2023,
+          "month": 7,
+          "releases": 111161,
+          "newPackages": 7922
+        },
+        {
+          "year": 2023,
+          "month": 8,
+          "releases": 116325,
+          "newPackages": 7822
+        },
+        {
+          "year": 2023,
+          "month": 9,
+          "releases": 116383,
+          "newPackages": 7367
+        },
+        {
+          "year": 2023,
+          "month": 10,
+          "releases": 123011,
+          "newPackages": 7435
+        },
+        {
+          "year": 2023,
+          "month": 11,
+          "releases": 117039,
+          "newPackages": 7565
+        },
+        {
+          "year": 2023,
+          "month": 12,
+          "releases": 102687,
+          "newPackages": 7010
+        },
+        {
+          "year": 2024,
+          "month": 1,
+          "releases": 113333,
+          "newPackages": 8022
+        },
+        {
+          "year": 2024,
+          "month": 2,
+          "releases": 112946,
+          "newPackages": 8265
+        },
+        {
+          "year": 2024,
+          "month": 3,
+          "releases": 118104,
+          "newPackages": 9027
+        },
+        {
+          "year": 2024,
+          "month": 4,
+          "releases": 113485,
+          "newPackages": 8160
+        },
+        {
+          "year": 2024,
+          "month": 5,
+          "releases": 120390,
+          "newPackages": 11548
+        },
+        {
+          "year": 2024,
+          "month": 6,
+          "releases": 111541,
+          "newPackages": 7912
+        },
+        {
+          "year": 2024,
+          "month": 7,
+          "releases": 112282,
+          "newPackages": 8684
+        },
+        {
+          "year": 2024,
+          "month": 8,
+          "releases": 111967,
+          "newPackages": 8013
+        },
+        {
+          "year": 2024,
+          "month": 9,
+          "releases": 111219,
+          "newPackages": 7988
+        },
+        {
+          "year": 2024,
+          "month": 10,
+          "releases": 122531,
+          "newPackages": 9196
+        },
+        {
+          "year": 2024,
+          "month": 11,
+          "releases": 116606,
+          "newPackages": 9485
+        },
+        {
+          "year": 2024,
+          "month": 12,
+          "releases": 109154,
+          "newPackages": 8417
+        },
+        {
+          "year": 2025,
+          "month": 1,
+          "releases": 122607,
+          "newPackages": 9158
+        },
+        {
+          "year": 2025,
+          "month": 2,
+          "releases": 120371,
+          "newPackages": 8523
+        },
+        {
+          "year": 2025,
+          "month": 3,
+          "releases": 141480,
+          "newPackages": 12932
+        },
+        {
+          "year": 2025,
+          "month": 4,
+          "releases": 135505,
+          "newPackages": 11846
+        },
+        {
+          "year": 2025,
+          "month": 5,
+          "releases": 134210,
+          "newPackages": 11589
+        },
+        {
+          "year": 2025,
+          "month": 6,
+          "releases": 129799,
+          "newPackages": 12441
+        },
+        {
+          "year": 2025,
+          "month": 7,
+          "releases": 134181,
+          "newPackages": 11982
+        },
+        {
+          "year": 2025,
+          "month": 8,
+          "releases": 129634,
+          "newPackages": 11080
+        },
+        {
+          "year": 2025,
+          "month": 9,
+          "releases": 135310,
+          "newPackages": 11691
+        },
+        {
+          "year": 2025,
+          "month": 10,
+          "releases": 141145,
+          "newPackages": 11819
+        },
+        {
+          "year": 2025,
+          "month": 11,
+          "releases": 137377,
+          "newPackages": 12715
+        },
+        {
+          "year": 2025,
+          "month": 12,
+          "releases": 142423,
+          "newPackages": 13767
+        },
+        {
+          "year": 2026,
+          "month": 1,
+          "releases": 164019,
+          "newPackages": 16207
+        },
+        {
+          "year": 2026,
+          "month": 2,
+          "releases": 183210,
+          "newPackages": 19806
+        },
+        {
+          "year": 2026,
+          "month": 3,
+          "releases": 241389,
+          "newPackages": 25403
+        },
+        {
+          "year": 2026,
+          "month": 4,
+          "releases": 236449,
+          "newPackages": 24760
+        },
+        {
+          "year": 2026,
+          "month": 5,
+          "releases": 243357,
+          "newPackages": 22334
+        },
+        {
+          "year": 2026,
+          "month": 6,
+          "releases": 244386,
+          "newPackages": 22174
+        },
+        {
+          "year": 2026,
+          "month": 7,
+          "releases": 262102,
+          "newPackages": 23574
+        },
+        {
+          "year": 2026,
+          "month": 8,
+          "releases": 248826,
+          "newPackages": 21506
+        },
+        {
+          "year": 2026,
+          "month": 9,
+          "releases": 267722,
+          "newPackages": 22010
+        },
+        {
+          "year": 2026,
+          "month": 10,
+          "releases": 335933,
+          "newPackages": 26479
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "releases": 338453,
+          "newPackages": 27046
+        }
+      ]
+    },
+    "dependedOn": [
+      {
+        "name": "numpy",
+        "core": 124985,
+        "optional": 9171
+      },
+      {
+        "name": "requests",
+        "core": 97395,
+        "optional": 5460
+      },
+      {
+        "name": "pandas",
+        "core": 72185,
+        "optional": 9306
+      },
+      {
+        "name": "pydantic",
+        "core": 69766,
+        "optional": 3395
+      },
+      {
+        "name": "pyyaml",
+        "core": 56447,
+        "optional": 6292
+      },
+      {
+        "name": "httpx",
+        "core": 49370,
+        "optional": 10096
+      },
+      {
+        "name": "scipy",
+        "core": 46634,
+        "optional": 5047
+      },
+      {
+        "name": "matplotlib",
+        "core": 44250,
+        "optional": 12274
+      },
+      {
+        "name": "click",
+        "core": 41519,
+        "optional": 2007
+      },
+      {
+        "name": "rich",
+        "core": 37915,
+        "optional": 3181
+      }
+    ],
+    "mostReleases": [
+      {
+        "name": "autoware-carla-scenario",
+        "releases": 908
+      },
+      {
+        "name": "mindroom",
+        "releases": 784
+      },
+      {
+        "name": "late-sdk",
+        "releases": 706
+      },
+      {
+        "name": "zernio-sdk",
+        "releases": 706
+      },
+      {
+        "name": "zinn-sdk",
+        "releases": 588
+      },
+      {
+        "name": "pigeon-home-runner",
+        "releases": 392
+      },
+      {
+        "name": "getanyapi",
+        "releases": 377
+      },
+      {
+        "name": "papyrus-newsroom",
+        "releases": 365
+      },
+      {
+        "name": "scc-firewall-manager-sdk",
+        "releases": 341
+      },
+      {
+        "name": "boss-agent-cli",
+        "releases": 339
+      }
+    ],
+    "topAuthors": [
+      {
+        "name": "Vlad Emelianov",
+        "releases": 1589,
+        "packages": 894
+      },
+      {
+        "name": "pulumi",
+        "releases": 1540,
+        "packages": 95
+      },
+      {
+        "name": "Kitware, Inc.",
+        "releases": 1470,
+        "packages": 54
+      },
+      {
+        "name": "Zernio",
+        "releases": 1412,
+        "packages": 2
+      },
+      {
+        "name": "Thor Whalen",
+        "releases": 1356,
+        "packages": 130
+      },
+      {
+        "name": "kosinkadink",
+        "releases": 1346,
+        "packages": 7
+      },
+      {
+        "name": "Alexy Grabov",
+        "releases": 1298,
+        "packages": 433
+      },
+      {
+        "name": "JarbasAi",
+        "releases": 1167,
+        "packages": 36
+      },
+      {
+        "name": "Winipedia",
+        "releases": 1154,
+        "packages": 25
+      },
+      {
+        "name": "APIVerve",
+        "releases": 1057,
+        "packages": 270
+      }
+    ],
+    "health": {
+      "sourcePct": 67.7,
+      "activePct": 9.4,
+      "activePctLabel": "Packages updated in Nov 2026",
+      "healthNote": "Uploaded at least one new version in Nov 2026. 87,964 active packages had a release."
+    },
+    "faq": [
+      {
+        "question": "What is an active package?",
+        "answer": "An active package is a package in the PyPI active package list at the end of Nov 2026. It does not mean a package that had a release in that month."
+      },
+      {
+        "question": "What is a release?",
+        "answer": "A release is one new version of a package uploaded to PyPI. The report counts distinct versions uploaded in Nov 2026."
+      },
+      {
+        "question": "What is the difference between Core and Optional Used by?",
+        "answer": "Core means required. Optional means listed as an extra or optional dependency."
+      },
+      {
+        "question": "How do I cite this report?",
+        "answer": "Cite PyPI Daily Package Profiles & Analytics Graph (CC BY 4.0), DOI 10.34740/kaggle/ds/10945692."
+      }
+    ],
+    "files": {
+      "pdf": "/report-files/monthly.pdf",
+      "png": "/report-files/monthly.png"
+    }
+  }
+}

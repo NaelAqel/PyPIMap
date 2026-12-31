@@ -6,6 +6,7 @@ import { getLastUpdate } from "../../api/endpoints";
 import { formatDate } from "../../utils/formatDate";
 import GuidePage from "../guide/GuidePage";
 import McpPage from "../mcp/McpPage";
+import ReportPage from "../report/ReportPage";
 import GalaxyView from "../views/GalaxyView";
 
 const DOI_URL = "https://doi.org/10.34740/kaggle/ds/10945692";
@@ -19,6 +20,7 @@ function NavLink({ view, label, activeView, onNavigate }) {
       onClick={() => onNavigate(view)}
       className={`shell-nav-link ${isActive ? "active" : ""}`}
       aria-current={isActive ? "page" : undefined}
+      data-nav={view}
     >
       {label}
     </button>
@@ -47,6 +49,8 @@ function AppShell() {
     const pin = galaxyPinId || focusedPackageId;
     if (activeView === "guide") {
       document.title = "Guide | PyPIMap - Depends on, Used by, and API";
+    } else if (activeView === "report") {
+      document.title = "Report | PyPIMap - PyPI ecosystem, releases, top authors";
     } else if (activeView === "mcp") {
       document.title = "MCP | PyPIMap - agent tools over the public API";
     } else if (pin) {
@@ -61,7 +65,8 @@ function AppShell() {
     setActiveView(view);
   }
 
-  const showSearch = activeView !== "guide" && activeView !== "mcp";
+  const showSearch =
+    activeView !== "guide" && activeView !== "report" && activeView !== "mcp";
   const galaxyActive = activeView === "galaxy";
 
   return (
@@ -85,6 +90,12 @@ function AppShell() {
         <NavLink
           view="guide"
           label="Guide"
+          activeView={activeView}
+          onNavigate={handleNav}
+        />
+        <NavLink
+          view="report"
+          label="Report"
           activeView={activeView}
           onNavigate={handleNav}
         />
@@ -149,6 +160,11 @@ function AppShell() {
             <GuidePage embedded />
           </div>
         )}
+        {activeView === "report" && (
+          <div className="shell-guide-scroll">
+            <ReportPage embedded />
+          </div>
+        )}
         {activeView === "mcp" && (
           <div className="shell-guide-scroll">
             <McpPage embedded />
@@ -164,6 +180,8 @@ function AppShell() {
         >
           Built by Nael Aqel
         </a>{" "}
+        ·{" "}
+        <a href="/report#subscribe">Get updates</a>{" "}
         ·{" "}
         <a
           href="https://paypal.me/naelaqel90"

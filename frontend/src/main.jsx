@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import "./shell.css";
 import "./galaxy.css";
+import "./report.css";
 import App from "./App.jsx";
 import { hydrateStoreFromUrl } from "./utils/urlSync";
 

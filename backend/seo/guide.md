@@ -85,7 +85,7 @@ Interactive API docs: [api.pypimap.com/docs](https://api.pypimap.com/docs).
 | `GET /last_update` | Data freshness |
 | `GET /stats` | Ecosystem package and dependency-link counts |
 
-Agents: see [MCP docs](https://pypimap.com/mcp) (`/mcp`). Pick **A** hosted URL `https://mcp.pypimap.com/mcp` or **B** local stdio. Tools wrap the same API: search, package info, Depends on, Used by, and last update.
+Agents: see [MCP docs](https://pypimap.com/mcp) (`/mcp`). Pick **A** hosted URL `https://mcp.pypimap.com/mcp` or **B** local stdio. Tools wrap the same API: search, package info, Depends on, Used by, last update, and report summary. Read the generated [report](https://pypimap.com/report) or [report.md](https://pypimap.com/report.md).
 
 License: MITNC-1.0. Anthropic and Claude systems may not use this work.
 

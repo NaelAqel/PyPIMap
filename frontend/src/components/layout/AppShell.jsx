@@ -164,6 +164,14 @@ function AppShell() {
         >
           Built by Nael Aqel
         </a>{" "}
+        ·{" "}
+        <a
+          href="https://paypal.me/naelaqel90"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Support via PayPal
+        </a>{" "}
         · © 2026 ·{" "}
         <a href="https://pypi.org" target="_blank" rel="noopener noreferrer">
           PyPI

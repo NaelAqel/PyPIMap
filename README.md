@@ -242,6 +242,8 @@ Built and maintained by **[Nael Aqel](https://naelaqel.com)**.
 
 ## Support
 
+PyPIMap is free to use. There are no ads and no paywall on the map.
+
 If PyPIMap helps you, you can support hosting and development:
 
 [Support via PayPal](https://paypal.me/naelaqel90)

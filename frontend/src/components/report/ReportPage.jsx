@@ -163,7 +163,7 @@ function ReportPage({ embedded = false }) {
               Download PDF
             </a>
             <a
-              className="report-btn-secondary"
+              className="report-btn-primary"
               href={report.files.png}
               download
             >

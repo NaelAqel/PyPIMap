@@ -105,6 +105,12 @@ docker compose --profile cron run --rm --no-deps pipeline python -u -m pipeline.
 ```
 
 - Use `--snapshot-source db` only on the expected run date after daily ETL.
+- Re-render Markdown, PDF, and PNG from existing `report-data.json` without SQL:
+
+```bash
+docker compose --profile cron run --rm --no-deps pipeline python -u -m pipeline.scripts.build_report --render-only
+```
+
 - Report runs overwrite the fixed files. There are no archive files.
 - Commit only `pipeline/artifacts/report/` baseline files. Do not commit `pipeline/artifacts/galaxy/`.
 - If local `pipeline/artifacts/` is excluded, use `git add -f pipeline/artifacts/report/` only when updating the baseline.

@@ -1,4 +1,4 @@
-# PyPIMap Report
+# PyPIMap Data Report
 
 Read the report on the web at https://pypimap.com/report.
 The page has a Last Year and Last Month switch.
@@ -14,7 +14,7 @@ Definitions:
 
 ## Last Year: 2025
 
-A snapshot of the Python package ecosystem: growth, releases, core dependencies, top authors, and open-source health.
+A yearly snapshot of the Python package ecosystem: growth, releases, core dependencies, top authors, and open-source health.
 
 - Canonical page: https://pypimap.com/report
 - PDF: https://pypimap.com/report-files/yearly.pdf

@@ -1,4 +1,4 @@
-# PyPIMap Report
+# PyPIMap Data Report
 
 Read the report on the web at https://pypimap.com/report.
 The page has a Last Year and Last Month switch.

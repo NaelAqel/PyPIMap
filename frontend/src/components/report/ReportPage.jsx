@@ -45,7 +45,12 @@ function StatsGrid({ items, columns }) {
 
 function PackageLink({ name }) {
   return (
-    <a href={`/explore/${encodeURIComponent(name)}`} className="report-pkg-link">
+    <a
+      href={`/explore/${encodeURIComponent(name)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="report-pkg-link"
+    >
       {name}
     </a>
   );
@@ -71,6 +76,17 @@ function ReportPage({ embedded = false }) {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  useEffect(() => {
+    if (!data) return undefined;
+    const scrollToSubscribe = () => {
+      if (window.location.hash !== "#subscribe") return;
+      document.getElementById("subscribe")?.scrollIntoView();
+    };
+    scrollToSubscribe();
+    window.addEventListener("hashchange", scrollToSubscribe);
+    return () => window.removeEventListener("hashchange", scrollToSubscribe);
+  }, [data]);
 
   function selectPeriod(next) {
     setPeriod(next);

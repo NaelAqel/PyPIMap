@@ -50,7 +50,8 @@ function AppShell() {
     if (activeView === "guide") {
       document.title = "Guide | PyPIMap - Depends on, Used by, and API";
     } else if (activeView === "report") {
-      document.title = "Report | PyPIMap - PyPI ecosystem, releases, top authors";
+      document.title =
+        "PyPIMap Data Report - Python package growth and releases";
     } else if (activeView === "mcp") {
       document.title = "MCP | PyPIMap - agent tools over the public API";
     } else if (pin) {

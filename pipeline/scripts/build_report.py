@@ -37,6 +37,7 @@ def _parse_period(period_type: str, period_start: str) -> dict[str, Any]:
             "A monthly snapshot of the Python package ecosystem: growth, "
             "releases, core dependencies, top authors, and open-source health."
         )
+        title = f"PyPIMap Monthly Data Report: {period_text}"
     elif period_type == "year":
         if start.month != 1 or start.day != 1:
             raise ValueError("year period_start must be January 1")
@@ -46,9 +47,10 @@ def _parse_period(period_type: str, period_start: str) -> dict[str, Any]:
         end_label = f"Dec {start.year}"
         unit = "year"
         subtitle = (
-            "A snapshot of the Python package ecosystem: growth, releases, "
+            "A yearly snapshot of the Python package ecosystem: growth, releases, "
             "core dependencies, top authors, and open-source health."
         )
+        title = f"PyPIMap Yearly Data Report: {period_text}"
     else:
         raise ValueError("period_type must be month or year")
     return {
@@ -60,7 +62,7 @@ def _parse_period(period_type: str, period_start: str) -> dict[str, Any]:
         "period_text": period_text,
         "end_label": end_label,
         "unit": unit,
-        "title": f"PyPI Report: {period_text}",
+        "title": title,
         "subtitle": subtitle,
         "year": _shift_month(end, -1).year,
         "month": f"{_shift_month(end, -1).month:02d}",
@@ -664,20 +666,51 @@ def build_report(
     *,
     cwd: Any,
     db_url: str,
-    period_type: str,
-    period_start: str,
+    period_type: str | None = None,
+    period_start: str | None = None,
     snapshot_source: str = "db",
     report_dir: Path | None = None,
     render: bool = True,
+    render_only: bool = False,
 ) -> dict[str, Any]:
+    if report_dir is None:
+        report_dir = Path(f"{cwd}/pipeline/artifacts/report")
+    report_dir.mkdir(parents=True, exist_ok=True)
+    if render_only:
+        existing_path = Path(f"{report_dir}/report-data.json")
+        if not existing_path.is_file():
+            raise RuntimeError(f"Missing {existing_path}")
+        try:
+            data = json.loads(existing_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f"Invalid existing report-data.json: {exc}") from exc
+        if not isinstance(data, dict) or not data:
+            raise RuntimeError(f"Invalid existing report-data.json: {existing_path}")
+        Path(f"{report_dir}/report.md").write_text(
+            _build_markdown(data, cwd), encoding="utf-8"
+        )
+        print(f"Wrote {report_dir}/report.md")
+        if render:
+            for period_key in ("year", "month"):
+                report = data.get(period_key)
+                if not isinstance(report, dict):
+                    continue
+                pdf_path, png_path = _render_period(report, period_key, report_dir, cwd)
+                print(f"Wrote {pdf_path}")
+                print(f"Wrote {png_path}")
+                print(
+                    "Purge fixed Cloudflare URLs after upload: "
+                    f"https://pypimap.com/report-files/{period_key}ly.pdf "
+                    f"https://pypimap.com/report-files/{period_key}ly.png"
+                )
+        return data
+    if not period_type or not period_start:
+        raise ValueError("period_type and period_start are required")
     if snapshot_source not in ("db", "parquet"):
         raise ValueError("snapshot_source must be db or parquet")
     period = _parse_period(period_type, period_start)
     if snapshot_source == "db" and datetime.now(timezone.utc).date() != period["end"]:
         raise RuntimeError("Use --snapshot-source parquet for old period runs.")
-    if report_dir is None:
-        report_dir = Path(f"{cwd}/pipeline/artifacts/report")
-    report_dir.mkdir(parents=True, exist_ok=True)
     if snapshot_source == "db":
         results = _run_postgres_sql(
             db_url, Path(f"{cwd}/pipeline/sql/report_postgres.sql")
@@ -784,11 +817,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--period-type",
         choices=("month", "year"),
-        required=True,
     )
     parser.add_argument(
         "--period-start",
-        required=True,
         help="First day of period in YYYY-MM-DD format",
     )
     parser.add_argument(
@@ -796,7 +827,16 @@ def main(argv: list[str] | None = None) -> None:
         choices=("db", "parquet"),
         default="db",
     )
+    parser.add_argument(
+        "--render-only",
+        action="store_true",
+        help="Render report.md, PDF, and PNG from existing report-data.json",
+    )
     args = parser.parse_args(argv)
+    if not args.render_only and (not args.period_type or not args.period_start):
+        parser.error(
+            "--period-type and --period-start are required unless --render-only is set"
+        )
     base_folder = Path(__file__).resolve().parent.parent.parent
     try:
         build_report(
@@ -818,6 +858,7 @@ def main(argv: list[str] | None = None) -> None:
                 if os.environ.get("REPORT_ARTIFACT_ROOT")
                 else None
             ),
+            render_only=args.render_only,
         )
     except Exception as exc:
         print(f"REPORT FAILED: {exc}", flush=True)

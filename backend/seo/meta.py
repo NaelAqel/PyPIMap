@@ -23,11 +23,10 @@ MCP_DESCRIPTION = (
     "(mcp.pypimap.com/mcp) or local stdio. Search packages, Depends on / Used by "
     "graphs, and freshness over the public API."
 )
-REPORT_TITLE = "PyPIMap Report - PyPI package growth, releases, and top authors"
+REPORT_TITLE = "PyPIMap Data Report - Python package growth and releases"
 REPORT_DESCRIPTION = (
-    "Read the PyPIMap report for the last year or last month: active packages, "
-    "core dependency links, new packages, releases, top depended on packages, "
-    "top authors, source openness, and ecosystem health."
+    "PyPIMap Data Report on Python package growth: active packages, core "
+    "dependencies, releases, top authors, and open-source health. Yearly and monthly."
 )
 EXPLORE_DESCRIPTION = (
     "PyPIMap Galaxy pin view. Package deep links are app URLs, not "

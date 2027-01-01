@@ -25,7 +25,8 @@ function ReportSubscribe() {
       if (response.ok && data.ok) {
         setStatus("success");
         setMessage(
-          data.message || "Check your inbox to confirm your subscription.",
+          data.message ||
+            "You're subscribed. Check your inbox for a welcome email.",
         );
         setEmail("");
       } else {

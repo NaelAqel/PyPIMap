@@ -563,7 +563,7 @@ def report_subscribe(request: Request, payload: dict):
         )
     return {
         "ok": True,
-        "message": "Check your inbox to confirm your subscription.",
+        "message": "You're subscribed. Check your inbox for a welcome email.",
     }
 
 

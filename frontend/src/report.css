@@ -37,10 +37,16 @@
 
 .report-hero-sub {
   margin: 0 0 1.4rem;
-  max-width: 62ch;
+  max-width: none;
   color: var(--report-muted);
   font-size: 1.05rem;
   line-height: 1.5;
+}
+
+@media (min-width: 1280px) {
+  .report-hero-sub {
+    white-space: nowrap;
+  }
 }
 
 .report-hero-controls {

@@ -37,6 +37,7 @@ def _parse_period(period_type: str, period_start: str) -> dict[str, Any]:
             "A monthly snapshot of the Python package ecosystem: growth, "
             "releases, core dependencies, top authors, and open-source health."
         )
+        title = f"PyPIMap Monthly Data Report: {period_text}"
     elif period_type == "year":
         if start.month != 1 or start.day != 1:
             raise ValueError("year period_start must be January 1")
@@ -46,9 +47,10 @@ def _parse_period(period_type: str, period_start: str) -> dict[str, Any]:
         end_label = f"Dec {start.year}"
         unit = "year"
         subtitle = (
-            "A snapshot of the Python package ecosystem: growth, releases, "
+            "A yearly snapshot of the Python package ecosystem: growth, releases, "
             "core dependencies, top authors, and open-source health."
         )
+        title = f"PyPIMap Yearly Data Report: {period_text}"
     else:
         raise ValueError("period_type must be month or year")
     return {
@@ -60,7 +62,7 @@ def _parse_period(period_type: str, period_start: str) -> dict[str, Any]:
         "period_text": period_text,
         "end_label": end_label,
         "unit": unit,
-        "title": f"PyPI Report: {period_text}",
+        "title": title,
         "subtitle": subtitle,
         "year": _shift_month(end, -1).year,
         "month": f"{_shift_month(end, -1).month:02d}",

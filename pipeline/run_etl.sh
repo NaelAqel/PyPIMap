@@ -33,17 +33,31 @@ git add pipeline/staging/raw_data/
 
 if git diff --cached --quiet; then
     echo "No new data."
-    echo
-    echo "======== ETL RUN END ========"
-    echo
-    echo
-    exit 0
+else
+    git commit -m "ETL for $(date -d 'yesterday' +%Y-%m-%d)"
+    git push origin daily_parquet_after_etl
+
+    echo "Push OK."
 fi
 
-git commit -m "ETL for $(date -d 'yesterday' +%Y-%m-%d)"
-git push origin daily_parquet_after_etl
+if [ "$(date -u +%d)" = "01" ]; then
+    cd /app/prod
+    month_start="$(date -u -d 'yesterday' +%Y-%m-01)"
+    echo
+    echo "[report] Monthly report ($month_start)"
+    if ! docker compose --profile cron run --rm --no-deps pipeline python -u -m pipeline.scripts.build_report --period-type month --period-start "$month_start" --snapshot-source db; then
+        echo "[report] Monthly report failed"
+    fi
+    if [ "$(date -u +%m)" = "01" ]; then
+        year_start="$(date -u -d 'yesterday' +%Y-01-01)"
+        echo
+        echo "[report] Yearly report ($year_start)"
+        if ! docker compose --profile cron run --rm --no-deps pipeline python -u -m pipeline.scripts.build_report --period-type year --period-start "$year_start" --snapshot-source db; then
+            echo "[report] Yearly report failed"
+        fi
+    fi
+fi
 
-echo "Push OK."
 echo
 echo "======== ETL RUN END ========"
 echo

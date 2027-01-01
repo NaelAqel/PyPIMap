@@ -65,7 +65,7 @@ flowchart TB
 5. FastAPI serves the API, HTML pages for search engines, and `/galaxy/*` files.
 6. The site opens on Galaxy. Search or click pins a package and opens the pin panel on the same map.
 7. The same Parquet files also feed the public Kaggle dataset.
-8. On the 1st, the ETL report hook generates the last-month report. On Jan 1 it also generates the previous year. It writes JSON, Markdown, PDF, and PNG under `pipeline/artifacts/report/`.
+8. On the 1st, `pipeline/run_etl.sh` generates the last-month report after the ETL step. On Jan 1 it also generates the previous year. It writes JSON, Markdown, PDF, and PNG under `pipeline/artifacts/report/`.
 
 ## Kaggle dataset
 
@@ -120,7 +120,7 @@ The spelling `indecies` is old on purpose. Rename only with a careful migration.
 
 Galaxy after ETL: `run_galaxy_post_etl.py` → `build_galaxy_from_pg.py` / `galaxy_layout.py` (see **Galaxy node placement**) → tiles under `pipeline/artifacts/galaxy/`. The graph file stores **nodes only**. Pin edges come from the live `/graph` API.
 
-Report after ETL: `pipeline/scripts/build_report.py` reads `pipeline/templates/`, runs the report SQL files, and writes `report-data.json`, `report.md`, `monthly.pdf`, `monthly.png`, `yearly.pdf`, and `yearly.png` under `pipeline/artifacts/report/`. The baseline report files are committed for fresh clones. Do not commit `pipeline/artifacts/galaxy/`. Each report run overwrites fixed files. After production overwrites, Nael manually purges the fixed `/report-files/*` URLs in Cloudflare.
+Report generation: `pipeline/scripts/build_report.py` reads `pipeline/templates/`, runs the report SQL files, and writes `report-data.json`, `report.md`, `monthly.pdf`, `monthly.png`, `yearly.pdf`, and `yearly.png` under `pipeline/artifacts/report/`. `pipeline/run_etl.sh` runs it on the 1st after the ETL step. The baseline report files are committed for fresh clones. Do not commit `pipeline/artifacts/galaxy/`. Each report run overwrites fixed files. After production overwrites, Nael manually purges the fixed `/report-files/*` URLs in Cloudflare.
 
 ## Backend
 

@@ -416,11 +416,11 @@ def get_report_page():
             data = None
     md_path = _report_path("report.md")
     noscript = (
-        "<h1>PyPIMap Report</h1><pre>"
+        "<h1>PyPIMap Data Report</h1><pre>"
         + html.escape(md_path.read_text(encoding="utf-8"))
         + "</pre>"
         if md_path
-        else "<h1>PyPIMap Report</h1><p>Report data is not ready yet.</p>"
+        else "<h1>PyPIMap Data Report</h1><p>Report data is not ready yet.</p>"
     )
     faq = []
     if isinstance(data, dict):
@@ -433,7 +433,7 @@ def get_report_page():
         {
             "@context": "https://schema.org",
             "@type": "Report",
-            "name": "PyPIMap Report",
+            "name": "PyPIMap Data Report",
             "description": REPORT_DESCRIPTION,
             "url": "https://pypimap.com/report",
             "publisher": {"@id": "https://naelaqel.com/#person"},
@@ -563,7 +563,7 @@ def report_subscribe(request: Request, payload: dict):
         )
     return {
         "ok": True,
-        "message": "Check your inbox to confirm your subscription.",
+        "message": "You're subscribed. Check your inbox for a welcome email.",
     }
 
 

@@ -41,6 +41,7 @@ The Galaxy zoom and pin feel is inspired by [Open Model Family Tree / Model Gala
 - **Pin panel** - Depends on / Used by, core vs optional
 - **Walk** - click a related package to re-pin and keep exploring
 - **Package metadata** - Author, Source (`source_url`), `importance_score`, and PEP 440 `active_version`
+- **Report** - year and month PyPI ecosystem report with PDF and PNG downloads: [pypimap.com/report](https://pypimap.com/report)
 - **Daily ETL** - plus public Parquet / Kaggle data
 - **Hosted MCP** for AI agents: [pypimap.com/mcp](https://pypimap.com/mcp)
 
@@ -69,6 +70,7 @@ License: MITNC-1.0. Anthropic and Claude systems may not use this work. After ea
 | `package_depends_on` | What the package needs (dependencies) |
 | `package_used_by` | Who needs the package (dependents) |
 | `last_update` | Pipeline freshness |
+| `report_summary` | Read-only report summary from generated data |
 
 ### Connect (remote URL)
 
@@ -176,6 +178,7 @@ cp .env.example .env
 - Frontend API URL
 - Google Cloud credentials for BigQuery
 - GitHub App credentials for the ETL pipeline
+- Sender email signup (`SENDER_API_TOKEN`, `SENDER_GROUP_ID`)
 
 For a basic local app, keep the local PostgreSQL and API/frontend defaults.
 
@@ -189,7 +192,7 @@ pipeline/       ETL pipeline and database loading
 
 - **Frontend** - the web app
 - **Backend** - API and database access
-- **Pipeline** - extract, transform, and load
+- **Pipeline** - extract, transform, and load, plus report generation and templates
 
 ## API
 

@@ -13,6 +13,7 @@ PyPIMap helps people explore Python packages on PyPI.
 Main parts of the site:
 
 - **Galaxy** - a zoomable map of many packages. Search or click to pin one. The pin panel shows **Depends on** and **Used by**.
+- **Report** - year and month PyPI ecosystem report with web page, Markdown, PDF, and PNG outputs.
 - **Guide** and **MCP docs** - help for people and for AI agents.
 
 Repo code and docs use MITNC-1.0. See [`LICENSE`](../LICENSE).
@@ -20,10 +21,10 @@ The Kaggle dataset stays CC BY 4.0.
 
 | Part | What it does | Where |
 |---|---|---|
-| Frontend | Galaxy, pin panel, search, package info | `frontend/src/` |
-| Backend | API, database queries, HTML shells, Galaxy files | `backend/main.py` |
-| Pipeline | Daily data from BigQuery into Parquet and Postgres; Galaxy tiles | `pipeline/` |
-| MCP | Tools for AI agents over the public API | `mcp/` |
+| Frontend | Galaxy, pin panel, search, package info, Report page | `frontend/src/` |
+| Backend | API, database queries, HTML shells, report routes, Galaxy files | `backend/main.py` |
+| Pipeline | Daily data from BigQuery into Parquet and Postgres; Galaxy tiles; report generation | `pipeline/` |
+| MCP | Tools for AI agents over the public API and generated report data | `mcp/` |
 | Infra | Docker Compose, Caddy, Cloudflare | `docker-compose.yml`, `Caddyfile` |
 
 ## Engineering note
@@ -64,6 +65,7 @@ flowchart TB
 5. FastAPI serves the API, HTML pages for search engines, and `/galaxy/*` files.
 6. The site opens on Galaxy. Search or click pins a package and opens the pin panel on the same map.
 7. The same Parquet files also feed the public Kaggle dataset.
+8. On the 1st, the ETL report hook generates the last-month report. On Jan 1 it also generates the previous year. It writes JSON, Markdown, PDF, and PNG under `pipeline/artifacts/report/`.
 
 ## Kaggle dataset
 
@@ -94,7 +96,7 @@ Caddy routing:
 
 - `www.pypimap.com` **301** → `https://pypimap.com{uri}` (ACME cert for www)
 - Trailing `/` (except bare `/`) **301** to the slashless path on apex and `api` before proxy (keeps https)
-- These paths go to FastAPI: `/` (home only), `/package/*`, `/explore*`, `/guide`, `/guide.md`, `/index.md`, `/mcp`, `/galaxy/*`, sitemap, crawler files
+- These paths go to FastAPI: `/` (home only), `/package/*`, `/explore*`, `/guide`, `/guide.md`, `/index.md`, `/report`, `/report.md`, `/report-data.json`, `/report-files/*`, `/report/subscribe`, `/mcp`, `/galaxy/*`, sitemap, crawler files
 - Other `pypimap.com` paths go to the frontend (`serve` without SPA fallback). Caddy replaces upstream 404 bodies with `frontend/public/404.html` (titled page, status 404)
 - `api.pypimap.com` → FastAPI
 - `mcp.pypimap.com` → MCP service
@@ -118,15 +120,19 @@ The spelling `indecies` is old on purpose. Rename only with a careful migration.
 
 Galaxy after ETL: `run_galaxy_post_etl.py` → `build_galaxy_from_pg.py` / `galaxy_layout.py` (see **Galaxy node placement**) → tiles under `pipeline/artifacts/galaxy/`. The graph file stores **nodes only**. Pin edges come from the live `/graph` API.
 
+Report after ETL: `pipeline/scripts/build_report.py` reads `pipeline/templates/`, runs the report SQL files, and writes `report-data.json`, `report.md`, `monthly.pdf`, `monthly.png`, `yearly.pdf`, and `yearly.png` under `pipeline/artifacts/report/`. The baseline report files are committed for fresh clones. Do not commit `pipeline/artifacts/galaxy/`. Each report run overwrites fixed files. After production overwrites, Nael manually purges the fixed `/report-files/*` URLs in Cloudflare.
+
 ## Backend
 
 Main file: `backend/main.py`.
 
-- SEO HTML pages: `/`, `/guide`, `/mcp` (noscript on `/` and `/guide` includes live UTC ecosystem stats)
-- Markdown mirrors: `/guide.md`, `/index.md` (`text/markdown; charset=utf-8`)
+- SEO HTML pages: `/`, `/guide`, `/report`, `/mcp` (noscript on `/` and `/guide` includes live UTC ecosystem stats)
+- Markdown mirrors: `/guide.md`, `/index.md`, `/report.md` (`text/markdown; charset=utf-8`)
 - App links (not for Google index): `/explore`, `/explore/{name}` (`noindex`); legacy `/package/{name}` **301** → `/explore/{name}`
+- Report data and files: `/report-data.json`, `/report-files/{monthly,yearly}.{pdf,png}` from `REPORT_ARTIFACT_ROOT`
+- Email signup: `POST /report/subscribe` validates email and calls Sender API v2. No email storage or logging.
 - API: `/search`, `/package/api/{name}`, `/graph/.../depends-on`, `/graph/.../used-by`, `/last_update`, `/stats`
-- Small sitemap (home, Guide, MCP) plus `robots.txt`, `ai.txt`, `llms.txt`
+- Small sitemap (home, Guide, Report, MCP) plus `robots.txt`, `ai.txt`, `llms.txt`
 - Caddy returns 403 for Anthropic bots: ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, Claude-Agent, anthropic-ai
 - `/galaxy/*` serves tile files from `GALAXY_ARTIFACT_ROOT`
 
@@ -139,6 +145,7 @@ Main file: `backend/main.py`.
   - First visit: short spotlight tour (`GalaxyTour.jsx`, localStorage dismiss)
   - Mobile: pin panel is a bottom sheet; landscape uses a slim side column
 - Guide (`/guide`, also `/guide.md`) is the crawlable how-to page. The tour is SPA-only. It is not part of SEO HTML shells.
+- Report (`/report`): long responsive report page, Last Year default and Last Month with `?period=month`, chart, tables, health, FAQ, custom Sender signup form, and nav/tour links (`components/report/`, `report.css`).
 - Pin panel: metadata plus Depends on / Used by on the same map (`GalaxyPinPanel.jsx`, `PinPackageCard.jsx`, `pin-card.css`)
 - App shell and state: `App.jsx`, `AppShell.jsx`, `appStore.js`
 - Pin edges: live `/graph` API
@@ -226,8 +233,11 @@ a = \max(a_{\text{oval}},\ 0.5)
 | Galaxy layout / tiles | `galaxy_layout.py`, `build_galaxy_from_pg.py`, `build_map_tiles.py` |
 | Galaxy UI | Galaxy files under `frontend/src/` |
 | Pin panel | `GalaxyPinPanel.jsx`, `PinPackageCard.jsx`, `pin-card.css` |
+| Report generator / SQL | `pipeline/scripts/build_report.py`, `pipeline/sql/report_*.sql`, `pipeline/templates/` |
+| Report page / signup | `frontend/src/components/report/`, `frontend/src/report.css` |
+| Report routes / signup endpoint | `backend/main.py`, `Caddyfile`, `docker-compose.yml` |
 | MCP tools / connect docs | `mcp/`, `/mcp` page, `backend/seo/llms.txt` |
-| SEO copy / markdown mirrors | `backend/seo/`, `/guide.md`, `/index.md` |
+| SEO copy / markdown mirrors | `backend/seo/`, `/guide.md`, `/index.md`, `/report.md` |
 | Deploy | `docker-compose.yml`, `Caddyfile`, `AGENTS.md` |
 | Agent start | `AGENTS.md` |
 | Local product baseline | `docs/product-specs.md` if present |

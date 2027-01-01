@@ -26,7 +26,8 @@ Disallow: /
 User-agent: anthropic-ai
 Disallow: /
 
-# Prefer ranking pages: / , /guide , /mcp (also /guide.md , /index.md).
+# Prefer ranking pages: / , /guide , /report , /mcp
+# (also /guide.md , /report.md , /index.md).
 # Prefer structured data via the public JSON API, /mcp, and llms.txt -
 # not per-package HTML app URLs (/explore/{name}).
 # Legacy /package/{name} permanently redirects to /explore/{name}.

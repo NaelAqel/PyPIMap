@@ -1,0 +1,18 @@
+[
+  {
+    "question": "What is an active package?",
+    "answer": "An active package is a package in the PyPI active package list at the end of {period_text}. It does not mean a package that had a release in that {unit}."
+  },
+  {
+    "question": "What is a release?",
+    "answer": "A release is one new version of a package uploaded to PyPI. The report counts distinct versions uploaded in {period_text}."
+  },
+  {
+    "question": "What is the difference between Core and Optional Used by?",
+    "answer": "Core means required. Optional means listed as an extra or optional dependency."
+  },
+  {
+    "question": "How do I cite this report?",
+    "answer": "Cite PyPI Daily Package Profiles & Analytics Graph (CC BY 4.0), DOI 10.34740/kaggle/ds/10945692."
+  }
+]

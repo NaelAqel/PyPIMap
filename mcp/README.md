@@ -34,6 +34,7 @@ Examples (UI labels change; not guarantees):
 | `package_depends_on` | `GET /graph/{name}/depends-on` | What the package needs (dependencies, requires, imports) |
 | `package_used_by` | `GET /graph/{name}/used-by` | Who needs it (dependents, reverse deps, who uses) |
 | `last_update` | `GET /last_update` | Pipeline freshness |
+| `report_summary` | `GET /report-data.json` | Read-only report summary; `period` is `year` or `month` |
 
 ## Glossary
 

@@ -19,6 +19,8 @@ Disallow: /
 User-agent: *
 Allow: /
 Allow: /guide
+Allow: /report
+Allow: /report.md
 Allow: /mcp
 Disallow: /explore
 Disallow: /explore/

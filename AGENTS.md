@@ -110,6 +110,8 @@ Prod trees are often dirty from ETL parquet. Use `git reset --hard origin/main` 
 
 Soft fills, renames, and smoke curls are fine. Seeding the DB is not part of a normal deploy.
 
+After a report run overwrites fixed `/report-files/*` files, Nael manually purges the changed URLs in Cloudflare. Manual dashboard purge is the only purge path.
+
 ## Git rules
 
 A new clone starts on `main`. Switch to `dev` before new work:

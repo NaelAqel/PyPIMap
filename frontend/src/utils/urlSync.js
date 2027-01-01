@@ -6,6 +6,7 @@ import { useAppStore } from "../store/appStore";
  *   /explore/:pkg     → Galaxy pinned on pkg (shareable; panel open)
  *   /explore          → Galaxy (upgrade to /explore/:pkg if pin exists)
  *   /guide            → Guide
+ *   /report           → Report
  *   /mcp              → MCP agent docs
  * Legacy /package/:pkg → /explore/:pkg once.
  */
@@ -15,6 +16,10 @@ function parsePath(pathname) {
 
   if (path === "/guide") {
     return { view: "guide", packageId: null, legacyPackage: false };
+  }
+
+  if (path === "/report") {
+    return { view: "report", packageId: null, legacyPackage: false };
   }
 
   if (path === "/mcp") {
@@ -48,6 +53,7 @@ function parsePath(pathname) {
 
 function pathForState(view, pinId) {
   if (view === "guide") return "/guide";
+  if (view === "report") return "/report";
   if (view === "mcp") return "/mcp";
   if (view === "galaxy" && pinId) {
     return `/explore/${encodeURIComponent(pinId)}`;
@@ -106,6 +112,7 @@ export function hydrateStoreFromUrl() {
     if (
       previousPath === "/" ||
       previousPath === "/guide" ||
+      previousPath === "/report" ||
       previousPath === "/mcp" ||
       previousPath === "/explore" ||
       previousPath.startsWith("/explore/")

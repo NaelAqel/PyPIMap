@@ -16,6 +16,7 @@ const TOOLS = [
     "Who needs the package (also: dependents, reverse deps, who uses)",
   ],
   ["last_update", "Pipeline freshness"],
+  ["report_summary", "Read-only report summary from generated report data"],
 ];
 
 const HOSTED_MCP = "https://mcp.pypimap.com/mcp";

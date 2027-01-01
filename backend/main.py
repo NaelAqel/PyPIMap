@@ -1,12 +1,21 @@
+import html
+import json
 import os
 import pathlib
 import re
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi.responses import (
+    FileResponse,
+    HTMLResponse,
+    JSONResponse,
+    RedirectResponse,
+)
 from fastapi.staticfiles import StaticFiles
 from psycopg import Error as PsycopgError
 from psycopg_pool import ConnectionPool
@@ -18,6 +27,8 @@ from seo.meta import (
     LANDING_TITLE,
     MCP_DESCRIPTION,
     MCP_TITLE,
+    REPORT_DESCRIPTION,
+    REPORT_TITLE,
     site_json_ld,
 )
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -41,7 +52,6 @@ _DEFAULT_GALAXY_ROOTS = (
         / "galaxy"
     ),
 )
-
 limiter = Limiter(key_func=get_remote_address)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
@@ -133,6 +143,25 @@ CACHEABLE_PATH_PREFIXES = (
 def _read_seo(name: str) -> str:
     """Load ranking/AEO copy from backend/seo/."""
     return (_SEO_DIR / name).read_text(encoding="utf-8").strip() + "\n"
+
+
+def _report_path(name: str) -> pathlib.Path | None:
+    for root in (
+        os.environ.get("REPORT_ARTIFACT_ROOT", ""),
+        "/app/report",
+        str(
+            pathlib.Path(__file__).resolve().parents[1]
+            / "pipeline"
+            / "artifacts"
+            / "report"
+        ),
+    ):
+        if not root:
+            continue
+        path = pathlib.Path(root) / name
+        if path.is_file():
+            return path
+    return None
 
 
 def _format_utc_date(raw_value) -> str:
@@ -271,6 +300,7 @@ def _spa_response(
     og_type: str = "website",
     noscript_html: str = "",
     with_json_ld: bool = False,
+    extra_head: str = "",
 ) -> HTMLResponse:
     html = _read_spa_index()
     html = _strip_default_head_meta(html)
@@ -312,7 +342,7 @@ def _spa_response(
         f'<meta name="twitter:title" content="{title}" />\n'
         f'<meta name="twitter:description" content="{description}" />\n'
         f'<meta name="twitter:image" content="https://pypimap.com/assets/og-preview.png" />'
-        f"{json_ld_tag}"
+        f"{json_ld_tag}{extra_head}"
     )
 
     head_end = html.index("<head>") + len("<head>")
@@ -373,6 +403,168 @@ def get_mcp_page():
         noscript_html=_read_seo("mcp.noscript.html"),
         with_json_ld=True,
     )
+
+
+@app.get("/report", response_class=HTMLResponse)
+def get_report_page():
+    data_path = _report_path("report-data.json")
+    data = None
+    if data_path:
+        try:
+            data = json.loads(data_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError, ValueError):
+            data = None
+    md_path = _report_path("report.md")
+    noscript = (
+        "<h1>PyPIMap Report</h1><pre>"
+        + html.escape(md_path.read_text(encoding="utf-8"))
+        + "</pre>"
+        if md_path
+        else "<h1>PyPIMap Report</h1><p>Report data is not ready yet.</p>"
+    )
+    faq = []
+    if isinstance(data, dict):
+        for key in ("year", "month"):
+            report = data.get(key)
+            if isinstance(report, dict) and report.get("faq"):
+                faq = report["faq"]
+                break
+    payloads = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Report",
+            "name": "PyPIMap Report",
+            "description": REPORT_DESCRIPTION,
+            "url": "https://pypimap.com/report",
+            "publisher": {"@id": "https://naelaqel.com/#person"},
+        }
+    ]
+    if faq:
+        payloads.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": item.get("question", ""),
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": item.get("answer", ""),
+                        },
+                    }
+                    for item in faq
+                ],
+            }
+        )
+    extra_head = "\n" + "\n".join(
+        '<script type="application/ld+json">'
+        + json.dumps(payload, separators=(",", ":")).replace("<", "\\u003c")
+        + "</script>"
+        for payload in payloads
+    )
+    return _spa_response(
+        title=REPORT_TITLE,
+        description=REPORT_DESCRIPTION,
+        canonical="https://pypimap.com/report",
+        noscript_html=noscript,
+        with_json_ld=True,
+        extra_head=extra_head,
+    )
+
+
+@app.get("/report.md", response_class=Response)
+def get_report_markdown():
+    path = _report_path("report.md")
+    if path is None:
+        raise HTTPException(status_code=404, detail="Report not found")
+    return Response(
+        content=path.read_text(encoding="utf-8"), media_type=_MARKDOWN_MEDIA_TYPE
+    )
+
+
+@app.get("/report-data.json", response_class=Response)
+def get_report_data_json():
+    path = _report_path("report-data.json")
+    if path is None:
+        raise HTTPException(status_code=404, detail="Report not found")
+    return Response(
+        content=path.read_bytes(),
+        media_type="application/json; charset=utf-8",
+        headers={"Cache-Control": "public, max-age=60"},
+    )
+
+
+@app.get("/report-files/{filename}")
+def get_report_file(filename: str):
+    if filename in ("monthly.pdf", "yearly.pdf"):
+        media_type = "application/pdf"
+    elif filename in ("monthly.png", "yearly.png"):
+        media_type = "image/png"
+    else:
+        raise HTTPException(status_code=404, detail="Report file not found")
+    path = _report_path(filename)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Report file not found")
+    return FileResponse(
+        path,
+        media_type=media_type,
+        headers={"Cache-Control": "public, max-age=300"},
+    )
+
+
+@app.post("/report/subscribe")
+@limiter.limit("10/minute")
+def report_subscribe(request: Request, payload: dict):
+    email = str(payload.get("email", "")).strip()
+    if len(email) > 254 or not re.fullmatch(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+        return JSONResponse(
+            {"ok": False, "message": "Enter a valid email address."},
+            status_code=400,
+        )
+    token = os.environ.get("SENDER_API_TOKEN", "").strip()
+    group_id = os.environ.get("SENDER_GROUP_ID", "").strip()
+    if not token or not group_id:
+        return JSONResponse(
+            {"ok": False, "message": "Email signup is not configured right now."},
+            status_code=503,
+        )
+    sender_request = urllib.request.Request(
+        os.environ.get("SENDER_API_URL", "https://api.sender.net/v2/subscribers"),
+        data=json.dumps(
+            {
+                "email": email,
+                "groups": [group_id],
+                "trigger_automation": True,
+            }
+        ).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(sender_request, timeout=15):
+            pass
+    except (
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        TimeoutError,
+        OSError,
+    ):
+        return JSONResponse(
+            {
+                "ok": False,
+                "message": "Could not subscribe right now. Please try again.",
+            },
+            status_code=502,
+        )
+    return {
+        "ok": True,
+        "message": "Check your inbox to confirm your subscription.",
+    }
 
 
 def _explore_spa_shell(name: str | None = None) -> HTMLResponse:
@@ -885,10 +1077,12 @@ def get_llms_txt():
 
 @app.get("/sitemap.xml", response_class=Response)
 def get_sitemap():
-    """Small honest sitemap: Landing + Guide + MCP docs. No package URL chunks."""
+    """Small honest sitemap: Landing, Guide, Report, and MCP docs."""
     static_pages = [
         ("https://pypimap.com/", "1.0", "weekly"),
         ("https://pypimap.com/guide", "0.9", "monthly"),
+        ("https://pypimap.com/report", "0.8", "monthly"),
+        ("https://pypimap.com/report.md", "0.7", "monthly"),
         ("https://pypimap.com/mcp", "0.6", "monthly"),
     ]
 

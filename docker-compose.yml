@@ -74,6 +74,8 @@ services:
       FRONTEND_DIST: ${FRONTEND_DIST:-/app/frontend_dist}
       GALAXY_ARTIFACT_ROOT: ${GALAXY_ARTIFACT_ROOT:-/app/galaxy}
       REPORT_ARTIFACT_ROOT: ${REPORT_ARTIFACT_ROOT:-/app/report}
+      SENDER_API_TOKEN: ${SENDER_API_TOKEN:-}
+      SENDER_GROUP_ID: ${SENDER_GROUP_ID:-}
     ports:
       - target: 8000
         published: "${API_PORT:-8000}"

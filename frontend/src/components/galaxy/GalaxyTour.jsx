@@ -9,7 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import { useAppStore } from "../../store/appStore";
 
-const GALAXY_TOUR_KEY = "pypimap.galaxyTour.v3";
+const GALAXY_TOUR_KEY = "pypimap.galaxyTour.v4";
 const PAD = 10;
 const HOLE_PAD = 8;
 const CARD_W = 268;
@@ -43,6 +43,11 @@ const STEPS = [
     title: "Guide and MCP",
     points: ["Guide = glossary + API", "Connect MCP = agents"],
     anchor: "nav-more",
+  },
+  {
+    title: "Report",
+    points: ["Report = monthly and yearly PyPI stats", "Get updates by email"],
+    anchor: "nav-report",
   },
 ];
 
@@ -138,6 +143,9 @@ function resolveSpot(kind) {
     );
     const mcp = document.querySelector(".shell-mcp");
     return unionRects(rectOf(guide), rectOf(mcp));
+  }
+  if (kind === "nav-report") {
+    return rectOf(document.querySelector('.shell-nav-link[data-nav="report"]'));
   }
   return null;
 }
@@ -404,17 +412,17 @@ function GalaxyTour({ active }) {
               <>
                 <button
                   type="button"
-                  className="galaxy-tour-btn galaxy-tour-btn--ghost"
+                  className="galaxy-tour-btn galaxy-tour-btn--primary"
                   onClick={() => {
                     dismiss();
-                    setActiveView("guide");
+                    setActiveView("report");
                   }}
                 >
-                  Guide
+                  Open Report
                 </button>
                 <button
                   type="button"
-                  className="galaxy-tour-btn galaxy-tour-btn--primary"
+                  className="galaxy-tour-btn galaxy-tour-btn--ghost"
                   onClick={dismiss}
                 >
                   Done

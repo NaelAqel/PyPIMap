@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-/** @typedef {'galaxy' | 'guide' | 'mcp'} AppView */
+/** @typedef {'galaxy' | 'guide' | 'report' | 'mcp'} AppView */
 
 function withPinCrumbs(state, normalizedId, label) {
   let crumbs = state.breadcrumbs;

@@ -36,6 +36,20 @@ These local files may be missing on GitHub. Do not depend on them.
 
 Follow the hard rules in this file even if `.cursor/rules/` is missing.
 
+## Ripwire
+
+If `.tools/ripwire` exists, use it first in every session and task before grep, read, or broad search.
+
+Start with:
+
+```bash
+.tools/ripwire . --for="<task>"
+```
+
+Use `--recall`, `--exemplar`, `--situ`, `--edit-check`, and `--quality-delta` as needed.
+
+If `.tools/ripwire` is missing, for example on a GitHub clone, use normal tools.
+
 ## Product snapshot
 
 PyPIMap is a Galaxy map of PyPI packages.
@@ -95,6 +109,8 @@ If `db_seeder` is already running, do not start it again. Warn once. Give the se
 Prod trees are often dirty from ETL parquet. Use `git reset --hard origin/main` in `/app/prod`. Do not use `git clean -fd`.
 
 Soft fills, renames, and smoke curls are fine. Seeding the DB is not part of a normal deploy.
+
+After a report run overwrites fixed `/report-files/*` files, Nael manually purges the changed URLs in Cloudflare. Manual dashboard purge is the only purge path.
 
 ## Git rules
 

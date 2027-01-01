@@ -49,6 +49,26 @@ pypimap.com {
 		reverse_proxy backend:8000
 	}
 
+	handle /report {
+		reverse_proxy backend:8000
+	}
+
+	handle /report.md {
+		reverse_proxy backend:8000
+	}
+
+	handle /report-data.json {
+		reverse_proxy backend:8000
+	}
+
+	handle /report/subscribe {
+		reverse_proxy backend:8000
+	}
+
+	handle /report-files/* {
+		reverse_proxy backend:8000
+	}
+
 	handle /galaxy/* {
 		reverse_proxy backend:8000
 	}

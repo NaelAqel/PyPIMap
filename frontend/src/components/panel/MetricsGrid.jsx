@@ -1,8 +1,8 @@
 function MetricRow({ label, coreCount, optionalCount }) {
   return (
-    <div className="text-sm text-slate-100 py-1">
-      <div className="text-slate-200">{label}</div>
-      <div className="flex gap-4 mt-0.5 text-slate-300">
+    <div className="text-base text-text py-1">
+      <div className="text-text">{label}</div>
+      <div className="flex gap-4 mt-0.5 text-text">
         <span>Core: {coreCount}</span>
         <span>Optional: {optionalCount}</span>
       </div>
@@ -23,7 +23,7 @@ function MetricsGrid({
   };
 
   return (
-    <div className="space-y-1 border-t border-slate-500/60 pt-2 mt-2">
+    <div className="space-y-1 border-t border-line pt-2 mt-2">
       <MetricRow
         label="Depends on"
         coreCount={safe(depends_on_core_counts)}
